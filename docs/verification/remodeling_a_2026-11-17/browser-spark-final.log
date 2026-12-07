@@ -1,0 +1,19 @@
+[WebServer] INFO:     Started server process [27228]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+Running 8 tests using 1 worker
+
+(node:8944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 1280 (4.6s)
+  ✓  2 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 1280 (4.9s)
+  ✓  3 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 1440 (4.5s)
+  ✓  4 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 1440 (4.6s)
+  ✓  5 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 768 (4.2s)
+  ✓  6 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 768 (4.3s)
+  ✓  7 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 390 (4.2s)
+  ✓  8 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 390 (4.4s)
+
+  8 passed (39.2s)

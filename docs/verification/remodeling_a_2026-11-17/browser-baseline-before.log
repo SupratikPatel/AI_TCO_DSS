@@ -1,0 +1,64 @@
+[WebServer] INFO:     Started server process [4504]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+Running 1 test using 1 worker
+
+(node:14908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1280 (5.3s)
+
+
+  1) frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1280 ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 1280px by 2349px, received 1280px by 3219px. 142360 pixels (ratio 0.04 of all image pixels) are different.
+
+      Snapshot: ranking-light-1280.png
+
+    Call log:
+      - Expect "toHaveScreenshot(ranking-light-1280.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 1280px by 2349px, received 1280px by 3219px. 142360 pixels (ratio 0.04 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 1280px by 2349px, received 1280px by 3219px. 142360 pixels (ratio 0.04 of all image pixels) are different.
+
+
+      44 |     await page.evaluate(() => document.fonts.ready);
+      45 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    > 46 |     await expect(page).toHaveScreenshot(`ranking-${theme}-${width}.png`, { fullPage: true });
+         |                        ^
+      47 |   });
+      48 | }
+      49 |
+        at C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts:46:24
+
+    attachment #1: ranking-light-1280 (image/png) ──────────────────────────────────────────────────
+    Expected: frontend\tests\ranking.spec.ts-snapshots\ranking-light-1280-win32.png
+    Received: docs\verification\remodeling_a_2026-11-17\browser-baseline-before-artifacts\ranking-Task-9-ranking-reference-light-1280\ranking-light-1280-actual.png
+    Diff:     docs\verification\remodeling_a_2026-11-17\browser-baseline-before-artifacts\ranking-Task-9-ranking-reference-light-1280\ranking-light-1280-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: docs\verification\remodeling_a_2026-11-17\browser-baseline-before-artifacts\ranking-Task-9-ranking-reference-light-1280\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs\verification\remodeling_a_2026-11-17\browser-baseline-before-artifacts\ranking-Task-9-ranking-reference-light-1280\trace.zip
+    Usage:
+
+        npx playwright show-trace docs\verification\remodeling_a_2026-11-17\browser-baseline-before-artifacts\ranking-Task-9-ranking-reference-light-1280\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1280 ──────────────────────

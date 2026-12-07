@@ -1,0 +1,9 @@
+{
+  "command": [
+    "C:\\TUM\\Thesis\\AI_TCO_DSS\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest"
+  ],
+  "exit_code": 4294967295,
+  "elapsed_seconds": 507.79587745666504
+}

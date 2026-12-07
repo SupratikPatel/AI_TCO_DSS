@@ -1,0 +1,30 @@
+.......F..F............................................................. [ 66%]
+....................................                                     [100%]
+================================== FAILURES ===================================
+_________________ test_req_3_3_3_7_next_step_names_next_task __________________
+
+    def test_req_3_3_3_7_next_step_names_next_task() -> None:
+        first_not_started, resumable = _expected_next_ids()
+        lines = _progress_sections()["Next Step"]
+        if first_not_started is None:
+>           assert "No not-started task remains" in "\n".join(lines)
+E           AssertionError: assert 'No not-started task remains' in '\nContinue phase 4 artifact/task identity after the bounded phase 3 verification.\nRead docs/REMODELING_PHASE3_2026-1...s resident peaks, staging,\nall archives/failed logs and unknowns. No paid inference, rentals, weights, commit/push.\n'
+E            +  where '\nContinue phase 4 artifact/task identity after the bounded phase 3 verification.\nRead docs/REMODELING_PHASE3_2026-1...s resident peaks, staging,\nall archives/failed logs and unknowns. No paid inference, rentals, weights, commit/push.\n' = <built-in method join of str object at 0x00007FFC32ECBDF0>(['', 'Continue phase 4 artifact/task identity after the bounded phase 3 verification.', 'Read docs/REMODELING_PHASE3_2...one A or fleet primitives.', 'The small-Qwen4 identity check ran first; reuse its saved unresolved result unless', ...])
+E            +    where <built-in method join of str object at 0x00007FFC32ECBDF0> = '\n'.join
+
+tests\unit\test_session_artefacts.py:325: AssertionError
+_________ test_req_3_6_4_1_4_2_prompt_names_next_step_task_and_scope __________
+
+    def test_req_3_6_4_1_4_2_prompt_names_next_step_task_and_scope() -> None:
+        block = _prompt_block()
+        text = "\n".join(block)
+        first_not_started, resumable = _expected_next_ids()
+        if first_not_started is None:
+>           assert "No not-started task remains" in text
+E           AssertionError: assert 'No not-started task remains' in 'Resume work in C:\\TUM\\Thesis\\AI_TCO_DSS.\nRead progress.md first, then docs/REMODELING_PHASE3_2026-11-17.md,\ndocs... this session (reuse its saved outcome):\nResearch the intended small Qwen4 model first, then continue implementation.'
+
+tests\unit\test_session_artefacts.py:346: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_session_artefacts.py::test_req_3_3_3_7_next_step_names_next_task
+FAILED tests/unit/test_session_artefacts.py::test_req_3_6_4_1_4_2_prompt_names_next_step_task_and_scope
+2 failed, 106 passed in 2.25s

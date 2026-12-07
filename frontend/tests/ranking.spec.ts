@@ -41,6 +41,7 @@ for (const width of [1280, 1440, 768, 390]) for (const theme of ['light', 'dark'
     await page.getByRole('tab', { name: 'Ranking', exact: true }).click();
     await expect(page.getByTestId('ranking-result')).toBeVisible();
     if (theme === 'dark') await page.getByRole('button', { name: 'Dark theme' }).click();
+    await page.mouse.move(0, 0);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(page).toHaveScreenshot(`ranking-${theme}-${width}.png`, { fullPage: true });
@@ -63,7 +64,7 @@ test('Task 9 loading, server error, empty and stale results are distinct', async
   await page.route('**/api/v1/evaluate', async route => {
     const response = await route.fetch();
     const result = await response.json();
-    result.recommendation.ranked = [];
+    result.recommendation.ranked = []; result.recommendation.evidence_status = 'no_known_feasible_option';
     result.recommendation.explanation = null;
     await route.fulfill({ json: result });
   });
@@ -92,10 +93,10 @@ test('Task 9 slow superseded recommendations and independent memory inputs', asy
   await expect(page.getByRole('status')).toContainText('Calculating recommendations');
   await oldReady;
   await page.getByLabel('Active users').fill('100000');
-  await expect(page.getByRole('heading', { name: 'No feasible option', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Insufficient evidence', level: 2 })).toBeVisible();
   release();
   await page.waitForTimeout(400);
-  await expect(page.getByRole('heading', { name: 'No feasible option', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Insufficient evidence', level: 2 })).toBeVisible();
   const calls: string[] = [];
   page.on('request', r => { if (r.url().endsWith('/evaluate')) calls.push(r.url()); });
   await page.getByRole('tab', { name: /Memory fit/ }).click();

@@ -54,11 +54,11 @@ test('Task 11 34.5/6/7 missing, empty, loading and error KPI semantics', async (
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Apply scenario', exact: true }).click(); await expect(page.getByTestId('ranking-result')).toBeVisible();
-  await expect(page.locator('.kpi').nth(3)).toContainText('Not applicable');
-  await expect(page.locator('.kpi').nth(4)).toContainText('Not applicable');
+  await expect(page.locator('.kpi').nth(3)).toContainText('Unknown');
+  await expect(page.locator('.kpi').nth(4)).toContainText('Unknown');
   await page.unroute('**/api/v1/evaluate');
   await page.route('**/api/v1/evaluate', async route => {
-    const response = await route.fetch(); const data = await response.json(); data.recommendation.ranked = [];
+    const response = await route.fetch(); const data = await response.json(); data.recommendation.ranked = []; data.recommendation.evidence_status = 'no_known_feasible_option';
     await route.fulfill({ json: data });
   });
   await page.getByRole('button', { name: 'popular', exact: true }).click();

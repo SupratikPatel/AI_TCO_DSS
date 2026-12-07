@@ -1,0 +1,19 @@
+[WebServer] INFO:     Started server process [11124]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+Running 8 tests using 1 worker
+
+(node:28188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1280 (2.0s)
+  ✓  2 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1280 (2.0s)
+  ✓  3 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1440 (2.0s)
+  ✓  4 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1440 (2.0s)
+  ✓  5 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 768 (1.8s)
+  ✓  6 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 768 (1.9s)
+  ✓  7 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 390 (1.6s)
+  ✓  8 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 390 (2.1s)
+
+  8 passed (17.0s)

@@ -110,12 +110,15 @@ from ai_tco_dss.domain.results import (
     WorkloadResult,
 )
 from ai_tco_dss.domain.scenario import (
+    ArrivalPattern,
     CriterionWeights,
     DecisionOptions,
+    DeploymentIntent,
     EngineParameters,
     EnterpriseFinancials,
     Scenario,
     SizingOptions,
+    TokenQuantiles,
     WorkloadProfile,
 )
 
@@ -125,6 +128,7 @@ __all__ = [
     "ApiCostInput",
     "ApiPerformanceInput",
     "ApiPrices",
+    "ArrivalPattern",
     "AttentionMechanism",
     "BaselineD",
     "BaselineDInput",
@@ -148,6 +152,7 @@ __all__ = [
     "CriterionScore",
     "CriterionWeights",
     "DecisionOptions",
+    "DeploymentIntent",
     "DeploymentMode",
     "DisplaySettings",
     "ElectricityTariff",
@@ -217,6 +222,7 @@ __all__ = [
     "ThinkingEffortPreset",
     "TimelineInput",
     "TimelineResult",
+    "TokenQuantiles",
     "UseCaseId",
     "UseCaseSpec",
     "ValueOrigin",

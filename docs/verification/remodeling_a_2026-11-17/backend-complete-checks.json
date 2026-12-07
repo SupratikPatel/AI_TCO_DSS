@@ -1,0 +1,50 @@
+[
+  {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "ruff",
+      "check",
+      "src/ai_tco_dss/domain/results.py",
+      "src/ai_tco_dss/decision/candidates.py",
+      "src/ai_tco_dss/decision/filters.py",
+      "src/ai_tco_dss/engines/tco.py",
+      "src/ai_tco_dss/services/scenario_service.py",
+      "tests/unit/test_recommendation_evidence.py",
+      "tests/unit/test_tco.py"
+    ],
+    "returncode": 0
+  },
+  {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "src/ai_tco_dss/domain/results.py",
+      "src/ai_tco_dss/decision/candidates.py",
+      "src/ai_tco_dss/decision/filters.py",
+      "src/ai_tco_dss/engines/tco.py",
+      "src/ai_tco_dss/services/scenario_service.py",
+      "tests/unit/test_recommendation_evidence.py",
+      "tests/unit/test_tco.py"
+    ],
+    "returncode": 0
+  },
+  {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "mypy",
+      "src/ai_tco_dss"
+    ],
+    "returncode": 0
+  },
+  {
+    "command": [
+      ".venv/Scripts/ai-tco-validate.exe"
+    ],
+    "returncode": 0
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "default_diff_check_exit": 2,
+  "crlf_aware_diff_check_exit": 2,
+  "reason": "Whole-index whitespace checks flag preserved proof: CRLF in -text files and original trailing spaces in raw failed logs. Those bytes are intentionally unchanged. The source/docs check excludes verification artifacts and checks implementation normally.",
+  "isolated_8011_stopped": true,
+  "original_5173_8000_preserved": true,
+  "source_diff_check_exit": 0
+}

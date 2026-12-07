@@ -32,6 +32,7 @@ from ai_tco_dss.domain.results import (
 )
 from ai_tco_dss.domain.scenario import (
     CriterionWeights,
+    DeploymentIntent,
     EnterpriseFinancials,
     Scenario,
     SizingOptions,
@@ -91,6 +92,7 @@ class ApiPerformanceInput(Contract):
 
 
 class TcoInput(Contract):
+    deployment: DeploymentIntent = Field(default_factory=DeploymentIntent)
     options: SizingOptions = Field(default_factory=SizingOptions)
     hardware: HardwareSpec
     nodes: int

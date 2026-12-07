@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/unit/test_session_artefacts.py",
+    "tests/unit/test_contracts.py",
+    "-q",
+    "--tb=short"
+  ],
+  "returncode": 0
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-17",
+  "purpose": "Verification of opt-in fleet budget accounting; originals retained; no application/browser suite repeated.",
+  "files": [
+    {
+      "path": "before.log",
+      "original_path": ".fleet-cost-before-2026-11-17.log",
+      "bytes": 2062,
+      "sha256": "f04291385d930fda82288783a7d58705e74e43b9c366131135d3bb4b3d5e0761"
+    },
+    {
+      "path": "python.log",
+      "original_path": ".fleet-cost-python-2026-11-17.log",
+      "bytes": 1585,
+      "sha256": "2253b63333edc58acb6fcda30ea1f77cd4c2e5ada6e9516eafa35d5ee9cecaa2"
+    },
+    {
+      "path": "python-exit.json",
+      "original_path": ".fleet-cost-python-exit-2026-11-17.json",
+      "bytes": 91,
+      "sha256": "f6d780aa5625357b2fdde7d72852fab80d32ec1c7a1d3ee09f1def6f35812d57"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 1452,
+      "sha256": "2885bae98d4be19e4c7f4f268a97e7e83ac7a08dffd2bfa7bbd9dc3627f2e04c"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 67,
+      "sha256": "d7616394c2dcebff2e55690d180fd7524c8bdaaea26e9c7454af242defb72ce3"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Preserve verification bytes under Windows core.autocrlf.
+* -text

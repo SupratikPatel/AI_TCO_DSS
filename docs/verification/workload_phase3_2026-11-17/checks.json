@@ -1,0 +1,74 @@
+[
+  {
+    "command": [
+      "uv",
+      "run",
+      "mypy"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "ai-tco-validate"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "ai-tco-schemas"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "types:generate"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "lint"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "test"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "types:check"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "task": "typecheck",
+    "returncode": 0
+  },
+  {
+    "task": "lint",
+    "returncode": 0
+  },
+  {
+    "task": "test",
+    "returncode": 0
+  }
+]

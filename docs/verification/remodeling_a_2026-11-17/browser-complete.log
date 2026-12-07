@@ -1,0 +1,33 @@
+[WebServer] INFO:     Started server process [26808]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+Running 22 tests using 1 worker
+
+(node:1040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 frontend\tests\accounting.spec.ts:3:1 › simulator calculations explain source assumptions, zero costs and resale without changing ranking (4.7s)
+  ✓   2 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 1280 (3.3s)
+  ✓   3 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 1280 (3.0s)
+  ✓   4 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 1440 (2.8s)
+  ✓   5 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 1440 (3.5s)
+  ✓   6 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 768 (3.2s)
+  ✓   7 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 768 (3.5s)
+  ✓   8 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 390 (3.3s)
+  ✓   9 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 390 (3.0s)
+  ✓  10 frontend\tests\presentation.spec.ts:48:1 › Task 11 34.5/6/7 missing, empty, loading and error KPI semantics (6.5s)
+  ✓  11 frontend\tests\presentation.spec.ts:81:1 › Task 11 43.7 TCO and memory preserve each other and rank-one KPIs (4.3s)
+  ✓  12 frontend\tests\ranking.spec.ts:3:1 › Task 9 Normal controls, Python ranking, rejection reasons and currency (8.9s)
+  ✓  13 frontend\tests\ranking.spec.ts:50:1 › Task 9 loading, server error, empty and stale results are distinct (4.9s)
+  ✓  14 frontend\tests\ranking.spec.ts:75:1 › Task 9 slow superseded recommendations and independent memory inputs (6.3s)
+  ✓  15 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 1280 (4.2s)
+  ✓  16 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 1280 (4.4s)
+  ✓  17 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 1440 (4.2s)
+  ✓  18 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 1440 (4.9s)
+  ✓  19 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 768 (4.2s)
+  ✓  20 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 768 (4.6s)
+  ✓  21 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 390 (4.7s)
+  ✓  22 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 390 (5.2s)
+
+  22 passed (1.7m)

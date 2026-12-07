@@ -124,6 +124,7 @@ def default_workload() -> WorkloadProfile:
 def default_scenario() -> Scenario:
     """Centralize existing domain defaults rather than copying them into TypeScript."""
     return Scenario(
+        schema_version=2,
         workload=services.load_workload(),
         financials=EnterpriseFinancials(),
         sizing=SizingOptions(),

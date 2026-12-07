@@ -1,5 +1,14 @@
 # Stitch web UI design contract
 
+**Current semantic amendment (2026-11-17, C-084):** Milestone A replaces physical
+utilization/viability implications with modeled token load, explicit assumptions
+and provisional evidence status. Preserve the canonical exports as design history;
+57 live baselines were intentionally refreshed, with all 58 original images archived
+and hashed. See [the implementation record](../docs/REMODELING_MILESTONE_A_2026-11-17.md)
+and [current checkpoint](../docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md).
+Do not restore unqualified recommendation badges or the old Danger Zone wording.
+
+
 Decision date: 2026-11-07. The author rejected the Streamlit approximation. Implement
 these references in a dedicated React/TypeScript frontend with full CSS/layout
 control, connected to Python services through FastAPI. This is an acceptance

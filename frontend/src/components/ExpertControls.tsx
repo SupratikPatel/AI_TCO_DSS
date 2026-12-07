@@ -19,6 +19,10 @@ export function ExpertControls({ draft, update, catalog, fxText, setFxText }: {
   const sizing = (values: Partial<Scenario['sizing']>) => update({ ...draft, sizing: { ...draft.sizing, ...values } });
   const numeric = (name: string, value: number | null | undefined, onChange: (value: number | null) => void, optional = false) => <Field name={name}><Input aria-label={name} type="number" step="any" value={value == null || Number.isNaN(value) ? '' : value} onChange={e => onChange(optional && e.target.value === '' ? null : e.target.value === '' ? NaN : Number(e.target.value))} /></Field>;
   const flag = (name: string, key: keyof Scenario['financials']) => <label className="checkbox"><input type="checkbox" checked={!!draft.financials[key]} onChange={e => financials({ [key]: e.target.checked })} />{name}</label>;
+  const quantiles = (key: 'input_token_quantiles' | 'output_token_quantiles', title: string) => <fieldset><legend>{title}</legend>{(['p50', 'p90', 'p99'] as const).map(q => <div key={q}>{numeric(`${title} ${q}`, draft.workload[key]?.[q], value => {
+    const next = { p50: null, p90: null, p99: null, ...draft.workload[key], [q]: value };
+    workload({ [key]: Object.values(next).every(v => v == null) ? null : next });
+  }, true)}</div>)}</fieldset>;
   return <section className="expert-settings" aria-label="Expert settings"><h3><Gauge size={15} />Expert settings</h3>
     {draft.financials.cost_model === 'self-managed' && <p className="muted">Self-managed costs use purchase and electricity at PUE 1. Staffing, licensing, economic costs and resale settings below apply in Enterprise mode.</p>}
     <Field name="Staffing hub"><select aria-label="Staffing hub" value={draft.financials.engineering_hub_location} onChange={e => financials({ engineering_hub_location: e.target.value as Scenario['financials']['engineering_hub_location'] })}>{catalog.hubs.map(h => <option key={h.id} value={h.id}>{label(h.label)}</option>)}</select></Field>
@@ -34,7 +38,7 @@ export function ExpertControls({ draft, update, catalog, fxText, setFxText }: {
       {numeric('Active hours per month', draft.workload.active_hours_per_month, v => workload({active_hours_per_month:v!}))}
       <div className="two-fields">{numeric('Target TPS', draft.workload.min_acceptable_tps, v => workload({ min_acceptable_tps: v }), true)}{numeric('Target TTFT (s)', draft.workload.max_acceptable_ttft_seconds, v => workload({ max_acceptable_ttft_seconds: v }), true)}</div>
       <small className="muted">Blank TPS or TTFT skips that threshold.</small>
-      {numeric('Concurrent agents', draft.workload.concurrent_agent_instances, v => workload({ concurrent_agent_instances: v! }))}
+      {numeric('Retained sessions (fleet-wide)', draft.workload.concurrent_agent_instances, v => workload({ concurrent_agent_instances: v! }))}
       {numeric('Peak concurrent requests', draft.workload.peak_concurrent_requests, v => workload({ peak_concurrent_requests: v! }))}
       {numeric('Target context (tokens)', draft.sizing.target_context_length, v => sizing({ target_context_length: v! }))}
       <Field name="KV quantization precision"><select aria-label="KV quantization precision" value={draft.sizing.kv_precision} onChange={e => sizing({ kv_precision: e.target.value as Schema['PrecisionFormat'] })}>{(['INT2', 'INT3', 'INT4', 'INT8', 'FP8', 'FP16', 'BF16'] as const).map(p => <option key={p}>{p}</option>)}</select><small className="muted">Ranking compares all supported weight precisions. Simulator weight precision is selected in each panel.</small></Field>
@@ -44,6 +48,30 @@ export function ExpertControls({ draft, update, catalog, fxText, setFxText }: {
       <Field name="Thinking effort"><select aria-label="Thinking effort" value={draft.workload.thinking_effort_preset} onChange={e => workload({ thinking_effort_preset: e.target.value as Schema['ThinkingEffortPreset'] })}>{(['none', 'low', 'medium', 'extra-high'] as const).map(p => <option key={p} value={p}>{label(p)}</option>)}</select></Field>
       {numeric('60-month total budget (USD)', draft.financials.max_tco_budget_usd, v => financials({ max_tco_budget_usd: v }), true)}
       {numeric('CapEx budget (USD)', draft.financials.max_capex_budget_usd, v => financials({ max_capex_budget_usd: v }), true)}
+    </div></details>
+    <details className="expert-group"><summary>Deployment & workload semantics</summary><div className="expert-group-fields">
+      <Field name="Deployment topology"><select aria-label="Deployment topology" value={draft.deployment?.topology ?? 'legacy-catalog'} onChange={e => update({ ...draft, deployment: { topology: e.target.value as Schema['DeploymentIntent']['topology'], active_replicas: e.target.value === 'replica-fleet' ? 1 : null, spare_replicas: 0 } })}>
+        <option value="legacy-catalog">Legacy catalog topology</option><option value="shared-server">Shared server</option><option value="dedicated-per-employee">Dedicated per employee (intent only)</option><option value="replica-fleet">Complete-replica fleet (intent only)</option>
+      </select></Field>
+      <small className="muted">Topology is independent of cost assumptions. Legacy mode preserves catalog-derived per-seat purchases. Shared mode costs the selected deployment once. Dedicated and fleet calculations require workload allocation, joint state placement and cost integration.</small>
+      {draft.deployment?.topology === 'replica-fleet' && <>
+        {numeric('Active complete replicas', draft.deployment.active_replicas, v => update({ ...draft, deployment: { ...draft.deployment!, active_replicas: v } }))}
+        {numeric('Spare complete replicas', draft.deployment.spare_replicas, v => update({ ...draft, deployment: { ...draft.deployment!, spare_replicas: v! } }))}
+      </>}
+      <small className="muted">Active users are employee seats. Concurrent agents count retained sessions fleet-wide. Peak requests are independent of seats. Unknown overlap remains unknown; joint memory accounting is pending.</small>
+      {numeric('Retained overlap with active requests', draft.workload.retained_active_overlap, v => workload({ retained_active_overlap: v }), true)}
+      {numeric('Occupied effective prompt (tokens)', draft.workload.occupied_prompt_tokens, v => workload({ occupied_prompt_tokens: v }), true)}
+      <small className="muted">Includes scaffolding and tokenizer effects. Blank uses the modeled input mean. Context capacity is a separate limit. Monthly demand still uses the input/output means above.</small>
+      {numeric('Prompt-cache hit rate', draft.workload.prompt_cache_hit_rate, v => workload({ prompt_cache_hit_rate: v! }))}
+      <Field name="TTFT target statistic"><select aria-label="TTFT target statistic" value={draft.workload.ttft_statistic ?? 'unspecified'} onChange={e => workload({ ttft_statistic: e.target.value as Scenario['workload']['ttft_statistic'] })}>{(['unspecified', 'p50', 'p95', 'p99'] as const).map(q => <option key={q}>{q}</option>)}</select><small className="muted">Current scalar timings cannot establish percentile targets; those checks remain unknown.</small></Field>
+      {numeric('Arrival rate (requests/s)', draft.workload.arrival?.requests_per_second, v => workload({ arrival: { ...draft.workload.arrival, requests_per_second: v } }), true)}
+      {numeric('Burst requests', draft.workload.arrival?.burst_requests, v => workload({ arrival: { ...draft.workload.arrival, burst_requests: v } }), true)}
+      {numeric('Burst window (s)', draft.workload.arrival?.burst_window_seconds, v => workload({ arrival: { ...draft.workload.arrival, burst_window_seconds: v } }), true)}
+      <Field name="Arrival trace reference"><Input aria-label="Arrival trace reference" value={draft.workload.arrival?.trace_reference ?? ''} onChange={e => workload({ arrival: { ...draft.workload.arrival, trace_reference: e.target.value || null } })} /></Field>
+      <small className="muted">Blank arrival fields are unknown. Supply burst count and window together. A trace reference identifies your evidence; it does not import or verify it. These descriptors do not validate loaded capacity.</small>
+      {quantiles('input_token_quantiles', 'Occupied input token quantiles')}
+      {quantiles('output_token_quantiles', 'Generated output token quantiles')}
+      <small className="muted">Optional descriptive quantiles, including scaffolding/thinking where applicable. Blank quantiles stay unknown; formulas continue to use means and the occupied prompt anchor.</small>
     </div></details>
     <details className="expert-group" open><summary>Ranking method & weights</summary><div className="expert-group-fields">
       <div className="segmented" role="group" aria-label="Ranking method">{(['saw', 'topsis'] as const).map(method => <Button key={method} aria-pressed={draft.decision.method === method} onClick={() => update({ ...draft, decision: { ...draft.decision, method } })}>{method.toUpperCase()}</Button>)}</div>

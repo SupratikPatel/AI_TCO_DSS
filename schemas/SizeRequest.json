@@ -1,5 +1,65 @@
 {
   "$defs": {
+    "ArrivalPattern": {
+      "additionalProperties": false,
+      "description": "Declared load descriptors; monthly demand does not imply any arrival process.",
+      "properties": {
+        "burst_requests": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Burst Requests"
+        },
+        "burst_window_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Burst Window Seconds"
+        },
+        "requests_per_second": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requests Per Second"
+        },
+        "trace_reference": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Reference"
+        }
+      },
+      "title": "ArrivalPattern",
+      "type": "object"
+    },
     "BenchmarkConditions": {
       "additionalProperties": false,
       "properties": {
@@ -314,6 +374,44 @@
       "title": "DecisionOptions",
       "type": "object"
     },
+    "DeploymentIntent": {
+      "additionalProperties": false,
+      "description": "Serving topology, separate from hardware archetype and priced operations.",
+      "properties": {
+        "active_replicas": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Replicas"
+        },
+        "spare_replicas": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Spare Replicas",
+          "type": "integer"
+        },
+        "topology": {
+          "default": "legacy-catalog",
+          "enum": [
+            "legacy-catalog",
+            "shared-server",
+            "dedicated-per-employee",
+            "replica-fleet"
+          ],
+          "title": "Topology",
+          "type": "string"
+        }
+      },
+      "title": "DeploymentIntent",
+      "type": "object"
+    },
     "ElectricityTariffTier": {
       "enum": [
         "de-industrial-bdew",
@@ -541,6 +639,9 @@
         "decision": {
           "$ref": "#/$defs/DecisionOptions"
         },
+        "deployment": {
+          "$ref": "#/$defs/DeploymentIntent"
+        },
         "financials": {
           "$ref": "#/$defs/EnterpriseFinancials"
         },
@@ -557,6 +658,20 @@
           ],
           "default": null,
           "title": "Fx Override"
+        },
+        "migration_notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Migration Notes",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": 2,
+          "default": 2,
+          "title": "Schema Version",
+          "type": "integer"
         },
         "sizing": {
           "$ref": "#/$defs/SizingOptions"
@@ -694,6 +809,53 @@
       "title": "ThinkingEffortPreset",
       "type": "string"
     },
+    "TokenQuantiles": {
+      "additionalProperties": false,
+      "description": "Descriptive token counts; input/output scope is identified by the parent field.",
+      "properties": {
+        "p50": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P50"
+        },
+        "p90": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P90"
+        },
+        "p99": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P99"
+        }
+      },
+      "title": "TokenQuantiles",
+      "type": "object"
+    },
     "UseCaseId": {
       "enum": [
         "writing-email",
@@ -724,10 +886,14 @@
         },
         "active_users": {
           "default": 25,
+          "description": "Employee seats, not peak requests",
           "maximum": 100000,
           "minimum": 1,
           "title": "Active Users",
           "type": "integer"
+        },
+        "arrival": {
+          "$ref": "#/$defs/ArrivalPattern"
         },
         "avg_input_tokens": {
           "default": 15000,
@@ -752,6 +918,7 @@
         },
         "concurrent_agent_instances": {
           "default": 8,
+          "description": "Retained sessions, fleet-wide",
           "minimum": 1,
           "title": "Concurrent Agent Instances",
           "type": "integer"
@@ -809,6 +976,17 @@
           "title": "Has Verification Agent Layer",
           "type": "boolean"
         },
+        "input_token_quantiles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TokenQuantiles"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "max_acceptable_ttft_seconds": {
           "anyOf": [
             {
@@ -847,6 +1025,31 @@
           "default": 20.0,
           "title": "Min Acceptable Tps"
         },
+        "occupied_prompt_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Effective occupied prompt including scaffolding; None uses t_in_hat",
+          "title": "Occupied Prompt Tokens"
+        },
+        "output_token_quantiles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TokenQuantiles"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "peak_concurrent_requests": {
           "default": 5,
           "minimum": 1,
@@ -867,9 +1070,39 @@
           "title": "Reasoning Token Multiplier",
           "type": "number"
         },
+        "retained_active_overlap": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retained Active Overlap"
+        },
+        "retained_sessions_scope": {
+          "const": "fleet-wide",
+          "default": "fleet-wide",
+          "title": "Retained Sessions Scope",
+          "type": "string"
+        },
         "thinking_effort_preset": {
           "$ref": "#/$defs/ThinkingEffortPreset",
           "default": "medium"
+        },
+        "ttft_statistic": {
+          "default": "unspecified",
+          "enum": [
+            "unspecified",
+            "p50",
+            "p95",
+            "p99"
+          ],
+          "title": "Ttft Statistic",
+          "type": "string"
         },
         "work_schedule_mode": {
           "$ref": "#/$defs/WorkScheduleMode",

@@ -182,6 +182,14 @@
           ],
           "title": "Rental Id"
         },
+        "requirements": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementEvidence"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
         "risk": {
           "title": "Risk",
           "type": "number"
@@ -216,6 +224,17 @@
             }
           ],
           "title": "Utilization"
+        },
+        "workload": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkloadResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -364,6 +383,15 @@
         },
         "name": {
           "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "default": "unmet",
+          "enum": [
+            "unmet",
+            "unknown"
+          ],
+          "title": "Status",
           "type": "string"
         },
         "threshold": {
@@ -657,6 +685,64 @@
       "title": "RankingMethod",
       "type": "string"
     },
+    "RequirementEvidence": {
+      "additionalProperties": false,
+      "description": "A configured check or unresolved service requirement, with its existing origin.",
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "planning_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "met",
+                "unmet",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Status"
+        },
+        "status": {
+          "enum": [
+            "met",
+            "unmet",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "status",
+        "detail"
+      ],
+      "title": "RequirementEvidence",
+      "type": "object"
+    },
     "SizingResult": {
       "additionalProperties": false,
       "properties": {
@@ -852,6 +938,18 @@
             }
           ]
         },
+        "capacity_formula_streams": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capacity Formula Streams"
+        },
         "capacity_insufficient": {
           "title": "Capacity Insufficient",
           "type": "boolean"
@@ -906,6 +1004,18 @@
         "munich_vs_romania_personnel_savings_monthly": {
           "title": "Munich Vs Romania Personnel Savings Monthly",
           "type": "number"
+        },
+        "output_demand_tokens_month": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Demand Tokens Month"
         },
         "resale_retention_3yr": {
           "title": "Resale Retention 3Yr",
@@ -997,10 +1107,86 @@
       ],
       "title": "ValueOrigin",
       "type": "object"
+    },
+    "WorkloadResult": {
+      "additionalProperties": false,
+      "properties": {
+        "kappa_mega": {
+          "title": "Kappa Mega",
+          "type": "number"
+        },
+        "monthly_output_demand": {
+          "title": "Monthly Output Demand",
+          "type": "number"
+        },
+        "monthly_requests": {
+          "title": "Monthly Requests",
+          "type": "integer"
+        },
+        "monthly_tokens": {
+          "title": "Monthly Tokens",
+          "type": "number"
+        },
+        "nu_verify": {
+          "title": "Nu Verify",
+          "type": "number"
+        },
+        "out_think": {
+          "title": "Out Think",
+          "type": "number"
+        },
+        "s_effective": {
+          "title": "S Effective",
+          "type": "number"
+        },
+        "t_in_hat": {
+          "title": "T In Hat",
+          "type": "number"
+        },
+        "t_out_hat": {
+          "title": "T Out Hat",
+          "type": "number"
+        },
+        "tau": {
+          "title": "Tau",
+          "type": "number"
+        }
+      },
+      "required": [
+        "monthly_requests",
+        "s_effective",
+        "t_in_hat",
+        "t_out_hat",
+        "out_think",
+        "kappa_mega",
+        "nu_verify",
+        "tau",
+        "monthly_tokens",
+        "monthly_output_demand"
+      ],
+      "title": "WorkloadResult",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
+    "evidence_backed_ranked": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RankedCandidate"
+      },
+      "title": "Evidence Backed Ranked",
+      "type": "array"
+    },
+    "evidence_status": {
+      "default": "insufficient_evidence",
+      "enum": [
+        "insufficient_evidence",
+        "no_known_feasible_option"
+      ],
+      "title": "Evidence Status",
+      "type": "string"
+    },
     "explanation": {
       "anyOf": [
         {

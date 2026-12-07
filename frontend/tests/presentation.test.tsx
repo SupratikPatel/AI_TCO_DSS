@@ -25,13 +25,14 @@ describe('12.5, 34.1-7, 43.6 shared executive presentation', () => {
   });
   it('shows exactly five ordered rank-one cards with missing metrics and both savings', () => {
     const { container } = render(<KpiRibbon data={result} loading={false} currency="USD" fx={1} onRejected={() => {}} />);
-    expect([...container.querySelectorAll('.kpi-label')].map(e => e.textContent)).toEqual(['Recommended architecture', 'Break-even horizon', 'Monthly staffing savings', 'Performance', 'Cluster utilization']);
+    expect([...container.querySelectorAll('.kpi-label')].map(e => e.textContent)).toEqual(['Provisional modeled candidate', 'Break-even horizon', 'Monthly staffing savings', 'Performance estimates', 'Modeled monthly token load']);
     expect(screen.getByText('No break-even within 60 months')).toBeTruthy();
     expect(screen.getByText('$1,234.57')).toBeTruthy();
     expect(screen.getByText(/Compliance tax delta: -\$12.35/)).toBeTruthy();
-    expect(screen.getByText('TTFT: Not applicable')).toBeTruthy();
+    expect(screen.getByText('TTFT: Unknown')).toBeTruthy();
     expect(screen.getByText('70.0%')).toBeTruthy();
-    expect(screen.getByText('Viable')).toBeTruthy();
+    expect(screen.queryByText('Viable')).toBeNull();
+    expect(screen.getByText(/Output-token demand \/ estimated output capacity/)).toBeTruthy();
   });
   it.each([['loading', 'Calculating…'], ['error', 'Unavailable'], ['empty', 'No feasible option']] as const)('clears numeric values for %s and exposes rejected results on empty', (state, title) => {
     const onRejected = vi.fn();
@@ -42,10 +43,31 @@ describe('12.5, 34.1-7, 43.6 shared executive presentation', () => {
     expect(container.textContent).not.toContain('70.0%');
     if (state === 'empty') { fireEvent.click(screen.getByRole('button', { name: 'Review rejected candidates' })); expect(onRejected).toHaveBeenCalledOnce(); }
   });
-  it.each([[.54, 'Idle capacity warning'], [.55, 'Below threshold'], [.699, 'Below threshold'], [1, 'Viable'], [1.01, 'Capacity insufficient'], [null, 'Not applicable']] as const)('classifies utilization %s without relying on colour', (utilization, badge) => {
+  it('A1?A3 exposes the 25-seat workload and provisional evidence beside the result', () => {
+    const data = structuredClone(result);
+    data.scenario = { workload: { active_users: 25, peak_concurrent_requests: 5, concurrent_agent_instances: 8, daily_requests_per_user: 40, working_days_per_month: 22, active_hours_per_month: 176, prompt_cache_hit_rate: .5 }, sizing: { target_context_length: 128000 } } as Schema['Scenario'];
+    const c = data.recommendation.ranked[0].evaluation;
+    c.utilization = .3710598;
+    c.workload = { t_in_hat: 48000, monthly_output_demand: 82500000, t_out_hat: 3750 } as Schema['WorkloadResult'];
+    c.tco = { ...c.tco, capacity_tokens_month: 222336000, aggregate_tps: { value: 350.9, unit: 'tok/s', origin: { origin: 'formula', source_ids: ['ASSUMPTION-MVP'] } }, capacity_formula_streams: 10 } as unknown as Schema['TcoResult'];
+    c.sizing = { max_concurrent_users: 10 } as Schema['SizingResult'];
+    render(<KpiRibbon data={data} loading={false} currency="USD" fx={1} onRejected={() => {}} />);
+    expect(screen.getByText('37.1%')).toBeTruthy();
+    expect(screen.getByLabelText('Workload assumptions').textContent).toContain('25 employees');
+    expect(screen.getByLabelText('Workload assumptions').textContent).toContain('5 peak simultaneous requests');
+    expect(screen.getByLabelText('Workload assumptions').textContent).toContain('8 retained agents fleet-wide');
+    expect(screen.getByLabelText('Workload assumptions').textContent).toContain('48,000');
+    expect(screen.getByLabelText('Workload assumptions').textContent).toContain('50%');
+    expect(screen.getByText(/10 formula streams.*5 declared peak/)).toBeTruthy();
+    expect(screen.getByText(/No evidence-backed service recommendation/)).toBeTruthy();
+    expect(screen.queryByText('Idle capacity warning')).toBeNull();
+  });
+  it.each([.54, .55, .699, 1, 1.01, null])('A2 keeps token load %s free of service viability badges', utilization => {
     const data = structuredClone(result); data.recommendation.ranked[0].evaluation.utilization = utilization;
-    render(<KpiRibbon data={data} loading={false} currency="EUR" fx={1.2} onRejected={() => {}} />);
-    expect(screen.getAllByText(badge).length).toBeGreaterThan(0);
+    render(<KpiRibbon data={data} loading={false} currency="USD" fx={1} onRejected={() => {}} />);
+    if (utilization !== null) expect(screen.getByText(`${(utilization * 100).toFixed(1)}%`)).toBeTruthy();
+    for (const obsolete of ['Viable', 'Idle capacity warning', 'Below threshold', 'Capacity insufficient']) expect(screen.queryByText(obsolete)).toBeNull();
+    expect(screen.getByText('Output-token demand / estimated output capacity')).toBeTruthy();
   });
   it('does not attribute the D-09 fallback anchor break-even to an API winner', () => {
     const data = structuredClone(result); data.recommendation.ranked[0].evaluation.kind = 'api'; data.recommendation.ranked[0].evaluation.candidate_id = 'remote';
@@ -72,6 +94,8 @@ describe('35.4, 37.1/4, 43.3/6 typed chart semantics', () => {
       expect(figure.layout.yaxis?.tickprefix).toBe('€');
       expect(figure.layout.yaxis?.tickformat).toBe(',.2f');
       expect(figure.layout.shapes?.some(s => s.type === 'rect')).toBe(true);
+      expect(figure.layout.annotations?.some(a => a.text === 'Modeled token load below 70% budget threshold')).toBe(true);
+      expect(figure.layout.annotations?.some(a => a.text?.includes('Danger Zone'))).toBe(false);
       expect(figure.data.some(t => t.name === 't* = 1 · C · EU-pinned API')).toBe(true);
       expect(figure.data.some(t => t.name?.startsWith('t*') && t.name.includes('Consumer'))).toBe(false);
     }

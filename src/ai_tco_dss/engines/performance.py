@@ -162,6 +162,7 @@ def compute_performance(inp: PerformanceInput, params: EngineParameters) -> Perf
     if not 0.0 <= r_cache <= 1.0:
         raise EngineInputError("r_cache", f"[0.0, 1.0], got {r_cache}", model.id)
     context = options.target_context_length
+    prompt_anchor = inp.profile.occupied_prompt_tokens or options.performance_prompt_tokens
     warnings: list[str] = []
     traces: list[FormulaTrace] = []
 
@@ -192,7 +193,7 @@ def compute_performance(inp: PerformanceInput, params: EngineParameters) -> Perf
     offload = uses_offload(hardware)
     if not offload:
         decode, trace = _formula_decode(inp, params)
-    record = lookup(BenchmarkMetric.DECODE_TPS, options.performance_prompt_tokens)
+    record = lookup(BenchmarkMetric.DECODE_TPS, prompt_anchor)
     if record is not None:
         decode, trace = _measured(record, "decode_tps", TPS)
     if decode is not None:
@@ -217,7 +218,7 @@ def compute_performance(inp: PerformanceInput, params: EngineParameters) -> Perf
 
     # Prefill (21.1, 21.7)
     prefill: Metric | None = None
-    record = lookup(BenchmarkMetric.PREFILL_TPS, options.performance_prompt_tokens)
+    record = lookup(BenchmarkMetric.PREFILL_TPS, prompt_anchor)
     base = hardware.base_prefill_tps_at_32k
     if record is not None:
         prefill, trace = _measured(record, "prefill_tps", TPS)
@@ -239,10 +240,11 @@ def compute_performance(inp: PerformanceInput, params: EngineParameters) -> Perf
     # Latency concerns the effective workload prompt, not the decode context/capacity.
     # No contract currently describes an observed eviction/rebuild event, so a plain
     # TTFT observation cannot replace the formula's explicit rebuild term.
+    occupied_prompt = inp.profile.occupied_prompt_tokens or inp.workload.t_in_hat
     record = (
         None
         if inp.sizing.context_eviction_risk
-        else lookup(BenchmarkMetric.TTFT_S, round(inp.workload.t_in_hat))
+        else lookup(BenchmarkMetric.TTFT_S, round(occupied_prompt))
     )
     if record is not None:
         ttft, trace = _measured(record, "ttft_s", "s")
@@ -254,9 +256,10 @@ def compute_performance(inp: PerformanceInput, params: EngineParameters) -> Perf
             else BETA_UNOPTIMIZED
         )
         rate = prefill.value * beta
-        value = inp.workload.t_in_hat * (1 - r_cache) / rate
-        symbolic = "TTFT = T_in_hat * (1 - r_cache) / (prefill_TPS * beta_backend)"
-        substituted = f"{inp.workload.t_in_hat} * (1 - {r_cache}) / ({prefill.value} * {beta})"
+        value = occupied_prompt * (1 - r_cache) / rate
+        prompt_name = "occupied_prompt" if inp.profile.occupied_prompt_tokens else "T_in_hat"
+        symbolic = f"TTFT = {prompt_name} * (1 - r_cache) / (prefill_TPS * beta_backend)"
+        substituted = f"{occupied_prompt} * (1 - {r_cache}) / ({prefill.value} * {beta})"
         if inp.sizing.context_eviction_risk:
             value += context / rate
             symbolic += " + target_context / (prefill_TPS * beta_backend)"

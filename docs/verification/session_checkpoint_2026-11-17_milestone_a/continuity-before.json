@@ -1,0 +1,50 @@
+[
+  {
+    "path": "progress.md",
+    "sha256": "b6e77935f1f392d0c4661a529760c89445e641e6de6e13e99e056d4bf06e210d"
+  },
+  {
+    "path": "README.md",
+    "sha256": "719ffda83ff1d6abc52073a74d38f72a3fe5c83e19adbda2c7964858e37b840f"
+  },
+  {
+    "path": "docs/REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md",
+    "sha256": "edfda751ac755f46744c834b428c26f1b5cb6f3561182bdef0d84dad7d0faf88"
+  },
+  {
+    "path": "docs/REMODELING_MILESTONE_A_2026-11-17.md",
+    "sha256": "7314f2afea060b95f0df9b1a44688eea5c12c3504fc894539c9071ced477de8a"
+  },
+  {
+    "path": "docs/REMODELING_PLAN_2026-11-17.md",
+    "sha256": "fe9ddfc65e9bd87fcae76f6044aa4e03164a71ff0804ecc33dd9705efa41a806"
+  },
+  {
+    "path": "docs/SESSION_HANDOFF_2026-11-17.md",
+    "sha256": "1efdd00b92789d4fcf5691edf2052f3fa987d90fae425bf2021aa860ffe67fa8"
+  },
+  {
+    "path": "docs/FLEET_COST_STATE_SCOPE_2026-11-17.md",
+    "sha256": "3d2c65e6a156138a48064e49d8515a24eb1155175d650558da89574f2b08418c"
+  },
+  {
+    "path": "docs/UNFINISHED_TASKS.md",
+    "sha256": "c9295ea34488170f110638291c7126ecfd26309f57818e81e46f3505fc05ca53"
+  },
+  {
+    "path": "docs/START_NEXT_SESSION_2026-11-17.txt",
+    "sha256": "1f6668817ffb282262af69190323aef38412453207427c564dee7fb3e3126887"
+  },
+  {
+    "path": "specs/08_MVP_DESIGN_REFERENCE.md",
+    "sha256": "2db5416a85236319599850dcdbbf68e024120489dd1e8f929d6223a1a00c6148"
+  },
+  {
+    "path": "specs/09_WEB_FRONTEND_MIGRATION.md",
+    "sha256": "d23d45f6a0796408740ba78c888758cc35b176a187ea74d8ccd342d1ad8bb8fa"
+  },
+  {
+    "path": ".kiro/specs/ai-tco-dss-mvp/tasks.md",
+    "sha256": "c49a6edf7c7339805439f8301d2f61a031007dbe9c8437aa0ac0d61be82676e6"
+  }
+]

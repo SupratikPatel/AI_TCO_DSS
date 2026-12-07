@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\TUM\\Thesis\\AI_TCO_DSS\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/unit/test_session_artefacts.py",
+    "tests/unit/test_repository_layout.py",
+    "tests/unit/test_contracts.py",
+    "tests/unit/test_schema_export.py",
+    "-q"
+  ],
+  "exit_code": 0
+}

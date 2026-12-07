@@ -21,12 +21,17 @@ from pydantic import BaseModel
 from pydantic.fields import FieldInfo
 
 from ai_tco_dss.domain import (
+    ArrivalPattern,
     CandidateEvaluation,
     Contract,
+    DeploymentIntent,
     LifecycleClocks,
     ModelSpec,
     MonthlyTcoPoint,
+    Scenario,
     SourceEntry,
+    TokenQuantiles,
+    WorkloadProfile,
 )
 
 MODULES = ("base", "catalog", "scenario", "results", "inputs", "requests")
@@ -145,10 +150,63 @@ def _fix_lifecycle(kwargs: dict[str, Any]) -> dict[str, Any]:
     return kwargs
 
 
+def _fix_quantiles(kwargs: dict[str, Any]) -> dict[str, Any]:
+    keys = [key for key in ("p50", "p90", "p99") if kwargs[key] is not None]
+    if not keys:
+        kwargs["p50"] = 1
+    else:
+        kwargs.update(zip(keys, sorted(kwargs[key] for key in keys), strict=True))
+    return kwargs
+
+
+def _fix_arrival(kwargs: dict[str, Any]) -> dict[str, Any]:
+    if kwargs["burst_requests"] is not None and kwargs["burst_window_seconds"] is None:
+        kwargs["burst_window_seconds"] = 1.0
+    if kwargs["burst_window_seconds"] is not None and kwargs["burst_requests"] is None:
+        kwargs["burst_requests"] = 1
+    return kwargs
+
+
+def _fix_deployment(kwargs: dict[str, Any]) -> dict[str, Any]:
+    if kwargs["topology"] == "replica-fleet":
+        kwargs["active_replicas"] = kwargs["active_replicas"] or 1
+    else:
+        kwargs.update(active_replicas=None, spare_replicas=0)
+    return kwargs
+
+
+def _fix_workload(kwargs: dict[str, Any]) -> dict[str, Any]:
+    if kwargs["retained_active_overlap"] is not None:
+        kwargs["retained_active_overlap"] = min(
+            kwargs["retained_active_overlap"],
+            kwargs["concurrent_agent_instances"],
+            kwargs["peak_concurrent_requests"],
+        )
+    return kwargs
+
+
+def _fix_scenario(kwargs: dict[str, Any]) -> dict[str, Any]:
+    profile, options = kwargs["workload"], kwargs["sizing"]
+    if profile.occupied_prompt_tokens is not None:
+        kwargs["workload"] = profile.model_copy(
+            update={
+                "occupied_prompt_tokens": min(
+                    profile.occupied_prompt_tokens, options.target_context_length
+                )
+            }
+        )
+    return kwargs
+
+
 FIXUPS: dict[type[BaseModel], Callable[[dict[str, Any]], dict[str, Any]]] = {
     SourceEntry: _fix_source_entry,
     ModelSpec: _fix_model_spec,
     LifecycleClocks: _fix_lifecycle,
+    TokenQuantiles: _fix_quantiles,
+    ArrivalPattern: _fix_arrival,
+    DeploymentIntent: _fix_deployment,
+    WorkloadProfile: _fix_workload,
+    Scenario: _fix_scenario,
 }
 
 FX_OVERRIDE = st.none() | st.decimals(
@@ -203,7 +261,7 @@ def for_contract(cls: type[BaseModel]) -> st.SearchStrategy[Any]:
         override = FIELD_OVERRIDES.get((cls.__name__, name))
         strategy = override() if override else for_type(info.annotation, list(info.metadata))
         if not info.is_required():
-            strategy = st.just(info.default) | strategy
+            strategy = st.just(info.get_default(call_default_factory=True)) | strategy
         fields[name] = strategy
     fixup = FIXUPS.get(cls, lambda kwargs: kwargs)
     return st.fixed_dictionaries(fields).map(lambda kwargs: cls(**fixup(dict(kwargs))))

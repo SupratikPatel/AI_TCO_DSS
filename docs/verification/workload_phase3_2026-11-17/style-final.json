@@ -1,0 +1,45 @@
+[
+  {
+    "command": [
+      "uv",
+      "run",
+      "ruff",
+      "check",
+      "src/ai_tco_dss/domain/scenario.py",
+      "src/ai_tco_dss/domain/inputs.py",
+      "src/ai_tco_dss/domain/results.py",
+      "src/ai_tco_dss/domain/__init__.py",
+      "src/ai_tco_dss/decision/candidates.py",
+      "src/ai_tco_dss/decision/filters.py",
+      "src/ai_tco_dss/engines/performance.py",
+      "src/ai_tco_dss/engines/tco.py",
+      "src/ai_tco_dss/services/scenario_service.py",
+      "src/ai_tco_dss/api/app.py",
+      "tests/unit/test_workload_semantics.py",
+      "tests/property/strategies.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "uv",
+      "run",
+      "ruff",
+      "format",
+      "--check",
+      "src/ai_tco_dss/domain/scenario.py",
+      "src/ai_tco_dss/domain/inputs.py",
+      "src/ai_tco_dss/domain/results.py",
+      "src/ai_tco_dss/domain/__init__.py",
+      "src/ai_tco_dss/decision/candidates.py",
+      "src/ai_tco_dss/decision/filters.py",
+      "src/ai_tco_dss/engines/performance.py",
+      "src/ai_tco_dss/engines/tco.py",
+      "src/ai_tco_dss/services/scenario_service.py",
+      "src/ai_tco_dss/api/app.py",
+      "tests/unit/test_workload_semantics.py",
+      "tests/property/strategies.py"
+    ],
+    "exit_code": 0
+  }
+]

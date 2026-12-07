@@ -1,0 +1,41 @@
+Resume work in C:\TUM\Thesis\AI_TCO_DSS.
+Read progress.md first, then docs/REMODELING_PHASE3_2026-11-17.md,
+docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md,
+docs/REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md and docs/UNFINISHED_TASKS.md.
+Read CLAUDE.md, .kiro/specs/ai-tco-dss-mvp/requirements.md,
+.kiro/specs/ai-tco-dss-mvp/design.md and .kiro/specs/ai-tco-dss-mvp/tasks.md,
+then docs/REMODELING_PLAN_2026-11-17.md.
+Milestone A phases 1-2 are complete; phase 3 workload/deployment semantics is now
+implemented and verified, engine/result 0.1.6, scenario schema 2. Reuse its proof:
+906 Python passes / 13 skips / 3 historical xfails; 34 component tests; browser
+coverage 74 other cases + 12 final no-update visual checks (86 cases total).
+Continue phase 4 exact artifact/task identity in bounded increments. Do not repeat
+completed work or broaden calibration/fleet claims from passing software checks.
+Preserve schema-2 migration: old unversioned imports keep legacy-catalog behavior;
+explicit shared-server prices one selected deployment independently of cost model.
+Dedicated-per-employee and complete-replica-fleet intent round-trips, but calculations
+must remain blocked until workload allocation/joint state/cost integration exists.
+Retained sessions remain fleet-wide; nullable overlap is declared, not deduplicated.
+Occupied effective prompt is distinct from monthly means and target context capacity.
+Token quantiles and arrival descriptors are descriptive, not a queueing/service model.
+Current scalar timing cannot satisfy p50/p95/p99 targets. Keep these checks unknown.
+The small-Qwen4 priority was checked first; read
+docs/QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md. Exact small identity/revision/release
+remains unresolved; the primary Nov 16 announcement still calls smaller open weights
+forthcoming. Reuse that bounded check unless a new official model link is supplied.
+No model was added and no Max score/specification was transferred to a small artifact.
+The saved 25-seat Spark INT2 case still has five peak requests, eight retained agents,
+37.1% monthly modeled token load and ten formula streams. Phase 6 batching correction,
+phase 5 joint memory, quality and loaded SLA remain pending. Ranking is provisional.
+Preserve measured-first matching and simultaneous resident peak policy.
+No minimum-precision policy, guessed quality multiplier or fixed users/machine rule.
+Reuse plan_fleet/cost_fleet. Mac purchase options remain M5 only.
+No hardware rental, paid inference or model-weight download. No benchmark machine.
+Preserve staging, archives, failed/interrupted logs, unknowns and unrelated files.
+Never commit/push, unstage prior work, rewrite history/evidence or print/test secrets.
+The old 5173/8000 development session was preserved; inspect listeners and restart
+its backend before expecting the new contract. Isolated browser servers use 8011.
+Update continuity/correction records after implemented changes and affected checks.
+No not-started task remains in original MVP Tasks 1-13; U-02 through U-08 remain open.
+Completed priority in this session (reuse its saved outcome):
+Research the intended small Qwen4 model first, then continue implementation.

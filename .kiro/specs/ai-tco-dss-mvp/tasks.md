@@ -1,5 +1,22 @@
 # Implementation Plan: AI TCO DSS MVP
 
+**Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
+skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
+(74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
+mypy, catalog/API drift and frontend types/lint/build pass. Proof:
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next; empirical U tasks
+remain open. Old checkpoints below remain historical proof.
+
+**Latest post-MVP increment:** phase 3 is implemented (engine/result 0.1.6, scenario schema 2); see docs/REMODELING_PHASE3_2026-11-17.md. Continue phase 4 after verification. Dedicated/fleet calculation gates remain for phases 5-7; no U task or empirical calibration is closed. The small-Qwen4 check ran first with unresolved identity/release. Original Tasks 1-13 and prior proof remain complete.
+
+**Post-MVP continuation (2026-11-17):** original Tasks 1-13 remain complete.
+Remodeling Milestone A phases 1-2 are delivered and verified (engine/result 0.1.5).
+Use progress.md and docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md for phase 3
+and the optional small-Qwen4 research branch. U-02 through U-08 remain open.
+Do not restart a completed MVP task or interpret its checkmarks as empirical
+calibration, artifact quality or loaded-service validation.
+
+
 ## Overview
 
 **Revised 2026-11-07:** Tasks 1-7 are historical completed work. Tasks 8-13 below

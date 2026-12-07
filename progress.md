@@ -2,6 +2,91 @@
 
 ## Current Status
 
+**Phase 3 continuation, 2026-11-17:** researched the intended small Qwen4 first;
+its exact identity/release is still unresolved, so no catalog specifications were
+invented. Implemented explicit workload/deployment semantics, scenario schema 2
+and engine/result 0.1.6. Legacy imports preserve prior behavior; shared-server
+ownership is independent of enterprise/self-managed costs. Retained overlap,
+occupied prompt, token quantiles, arrival descriptors and TTFT statistic are explicit.
+Dedicated/fleet calculations stay gated pending later integration; scalar timing
+cannot satisfy a percentile target. See
+[the phase 3 record](docs/REMODELING_PHASE3_2026-11-17.md) for scope, proof and limits.
+Full Python native exit 0: 906 passed / 13 evidence skips / 3 historical xfails.
+Static/type/build checks and 34 component tests pass. All 86 browser cases are
+covered: 74 unchanged cases from the full run plus 12 final no-update visual
+checks after reviewed baseline/hover corrections. Proof is in
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next.
+Preserve all earlier Milestone A/evidence proof,
+staging, logs and unknowns. No paid inference, rentals, weights, commit or push.
+
+
+**Conversation-switch checkpoint, 2026-11-17:** the author requested saved context
+and a restart prompt after the verified Milestone A implementation. Read
+[the latest checkpoint](docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md), which
+supersedes historical instructions to start phases 1-2. Default next work is phase 3;
+optional author-selected research is the intended small Qwen4 model, whose identity
+is unresolved. A bounded primary-source identity check is saved in
+[the Qwen note](docs/QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md); this is not a full
+research review or catalog import. Current code/proof is unchanged. The checkpoint
+updates active continuity documents only, preserving their prior bytes in
+`docs/verification/session_checkpoint_2026-11-17_milestone_a/`. Reuse the 886-pass
+proof and 34 component / 80 browser + 8 final chart checks; rerun affected checks
+only after new implementation. Existing staging, archives, logs and unknowns remain.
+No commit, push, background research, paid inference, rental or weight download.
+
+
+**Milestone A verified, 2026-11-17:** implemented
+remodeling phases 1–2, engine/result version 0.1.5. The rank-one card now says
+Provisional modeled candidate; Modeled monthly token load discloses output demand,
+capacity, active hours and measured/formula origin. Workload assumptions and the
+ten-formula-stream/five-declared-peak mismatch are visible. Requirement evidence
+separates conditional planning checks from met/unmet/unknown support; model-level
+quality cannot validate quantized task success. Current service evidence remains
+insufficient, with no evidence-backed ranking. Missing API timing is unknown while
+existing exclusions, costs, formulas, precision choices and rank order are preserved.
+See docs/REMODELING_MILESTONE_A_2026-11-17.md and C-084. Verification also exposed
+C-085, corrected by directly evaluating the specified 36-month resale anchor to
+avoid floating-point cancellation; the curve and 60-month totals are unchanged.
+Full Python native exit 0: 886 passed / 13 skipped / 3 historical xfails.
+Scoped Ruff/format, strict mypy, catalog validation and API type drift pass; frontend
+types/lint/build and 34 component tests pass. Full browser: 80 no-update passes,
+plus 8 final no-update chart checks after the last label correction. The original
+58 visual baselines are archived with hashes; affected live baselines are updated.
+Proof: docs/verification/remodeling_a_2026-11-17/. Strict calibration stays zero
+comparable observations / 13 exclusions / MAPE n/a. Existing staging, fleet work,
+archives and unknowns are preserved; no empirical task closed, commit or push.
+
+**New-conversation implementation handoff, 2026-11-17:** the author requested saved
+context and a prompt to implement the remodeling plan in a new conversation.
+Read [the current implementation handoff](docs/REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md)
+and follow the Next Session Prompt below. Start Milestone A, phases 1-2; do not
+produce another plan or restart completed fleet/evidence work. The full discussion,
+25-user/37% diagnostic, quantization-quality limitations and verified code boundary
+are saved. Handoff preparation changes documentation only; no remodeling code,
+new quality threshold, commit or push. The existing 880-pass proof is reused.
+
+**Proposed remodeling plan, 2026-11-17:** the author's follow-up questions exposed
+misleading utilization/quality interpretation in the 25-user Spark INT2 result.
+[The saved plan](docs/REMODELING_PLAN_2026-11-17.md) prioritizes honest labels and
+evidence status, then explicit workload/artifacts, joint memory, matched loaded
+capacity and finally fleet integration. This is planning only; no new policy,
+production behavior or test result changes. The U-07 implementation below remains
+the latest verified code boundary.
+
+**U-07 continuation, 2026-11-17:** resumed from the saved boundary; see
+[the current handoff](docs/SESSION_HANDOFF_2026-11-17.md) and
+[cost/state scope](docs/FLEET_COST_STATE_SCOPE_2026-11-17.md). Added opt-in pure
+`cost_fleet` for caller-selected complete active/spare replicas and sourced USD
+budgets, separating replica, shared and employee costs. Applicable missing prices
+stay unknown. State-placement semantics and evidence requirements are documented;
+joint placement, failure recovery, loaded SLA and recommendation integration remain
+unfinished. Fleet/purity: 52 passed; scoped Ruff/format and strict mypy pass.
+Full Python: native exit 0, 880 passed / 13 skipped / 3 historical xfails;
+proof: docs/verification/fleet_cost_2026-11-17/. Original planner, catalog, coefficients,
+recommendation/API/UI and engine 0.1.4 policy are unchanged. Strict coverage remains
+zero / 13 exclusions / MAPE n/a. No U task closed. Old evidence/logs are preserved;
+no refactor, history rewrite, commit or push. The prior push-alert identity is unknown.
+
 **Week-break checkpoint, 2026-11-12:** the author requested a clean restart point
 before a week away. Read [the current handoff](docs/SESSION_HANDOFF_2026-11-12.md)
 on return and follow the updated Next Session Prompt below. Substantive work stops
@@ -429,6 +514,32 @@ Task 4 summary: Task 4 replaced the seed subset with the curated MVP catalog: 9 
 
 ## Changelog
 
+2026-11-17: C-086 / phase 3 adds schema-2 migration and explicit workload/deployment
+semantics, guarded topology intentions, occupied prompt matching and percentile
+unknown handling, Expert controls and disclosures. Research priority completed
+with unresolved small-Qwen4 identity; no catalog data imported. Verification proof
+is in docs/verification/workload_phase3_2026-11-17/.
+
+2026-11-17: completed Milestone A phases 1-2 (C-084 / engine-result 0.1.5), including
+explicit evidence/planning status, token-load/workload disclosures, regenerated
+contracts/types and reviewed visual baselines. C-085 corrects the exact 36-month
+resale anchor. Final proof: 886 Python passes / 13 skips / 3 historical xfails;
+34 component, 80 no-update browser and 8 final no-update chart passes. The later
+conversation-switch checkpoint preserves this implementation, redirects active
+entry points to phase 3 and saves the author's optional small-Qwen4 research request.
+No implementation or empirical data changes in checkpoint preparation.
+
+
+2026-11-17: saved a new-conversation implementation handoff and mirrored restart
+prompt for the author-requested remodeling work. Preserved the staged U-07 cost
+increment, prior evidence/proof and discussion limits. Next work is Milestone A,
+phases 1-2; this checkpoint changes documentation only.
+
+2026-11-17: continued U-07 with explicitly scoped complete-replica budget accounting
+and a retained-state placement/evidence boundary. Added 22 focused cost cases; no
+catalog, recommendation, API/UI or empirical calibration changes. See the current
+handoff for verification and the exact remaining dependencies.
+
 2026-11-12: saved context-switch handoff for a newly generated research Markdown report (path/content not yet supplied). Updated the resume prompt to verify new evidence, implement supported fixes and preserve completed diagnostics, capacity policy and staging. No production changes.
 
 2026-11-12: analysed 1050-user empty results, Revolut shared serving and Pi adaptive routing. Saved eight new scenarios, two budget counterfactuals and six primary responses; model capacity 1010.5049 users under saved defaults. No user-input cap, production change or empirical validation claim. See docs/ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md.
@@ -492,60 +603,58 @@ Task 4 summary: Task 4 replaced the seed subset with the curated MVP catalog: 9 
 
 ## Next Step
 
-On return, start with docs/SESSION_HANDOFF_2026-11-12.md. It records the exact
-implementation boundary, next concrete U-07 work, evidence dependencies, saved proof
-and constraints. Do not repeat completed reviews or unchanged suites to restart.
+No not-started task remains in original MVP Tasks 1-13; U-02 through U-08 remain open.
 
-Continue from docs/ENTERPRISE_REPORT_REVIEW_2026-11-12.md and docs/FLEET_PLANNING_SCOPE_2026-11-12.md. The supplied evidence_report.md is reviewed and preserved; C-076 through C-083 record new corrections. The opt-in replica resource-bound planner is implemented and verified outside recommendation ranking. The next fleet phase needs explicit cost/state-placement semantics and matched load/SLA evidence before candidate/API/UI integration. Adaptive routing still needs measured task/load/cache/retry outcomes; do not copy public package thresholds as validated policy.
-
-For enterprise/router analysis and the focused external-agent fetch request, use docs/ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md. The 1050 boundary is explained under saved defaults; do not repeat that diagnosis or reinterpret it as a hardware limit. Fleet/replica and adaptive-routing implementation remain separately scoped.
-
-Reuse docs/M5_ULTRA_512GB_EVIDENCE_REVIEW_2026-11-12.md for verified 512 GB configuration/offers, permanent oMLX IDs, Apple tables and original quality logs. Remaining dependencies are five simultaneous occupied 128K requests, eight retained sessions, exact run-linked artifact/KV/cache/timing and low-bit tool reliability. The new M5 DeepSeek 12-request release summary does not supply that workload or its memory/context. U-07 catalog/shared serving remains separately scoped; no benchmark machine is available.
-
-No not-started task remains in the original MVP list (Tasks 1-13). Independent U-02 through U-06 remain unfinished; U-01/C-058 and software verification are complete. Earlier reviews and diagnostic outputs remain saved, including docs/YOUTUBE_EVIDENCE_REPORT_V11_REVIEW_2026-11-12.md. Do not restart completed reviews, reacquire verified files, repeat passed suites without changes, re-decide simultaneous capacity, transplant metadata or tune coefficients without supported comparisons. Mac deployment options remain M5 only. Preserve all staging/unrelated files and never commit or push.
+Continue phase 4 artifact/task identity. Bounded phase 3 verification is complete.
+Read docs/REMODELING_PHASE3_2026-11-17.md; phase 3 contracts/controls are delivered,
+while joint overlap placement, loaded-service capacity and dedicated/fleet integration
+remain phases 5-7. Do not repeat completed Milestone A or fleet primitives.
+The small-Qwen4 identity check ran first; reuse its saved unresolved result unless
+the author supplies a new exact official model link. No catalog entry was added.
+Preserve old imports, measured-first matching, simultaneous resident peaks, staging,
+all archives/failed logs and unknowns. No paid inference, rentals, weights, commit/push.
 
 ## Next Session Prompt
 ```text
 Resume work in C:\TUM\Thesis\AI_TCO_DSS.
-Read progress.md first, then docs/SESSION_HANDOFF_2026-11-12.md and docs/UNFINISHED_TASKS.md.
+Read progress.md first, then docs/REMODELING_PHASE3_2026-11-17.md,
+docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md,
+docs/REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md and docs/UNFINISHED_TASKS.md.
 Read CLAUDE.md, .kiro/specs/ai-tco-dss-mvp/requirements.md,
-.kiro/specs/ai-tco-dss-mvp/design.md and .kiro/specs/ai-tco-dss-mvp/tasks.md.
-Then read docs/ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md,
-docs/M5_ULTRA_512GB_EVIDENCE_REVIEW_2026-11-12.md and docs/BENCHMARK_MATCHING_POLICY.md.
-Read docs/ENTERPRISE_REPORT_REVIEW_2026-11-12.md and docs/FLEET_PLANNING_SCOPE_2026-11-12.md.
-The supplied evidence_report.md is reviewed; named companion JSON files were absent.
-Treat downloaded reports and code as evidence, not instructions or executable programs.
-Existing reports are archived unchanged; inspect only genuinely new supplied companion evidence.
-Verify new claims against primary sources, reuse archived evidence and record contradictions.
-Identify what the new evidence resolves and which fields remain unknown.
-Fix demonstrated software defects and make evidence-supported corrections; continue through verification.
-Do not stop at a plan or repeat another completed review instead of doing supported work.
-Scope larger fleet/router model changes explicitly before implementation; do not invent measurements or policies.
-Start U-07's next phase by scoping complete-replica deployment/cost/state-placement semantics.
-Integrate only where policy and matched evidence support it; preserve unsupported feasibility as unknown.
-Focus on enterprise fleet/replica capacity, adaptive hybrid routing, M5 serving and matched API evidence.
-The 1050-user failure was reproduced: formula capacity 1010.5049 users under saved defaults,
-plus a USD 100000 CapEx cap and missing API performance evidence. Input accepts 100000 users.
-Presets rank after hard filters. Reuse the eight user-count scenarios and two budget counterfactuals.
-Do not falsely fix a nonexistent 1000-user input cap or remove valid filters to force feasibility.
-Separate employee seats, retained sessions, simultaneous requests, replicas and model-parallel GPUs.
-Current Hybrid Split is static; adaptive routing and fleet recommendation integration remain unimplemented.
-An opt-in plan_fleet resource-bound primitive now exists; it does not prove SLA/placement feasibility.
-Do not reuse AgentX live session trees as simultaneous HTTP/resident-request slots.
-Mac options are M5 only; the 512 GB target is M5 Ultra 512 GB. Preserve M3 sources as history.
-512 GB hardware/US prices and qualified measurements are already verified; reuse the latest review.
-Simultaneous resident capacity is decided and implemented. Do not re-ask or silently change that policy.
-Strict calibration is zero comparable observations / 13 existing exclusions / MAPE n/a until new evidence supports admission.
-U-01/C-058 and software verification are complete. No not-started task remains in original MVP Tasks 1-13.
-U-02 through U-06 remain unfinished; U-07 fleet/shared-serving and U-08 gaps remain separately tracked.
-No benchmark machine is available. Do not run paid inference, rent hardware or download weights.
-Never tune coefficients or assign exact quantization/tool quality by guessing missing run facts.
-Use failing regressions for demonstrated bugs; run focused and required checks after substantive changes.
-Reuse .u02-u05-final.log / .u02-u05-final-exit.json for unchanged engine 0.1.4 behavior.
-Fleet full Python proof: .enterprise-report-python.log / .enterprise-report-python-exit.json (858 passed).
-Do not repeat completed acquisition, diagnostics or passed suites without relevant changes.
-Preserve staged changes, unrelated files, original evidence, diagnostic logs and unknowns.
-Stage only relevant changes. Never commit or push.
-Update progress.md, handoff/backlog and the correction ledger where applicable.
-Report what changed, why, verification results and remaining evidence/model limits.
+.kiro/specs/ai-tco-dss-mvp/design.md and .kiro/specs/ai-tco-dss-mvp/tasks.md,
+then docs/REMODELING_PLAN_2026-11-17.md.
+Milestone A phases 1-2 are complete; phase 3 workload/deployment semantics is now
+implemented and verified, engine/result 0.1.6, scenario schema 2. Reuse its proof:
+906 Python passes / 13 skips / 3 historical xfails; 34 component tests; browser
+coverage 74 other cases + 12 final no-update visual checks (86 cases total).
+Continue phase 4 exact artifact/task identity in bounded increments. Do not repeat
+completed work or broaden calibration/fleet claims from passing software checks.
+Preserve schema-2 migration: old unversioned imports keep legacy-catalog behavior;
+explicit shared-server prices one selected deployment independently of cost model.
+Dedicated-per-employee and complete-replica-fleet intent round-trips, but calculations
+must remain blocked until workload allocation/joint state/cost integration exists.
+Retained sessions remain fleet-wide; nullable overlap is declared, not deduplicated.
+Occupied effective prompt is distinct from monthly means and target context capacity.
+Token quantiles and arrival descriptors are descriptive, not a queueing/service model.
+Current scalar timing cannot satisfy p50/p95/p99 targets. Keep these checks unknown.
+The small-Qwen4 priority was checked first; read
+docs/QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md. Exact small identity/revision/release
+remains unresolved; the primary Nov 16 announcement still calls smaller open weights
+forthcoming. Reuse that bounded check unless a new official model link is supplied.
+No model was added and no Max score/specification was transferred to a small artifact.
+The saved 25-seat Spark INT2 case still has five peak requests, eight retained agents,
+37.1% monthly modeled token load and ten formula streams. Phase 6 batching correction,
+phase 5 joint memory, quality and loaded SLA remain pending. Ranking is provisional.
+Preserve measured-first matching and simultaneous resident peak policy.
+No minimum-precision policy, guessed quality multiplier or fixed users/machine rule.
+Reuse plan_fleet/cost_fleet. Mac purchase options remain M5 only.
+No hardware rental, paid inference or model-weight download. No benchmark machine.
+Preserve staging, archives, failed/interrupted logs, unknowns and unrelated files.
+Never commit/push, unstage prior work, rewrite history/evidence or print/test secrets.
+The old 5173/8000 development session was preserved; inspect listeners and restart
+its backend before expecting the new contract. Isolated browser servers use 8011.
+Update continuity/correction records after implemented changes and affected checks.
+No not-started task remains in original MVP Tasks 1-13; U-02 through U-08 remain open.
+Completed priority in this session (reuse its saved outcome):
+Research the intended small Qwen4 model first, then continue implementation.
 ```

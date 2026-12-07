@@ -6,12 +6,18 @@ import type { Schema } from '../src/api/client';
 const fixture = json as Schema['TcoAccounting'];
 
 afterEach(cleanup);
+it('keeps unknown token capacity distinct from a modeled deficit', () => {
+  render(<TcoAccounting data={{ ...fixture, utilization_text: 'Not available' }} currency="USD" warnings={[]} insufficient meetsThreshold={false} />);
+  expect(screen.getByText('TOKEN CAPACITY UNKNOWN')).toBeTruthy();
+  expect(screen.queryByText('MODELED TOKEN CAPACITY DEFICIT')).toBeNull();
+});
 it('explains simulator costs, assumptions and disabled zero values without asserting APIs are cheaper', () => {
   render(<TcoAccounting data={fixture} currency="USD" warnings={[]} insufficient={false} meetsThreshold={false} />);
   expect(screen.getByText('Monthly cash operating costs')).toBeTruthy();
   expect(screen.getByText('Monthly modeled economic costs')).toBeTruthy();
   expect(screen.getByText('before resale; resale disabled')).toBeTruthy();
-  expect(screen.getByText(/Utilization: 4.7%/)).toBeTruthy();
+  expect(screen.getByText(/Modeled monthly token load: 4.7%/)).toBeTruthy();
+  expect(screen.getByText(/output-token demand.*estimated output capacity/)).toBeTruthy();
   expect(screen.getByText('$308,347.20')).toBeTruthy();
   expect(screen.getByText('$17,322.31')).toBeTruthy();
   expect(screen.getByText(/49 months/)).toBeTruthy();

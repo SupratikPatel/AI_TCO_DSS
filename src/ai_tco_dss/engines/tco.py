@@ -41,6 +41,8 @@ def resale_value(capex: float, retention_3yr: float, month: int) -> float:
         raise EngineInputError("month", f"an integer from 0 to {HORIZON_MONTHS}, got {month}")
     if not 0.0 <= retention_3yr <= 1.0:
         raise EngineInputError("resale_value_retention_3yr", f"[0.0, 1.0], got {retention_3yr}")
+    if month == RESALE_REFERENCE_MONTH:
+        return capex * retention_3yr
     return capex * max(0.0, 1 - (1 - retention_3yr) * month / RESALE_REFERENCE_MONTH)
 
 
@@ -142,6 +144,7 @@ def _trace(name: str, symbolic: str, substituted: str, result: float, unit: str)
 
 def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
     """Cost components, 60-month TCO and Utilization of one on-premise deployment."""
+    inp.deployment.require_supported_calculation()
     hw, fin, profile, sizing, perf = (
         inp.hardware,
         inp.financials.effective_costs(),
@@ -166,7 +169,10 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
 
     warnings: list[str] = []
     traces: list[FormulaTrace] = []
-    per_seat = hw.deployment_mode == DeploymentMode.PER_SEAT_WORKSTATION
+    per_seat = (
+        inp.deployment.topology == "legacy-catalog"
+        and hw.deployment_mode == DeploymentMode.PER_SEAT_WORKSTATION
+    )
     units = profile.active_users if per_seat else inp.nodes
     gpu_count = units * hw.gpus_per_unit.value
 
@@ -342,11 +348,14 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
     demand = inp.workload.monthly_output_demand * inp.demand_share
     aggregate: Metric | None = None
     capacity: float | None = None
+    formula_streams: int | None = None
     undefined_reason: str | None = None
     if not sizing.is_feasible:
         undefined_reason = "the Sizing_Engine marked the deployment infeasible"
     else:
-        aggregate, aggregate_trace = _aggregate_tps(inp, params, target_context, units_factor)
+        aggregate, aggregate_trace, formula_streams = _aggregate_tps(
+            inp, params, target_context, units_factor
+        )
         if aggregate is None:
             undefined_reason = "no decode TPS is available"
         else:
@@ -402,6 +411,8 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
         munich_vs_romania_personnel_savings_monthly=savings,
         aggregate_tps=aggregate,
         capacity_tokens_month=capacity,
+        capacity_formula_streams=formula_streams,
+        output_demand_tokens_month=demand,
         utilization=utilization,
         meets_70_percent_utilization_threshold=meets,
         capacity_insufficient=insufficient,
@@ -414,9 +425,10 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
 
 def _aggregate_tps(
     inp: TcoInput, params: EngineParameters, target_context: int, units_factor: int
-) -> tuple[Metric | None, FormulaTrace]:
+) -> tuple[Metric | None, FormulaTrace, int | None]:
     """Measured aggregate_tps record (23.3) or the saturating batching fallback (23.4, D-07)."""
     hw, sizing = inp.hardware, inp.sizing
+    prompt_anchor = inp.profile.occupied_prompt_tokens or inp.options.performance_prompt_tokens
     record = select_benchmark(
         BenchmarkQuery(
             conditions=deployment_conditions(
@@ -432,11 +444,11 @@ def _aggregate_tps(
             model_id=sizing.model_id,
             hardware_id=hw.id,
             precision=sizing.precision,
-            target_context=inp.options.performance_prompt_tokens,
+            target_context=prompt_anchor,
             tolerance=params.context_match_tolerance,
         )
     )
-    if record is not None and inp.options.performance_prompt_tokens is not None:
+    if record is not None and prompt_anchor is not None:
         value = record.value * units_factor
         trace = _trace(
             "aggregate_tps",
@@ -447,11 +459,11 @@ def _aggregate_tps(
             TPS,
         )
         origin = ValueOrigin(origin="measured", source_ids=(record.source_id,))
-        return Metric(value=value, unit=TPS, origin=origin), trace
+        return Metric(value=value, unit=TPS, origin=origin), trace, None
     decode = inp.performance.decode_tps
     empty = _trace("aggregate_tps", "not available", "no decode TPS", 0.0, TPS)
     if decode is None:
-        return None, empty
+        return None, empty, None
     nodes = inp.nodes
     n = min(sizing.max_concurrent_users, params.batch_streams_cap_per_node * nodes)
     c = params.batching_contention
@@ -472,4 +484,4 @@ def _aggregate_tps(
         TPS,
     )
     origin = ValueOrigin(origin="formula", source_ids=tuple(dict.fromkeys(sources)))
-    return Metric(value=value, unit=TPS, origin=origin), trace
+    return Metric(value=value, unit=TPS, origin=origin), trace, n

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\npx.cmd",
+    "playwright",
+    "test",
+    "--config",
+    "docs\\verification\\workload_phase3_2026-11-17\\playwright.config.ts",
+    "--output",
+    "docs\\verification\\workload_phase3_2026-11-17\\browser-update-artifacts",
+    "--update-snapshots"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 478.0785799026489
+}

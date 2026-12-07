@@ -3,7 +3,7 @@
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 
 from ai_tco_dss.domain.base import Contract
 from ai_tco_dss.domain.benchmark_conditions import BenchmarkConditions
@@ -23,15 +23,86 @@ from ai_tco_dss.domain.enums import (
     UseCaseId,
     WorkScheduleMode,
 )
+from ai_tco_dss.domain.errors import EngineInputError
 
 Ratio = Annotated[float, Field(ge=0.0, le=1.0)]
 Positive = Annotated[float, Field(gt=0.0)]
 NonNegative = Annotated[float, Field(ge=0.0)]
 
 
+class TokenQuantiles(Contract):
+    """Descriptive token counts; input/output scope is identified by the parent field."""
+
+    p50: int | None = Field(None, ge=1)
+    p90: int | None = Field(None, ge=1)
+    p99: int | None = Field(None, ge=1)
+
+    @model_validator(mode="after")
+    def ordered(self) -> "TokenQuantiles":
+        known = [v for v in (self.p50, self.p90, self.p99) if v is not None]
+        if not known or known != sorted(known):
+            raise ValueError("token quantiles require p50 <= p90 <= p99")
+        return self
+
+
+class ArrivalPattern(Contract):
+    """Declared load descriptors; monthly demand does not imply any arrival process."""
+
+    requests_per_second: float | None = Field(None, gt=0)
+    burst_requests: int | None = Field(None, ge=1)
+    burst_window_seconds: float | None = Field(None, gt=0)
+    trace_reference: str | None = Field(None, min_length=1)
+
+    @model_validator(mode="after")
+    def complete_burst(self) -> "ArrivalPattern":
+        if (self.burst_requests is None) != (self.burst_window_seconds is None):
+            raise ValueError("burst_requests and burst_window_seconds must be supplied together")
+        return self
+
+
+class DeploymentIntent(Contract):
+    """Serving topology, separate from hardware archetype and priced operations."""
+
+    topology: Literal[
+        "legacy-catalog", "shared-server", "dedicated-per-employee", "replica-fleet"
+    ] = "legacy-catalog"
+    active_replicas: int | None = Field(None, ge=1)
+    spare_replicas: int = Field(0, ge=0)
+
+    @model_validator(mode="after")
+    def replica_counts(self) -> "DeploymentIntent":
+        if self.topology == "replica-fleet":
+            if self.active_replicas is None:
+                raise ValueError("replica-fleet requires explicit active_replicas")
+        elif self.active_replicas is not None or self.spare_replicas:
+            raise ValueError(
+                "replica counts apply only to replica-fleet, not nodes or employee seats"
+            )
+        return self
+
+    def require_supported_calculation(self) -> None:
+        if self.topology not in ("legacy-catalog", "shared-server"):
+            raise EngineInputError(
+                "deployment.topology",
+                "legacy-catalog or shared-server; dedicated and fleet calculations require "
+                "workload allocation, joint state placement and cost integration (phases 5-7)",
+            )
+
+
 class WorkloadProfile(Contract):
-    active_users: int = Field(25, ge=1, le=100_000)
-    concurrent_agent_instances: int = Field(8, ge=1)
+    active_users: int = Field(25, ge=1, le=100_000, description="Employee seats, not peak requests")
+    concurrent_agent_instances: int = Field(8, ge=1, description="Retained sessions, fleet-wide")
+    retained_sessions_scope: Literal["fleet-wide"] = "fleet-wide"
+    retained_active_overlap: int | None = Field(None, ge=0)
+    occupied_prompt_tokens: int | None = Field(
+        None,
+        ge=1,
+        description="Effective occupied prompt including scaffolding; None uses t_in_hat",
+    )
+    input_token_quantiles: TokenQuantiles | None = None
+    output_token_quantiles: TokenQuantiles | None = None
+    arrival: ArrivalPattern = Field(default_factory=ArrivalPattern)
+    ttft_statistic: Literal["unspecified", "p50", "p95", "p99"] = "unspecified"
     daily_requests_per_user: int = Field(40, ge=1, le=10_000)
     working_days_per_month: int = Field(22, ge=1, le=31)
     avg_input_tokens: int = Field(15000, ge=1, le=1_000_000)
@@ -54,6 +125,16 @@ class WorkloadProfile(Contract):
     active_hours_per_month: int = Field(176, ge=1, le=744)
     min_acceptable_tps: float | None = Field(20.0, ge=1.0)
     max_acceptable_ttft_seconds: float | None = Field(15.0, ge=0.5)
+
+    @model_validator(mode="after")
+    def bounded_overlap(self) -> "WorkloadProfile":
+        if self.retained_active_overlap is not None and self.retained_active_overlap > min(
+            self.concurrent_agent_instances, self.peak_concurrent_requests
+        ):
+            raise ValueError(
+                "retained_active_overlap cannot exceed retained sessions or peak requests"
+            )
+        return self
 
 
 class EnterpriseFinancials(Contract):
@@ -135,11 +216,42 @@ class DecisionOptions(Contract):
 
 
 class Scenario(Contract):
+    schema_version: Literal[2] = 2
+    deployment: DeploymentIntent = Field(default_factory=DeploymentIntent)
+    migration_notes: tuple[str, ...] = ()
     workload: WorkloadProfile
     financials: EnterpriseFinancials
     sizing: SizingOptions
     decision: DecisionOptions
     fx_override: float | None = Field(default=None, ge=0.5, le=2.0)
+
+    @model_validator(mode="before")
+    @classmethod
+    def migrate_legacy(cls, value: object) -> object:
+        if isinstance(value, dict) and "schema_version" not in value:
+            if "migration_notes" in value and not isinstance(
+                value["migration_notes"], (tuple, list)
+            ):
+                raise ValueError("migration_notes must be a sequence of strings")
+            return {
+                **value,
+                "schema_version": 2,
+                "migration_notes": (
+                    *value.get("migration_notes", ()),
+                    "Migrated unversioned scenario to schema 2. Missing topology uses legacy "
+                    "catalog behavior; missing retained scope uses fleet-wide; omitted overlap, "
+                    "arrival and TTFT percentile stay unspecified. Explicit values, token means "
+                    "and context limits are preserved.",
+                ),
+            }
+        return value
+
+    @model_validator(mode="after")
+    def occupied_prompt_fits_context(self) -> "Scenario":
+        prompt = self.workload.occupied_prompt_tokens
+        if prompt is not None and prompt > self.sizing.target_context_length:
+            raise ValueError("workload.occupied_prompt_tokens exceeds sizing.target_context_length")
+        return self
 
     @field_validator("fx_override")
     @classmethod

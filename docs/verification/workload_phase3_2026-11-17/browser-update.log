@@ -1,0 +1,185 @@
+[WebServer] INFO:     Started server process [28176]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+Running 86 tests using 1 worker
+
+(node:25296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 frontend\tests\accounting.spec.ts:3:1 › simulator calculations explain source assumptions, zero costs and resale without changing ranking (4.7s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-light-1280-win32.png is re-generated, writing actual.
+  ✓   2 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 1280 (3.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-dark-1280-win32.png is re-generated, writing actual.
+  ✓   3 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 1280 (3.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-light-1440-win32.png is re-generated, writing actual.
+  ✓   4 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 1440 (2.9s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-dark-1440-win32.png is re-generated, writing actual.
+  ✓   5 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 1440 (3.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-light-768-win32.png is re-generated, writing actual.
+  ✓   6 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 768 (3.1s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-dark-768-win32.png is re-generated, writing actual.
+  ✓   7 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 768 (3.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-light-390-win32.png is re-generated, writing actual.
+  ✓   8 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 390 (2.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\accounting.spec.ts-snapshots\accounting-dark-390-win32.png is re-generated, writing actual.
+  ✓   9 frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 390 (2.8s)
+  ✓  10 frontend\tests\audit.spec.ts:4:1 › Task 12 selected audit, exact JSON and active-currency ZIP downloads (9.5s)
+  ✓  11 frontend\tests\audit.spec.ts:38:1 › Task 12 pending, failed, empty and failed downloads cannot export stale results (7.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-light-1280-win32.png is re-generated, writing actual.
+  ✓  12 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 1280 (6.9s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-dark-1280-win32.png is re-generated, writing actual.
+  ✓  13 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 1280 (6.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-light-1440-win32.png is re-generated, writing actual.
+  ✓  14 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 1440 (6.3s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-dark-1440-win32.png is re-generated, writing actual.
+  ✓  15 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 1440 (6.6s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-light-768-win32.png is re-generated, writing actual.
+  ✓  16 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 768 (7.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-dark-768-win32.png is re-generated, writing actual.
+  ✓  17 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 768 (7.1s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-light-390-win32.png is re-generated, writing actual.
+  ✓  18 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 390 (5.9s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\audit.spec.ts-snapshots\audit-dark-390-win32.png is re-generated, writing actual.
+  ✓  19 frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 390 (6.4s)
+  ✓  20 frontend\tests\audit.spec.ts:93:1 › Task 12 ignores delayed audit selection and cancels obsolete downloads (9.5s)
+  ✓  21 frontend\tests\cutover.spec.ts:3:1 › Task 13 43.7 two independent browsers keep scenario, selection and currency isolated (6.2s)
+  ✓  22 frontend\tests\expert.spec.ts:10:1 › Task 10 full Expert inputs, preset initialization, paired ranks and Normal reset (30.1/3/4, 33.3-5) (7.2s)
+  ✓  23 frontend\tests\expert.spec.ts:34:1 › Task 10 invalid FX and weights retain valid results; currency never recomputes (12.4/8, 43.7) (4.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-light-1280-win32.png is re-generated, writing actual.
+  ✓  24 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 1280 (6.9s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-dark-1280-win32.png is re-generated, writing actual.
+  ✓  25 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 1280 (7.4s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-light-1440-win32.png is re-generated, writing actual.
+  ✓  26 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 1440 (7.5s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-dark-1440-win32.png is re-generated, writing actual.
+  ✓  27 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 1440 (7.5s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-light-768-win32.png is re-generated, writing actual.
+  ✓  28 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 768 (7.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-dark-768-win32.png is re-generated, writing actual.
+  ✓  29 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 768 (8.3s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-light-390-win32.png is re-generated, writing actual.
+  ✓  30 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 390 (6.7s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-dark-390-win32.png is re-generated, writing actual.
+  ✓  31 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 390 (7.0s)
+  ✘  32 frontend\tests\expert.spec.ts:68:1 › Task 10 Expert payload and server validation retain inputs (33.3, 43.7) (30.6s)
+(node:27924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  33 frontend\tests\expert.spec.ts:96:1 › Task 10 active FX display, USD ranking/break-even invariants and delayed mode transitions (7.2s)
+  ✓  34 frontend\tests\expert.spec.ts:134:1 › Task 10 retained TCO projection keeps its own FX after a failed recalculation (5.7s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-validation-light-win32.png is re-generated, writing actual.
+  ✓  35 frontend\tests\expert.spec.ts:153:40 › Task 10 inline validation reference light (7.6s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-validation-dark-win32.png is re-generated, writing actual.
+  ✓  36 frontend\tests\expert.spec.ts:153:40 › Task 10 inline validation reference dark (7.5s)
+  ✓  37 frontend\tests\onboarding.spec.ts:3:1 › recommendations wait for the first applied scenario (3.9s)
+  ✓  38 frontend\tests\peak-capacity.spec.ts:3:1 › simultaneous peak capacity rejects a three-slot local option with a visible reason (3.3s)
+  ✓  39 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 1280 (3.3s)
+  ✓  40 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 1280 (3.5s)
+  ✓  41 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 1440 (2.9s)
+  ✓  42 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 1440 (2.8s)
+  ✓  43 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 768 (2.9s)
+  ✓  44 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 768 (3.0s)
+  ✓  45 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 390 (3.0s)
+  ✓  46 frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 390 (3.1s)
+  ✓  47 frontend\tests\presentation.spec.ts:48:1 › Task 11 34.5/6/7 missing, empty, loading and error KPI semantics (6.0s)
+  ✓  48 frontend\tests\presentation.spec.ts:81:1 › Task 11 43.7 TCO and memory preserve each other and rank-one KPIs (4.0s)
+  ✓  49 frontend\tests\ranking.spec.ts:3:1 › Task 9 Normal controls, Python ranking, rejection reasons and currency (8.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-light-1280-win32.png is re-generated, writing actual.
+  ✓  50 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1280 (4.6s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-dark-1280-win32.png is re-generated, writing actual.
+  ✓  51 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 1280 (5.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-light-1440-win32.png is re-generated, writing actual.
+  ✓  52 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1440 (4.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-dark-1440-win32.png is re-generated, writing actual.
+  ✓  53 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 1440 (5.2s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-light-768-win32.png is re-generated, writing actual.
+  ✓  54 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 768 (4.1s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-dark-768-win32.png is re-generated, writing actual.
+  ✓  55 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 768 (4.3s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-light-390-win32.png is re-generated, writing actual.
+  ✓  56 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 390 (3.5s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-dark-390-win32.png is re-generated, writing actual.
+  ✓  57 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 390 (3.9s)
+  ✓  58 frontend\tests\ranking.spec.ts:50:1 › Task 9 loading, server error, empty and stale results are distinct (4.9s)
+  ✓  59 frontend\tests\ranking.spec.ts:75:1 › Task 9 slow superseded recommendations and independent memory inputs (6.4s)
+  ✓  60 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 1280 (4.2s)
+  ✓  61 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 1280 (4.9s)
+  ✓  62 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 1440 (4.2s)
+  ✓  63 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 1440 (4.8s)
+  ✓  64 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 768 (5.0s)
+  ✓  65 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 768 (4.5s)
+  ✓  66 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure light 390 (4.8s)
+  ✓  67 frontend\tests\remodeling.spec.ts:4:3 › Milestone A saved Spark disclosure dark 390 (4.3s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\self-managed.spec.ts-snapshots\self-managed-light-1280-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\self-managed.spec.ts-snapshots\self-managed-dark-1280-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\self-managed.spec.ts-snapshots\self-managed-light-390-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\self-managed.spec.ts-snapshots\self-managed-dark-390-win32.png is re-generated, writing actual.
+  ✓  68 frontend\tests\self-managed.spec.ts:3:1 › one user can compare purchase and electricity with a literal cheapest preset (14.4s)
+  ✓  69 frontend\tests\web.spec.ts:3:1 › 43.4/43.7 real size/TCO controls, display currency and validation (3.0s)
+  ✓  70 frontend\tests\web.spec.ts:26:1 › 43.7 catalog error, retry, loading and server error retain distinct states (3.3s)
+  ✓  71 frontend\tests\web.spec.ts:59:1 › 43.7 initial loading keeps the reference shell and no invented results (2.2s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-oom-win32.png is re-generated, writing actual.
+  ✓  72 frontend\tests\web.spec.ts:73:1 › 43.7 infeasible memory is a result, keyboard tabs and expert disclosure work (5.0s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-1280-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-light-1280-win32.png is re-generated, writing actual.
+  ✓  73 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1280 (6.5s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-1280-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-dark-1280-win32.png is re-generated, writing actual.
+  ✓  74 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1280 (6.9s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-1440-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-light-1440-win32.png is re-generated, writing actual.
+  ✓  75 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1440 (6.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-1440-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-dark-1440-win32.png is re-generated, writing actual.
+  ✓  76 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1440 (7.1s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-768-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-light-768-win32.png is re-generated, writing actual.
+  ✓  77 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 768 (5.6s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-768-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-dark-768-win32.png is re-generated, writing actual.
+  ✓  78 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 768 (6.4s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-390-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-light-390-win32.png is re-generated, writing actual.
+  ✓  79 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 390 (5.2s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-390-win32.png is re-generated, writing actual.
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\memory-dark-390-win32.png is re-generated, writing actual.
+  ✓  80 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 390 (5.4s)
+  ✓  81 frontend\tests\workload-semantics.spec.ts:3:1 › P3-5 explicit pilot workload, unknown arrivals and independent topology (6.9s)
+  ✓  82 frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review light 1280 (1.8s)
+  ✓  83 frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review dark 1280 (1.3s)
+  ✓  84 frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review light 390 (1.1s)
+  ✓  85 frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review dark 390 (1.3s)
+  ✓  86 frontend\tests\workload-semantics.spec.ts:67:1 › P3-5 saved dedicated intent reports unavailable calculations (1.2s)
+
+
+  1) frontend\tests\expert.spec.ts:68:1 › Task 10 Expert payload and server validation retain inputs (33.3, 43.7) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Concurrent agents', { exact: true })
+
+
+      70 |   await page.getByLabel('Target TPS', { exact: true }).fill('');
+      71 |   await page.getByLabel('Target TTFT (s)', { exact: true }).fill('');
+    > 72 |   await page.getByLabel('Retained sessions (fleet-wide)', { exact: true }).fill('3');
+         |                                                               ^
+      73 |   await page.getByLabel('Peak concurrent requests', { exact: true }).fill('2');
+      74 |   await page.getByLabel('Target context (tokens)', { exact: true }).fill('64000');
+      75 |   await page.getByLabel('KV quantization precision', { exact: true }).selectOption('INT4');
+        at C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts:72:63
+
+    Error Context: docs\verification\workload_phase3_2026-11-17\browser-update-artifacts\expert-Task-10-Expert-payl-c354e-on-retain-inputs-33-3-43-7-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    docs\verification\workload_phase3_2026-11-17\browser-update-artifacts\expert-Task-10-Expert-payl-c354e-on-retain-inputs-33-3-43-7-\trace.zip
+    Usage:
+
+        npx playwright show-trace docs\verification\workload_phase3_2026-11-17\browser-update-artifacts\expert-Task-10-Expert-payl-c354e-on-retain-inputs-33-3-43-7-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    frontend\tests\expert.spec.ts:68:1 › Task 10 Expert payload and server validation retain inputs (33.3, 43.7) 
+  85 passed (7.9m)

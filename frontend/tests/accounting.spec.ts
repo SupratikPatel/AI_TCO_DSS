@@ -9,7 +9,7 @@ test('simulator calculations explain source assumptions, zero costs and resale w
   const panel = page.getByRole('region', { name: 'Simulator cost accounting' });
   await expect(panel).toContainText('$308,347.20');
   await expect(panel).toContainText('$17,322.31');
-  await expect(panel).toContainText('Utilization: 4.7%');
+  await expect(panel).toContainText('Modeled monthly token load: 4.7%');
   await expect(panel).not.toContainText('likely to exceed');
   await panel.getByRole('button', { name: 'Show calculation for Hardware CapEx' }).focus();
   await page.keyboard.press('Enter');

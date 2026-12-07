@@ -3,7 +3,13 @@
 import math
 from fractions import Fraction
 
-from ai_tco_dss.domain.fleet import FleetSizingInput, FleetSizingResult
+from ai_tco_dss.domain.fleet import (
+    FleetCostComponent,
+    FleetCostInput,
+    FleetCostResult,
+    FleetSizingInput,
+    FleetSizingResult,
+)
 
 
 def plan_fleet(inp: FleetSizingInput) -> FleetSizingResult:
@@ -55,5 +61,55 @@ def plan_fleet(inp: FleetSizingInput) -> FleetSizingResult:
             "Independent resource bounds are necessary, not sufficient: ideal balance and "
             "additive output capacity do not validate joint memory placement, session affinity, "
             "arrival bursts, queueing, task quality or loaded latency."
+        ),
+    )
+
+
+def cost_fleet(inp: FleetCostInput) -> FleetCostResult:
+    """Undiscounted fixed-count budget; does not consume or validate sizing bounds."""
+    deployment = inp.deployment
+    quantities = (
+        ("replica_purchase", deployment.active_replicas + deployment.spare_replicas),
+        ("shared_setup", 1),
+        ("active_replica_monthly", deployment.active_replicas),
+        ("spare_replica_monthly", deployment.spare_replicas),
+        ("shared_monthly", 1),
+        ("employee_monthly", deployment.employee_seats),
+    )
+    prices = (
+        inp.replica_purchase,
+        inp.shared_setup,
+        inp.active_replica_monthly,
+        inp.spare_replica_monthly,
+        inp.shared_monthly,
+        inp.employee_monthly,
+    )
+    components = tuple(
+        FleetCostComponent(
+            name=name,
+            quantity=quantity,
+            unit_cost=price,
+            total_usd=0 if quantity == 0 else None if price is None else quantity * price.value,
+        )
+        for (name, quantity), price in zip(quantities, prices, strict=True)
+    )
+
+    def subtotal(items: tuple[FleetCostComponent, ...]) -> float | None:
+        values = [item.total_usd for item in items]
+        return None if None in values else sum(value for value in values if value is not None)
+
+    one_time = subtotal(components[:2])
+    monthly = subtotal(components[2:])
+    return FleetCostResult(
+        components=components,
+        one_time_usd=one_time,
+        monthly_usd=monthly,
+        cost_60m_usd=None if one_time is None or monthly is None else one_time + 60 * monthly,
+        unresolved=tuple(item.name for item in components if item.total_usd is None),
+        limitation=(
+            "Caller-declared fixed-count budget; completeness and non-overlapping costs must "
+            "be established by the caller. No resale, tax conversion or discounting is assumed. "
+            "Costing does not establish joint state placement, loaded latency, task quality, "
+            "spare readiness or deployment feasibility."
         ),
     )

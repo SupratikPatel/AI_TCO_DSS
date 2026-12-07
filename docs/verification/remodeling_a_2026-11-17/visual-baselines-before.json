@@ -1,0 +1,234 @@
+[
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-dark-1280-win32.png",
+    "sha256": "e8b4cb4399b03f98c7ac669757b2cbec5b385180cca04c8774b9fe495a6e7e0e"
+  },
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-dark-1440-win32.png",
+    "sha256": "7d4a0831b5b775186984cb464fad420ca145c41527dd7c65f3d4882cc76b0f7e"
+  },
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-dark-390-win32.png",
+    "sha256": "5389e4e01580952e3aa192631d9f8a4a2f8569ca65ac7ea229aaf23d9070dc63"
+  },
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-dark-768-win32.png",
+    "sha256": "8d9a2a64bd235a8c90b89380837b81849a190e7ff28a49aa398d97fcb393860d"
+  },
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-light-1280-win32.png",
+    "sha256": "742b0c46255d10c4f82e63f8e5ffd311a2714e5f87fd7c963727fafbf173112b"
+  },
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-light-1440-win32.png",
+    "sha256": "76ae901d7150898a1e55f08e5385d6cf3d166918bf83a62a96041af6b713c491"
+  },
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-light-390-win32.png",
+    "sha256": "d69bd7768538c6428423e3cd3226e2cb1c1113dd18e8e53153424a6ebd25932c"
+  },
+  {
+    "path": "frontend/tests/accounting.spec.ts-snapshots/accounting-light-768-win32.png",
+    "sha256": "0f9c8bcfb24f7f640144e6085ae18949b57eb70e723feb5268ea7c86b3a55785"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-dark-1280-win32.png",
+    "sha256": "97d82038492941ccad775778a77fb3feb05ce8008706e5362a597378c49e4468"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-dark-1440-win32.png",
+    "sha256": "702f87c6bf30287d2d2ed9a0a3655dd9686bb5f038ddee75d500c38babae6406"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-dark-390-win32.png",
+    "sha256": "270fa2303c72f3b91237cd946d6218a8a776eda8eaa5b1db388c74909c31f89f"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-dark-768-win32.png",
+    "sha256": "3a74f88db71e1c8fd63873fba78da019b67ab46b3a8f0bcfd4c317a61431893b"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-light-1280-win32.png",
+    "sha256": "0b7912112434f5c91e81dcc147bc4d782cc27f9f882a7fd1c2c4f4d9f3ff8e99"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-light-1440-win32.png",
+    "sha256": "3dc5e72064dbaed286ab97a0748a111a96b9d73a3a04fe4d5457558f4bb52c59"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-light-390-win32.png",
+    "sha256": "ce96b5289f603a9571d82ff011f0ed56cc6bac4efc38d068dec9a243d59dc27e"
+  },
+  {
+    "path": "frontend/tests/audit.spec.ts-snapshots/audit-light-768-win32.png",
+    "sha256": "4615c7c3d2c2c0c0392b032663a71987545d9d0136e1d5eb8f631cb52db08529"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-dark-1280-win32.png",
+    "sha256": "9adcb307d7dd115b8676bd1b2eff53411fa4397fe1ded532e2f740c0e4adba46"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-dark-1440-win32.png",
+    "sha256": "0f110a29161c9a17bbd77b71ebde46d200286da5b8b67a2658d3c66356fd066d"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-dark-390-win32.png",
+    "sha256": "dc1dfd5e7d457d91eb3bbaba760046bb5a56aee61ceb353d4fd6d9ffedc7acaa"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-dark-768-win32.png",
+    "sha256": "f4aac80009f710c48ebb9578ddde055f007ab34f6916e61ee4f0a49beacb7d7e"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-light-1280-win32.png",
+    "sha256": "82990aa4fa27769bcc4a77a55fb803df8cef45286bfe84175160933278840553"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-light-1440-win32.png",
+    "sha256": "6621d63df2f42680ffdc7d052a0854a8d89311ff23219f4c0a89a63462bd6f8f"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-light-390-win32.png",
+    "sha256": "4a709ac788f9b40abf0bf60c1834b5b0d1d73707ca4a122fab6ad65a30a1f732"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-light-768-win32.png",
+    "sha256": "b82197d53334d596f7638d5a495547f86b79cd43e3905c26b3e7984ca20ab6fc"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-validation-dark-win32.png",
+    "sha256": "d6ef8854e38779250f94f229d3120bc7f3fdabbb16c7590ae4296c761d9974e4"
+  },
+  {
+    "path": "frontend/tests/expert.spec.ts-snapshots/expert-validation-light-win32.png",
+    "sha256": "81f0200cadba739a3c0065804977831208e26f1da998ce372d6f16372f58f711"
+  },
+  {
+    "path": "frontend/tests/onboarding.spec.ts-snapshots/setup-win32.png",
+    "sha256": "6378d2698624808bb3788129e357266b2fcfeac7c52f61ba358b67be545caee0"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-dark-1280-win32.png",
+    "sha256": "fb7e4c02beac6f123231f52343b45c8cd04a77c7a89e012d7e5a5e40bae5c942"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-dark-1440-win32.png",
+    "sha256": "7d49757ff8ce9c9204ac0f24a41b1cc8095dc9842b948203198bedf921f46f1b"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-dark-390-win32.png",
+    "sha256": "694179f179d01bd69f63ea3a1a1770d580d34b49e5d009bbd821917dc3845af3"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-dark-768-win32.png",
+    "sha256": "d8ed600d4d0bbfa7d41563e7230fbf476bc7601b528e27c944ecf56582fc55c8"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-light-1280-win32.png",
+    "sha256": "7e68b2d1ad491a58f6fb467f67774147dcb9211cfe67ebba46701c4738f65b73"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-light-1440-win32.png",
+    "sha256": "bc94fc812161548d28378d9817fa6545a647fea874943c87f6defd8790edd157"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-light-390-win32.png",
+    "sha256": "fe368f2fea95422b2207ef08df05eac675abff665c89d18b980514b6ae820fbc"
+  },
+  {
+    "path": "frontend/tests/ranking.spec.ts-snapshots/ranking-light-768-win32.png",
+    "sha256": "d88f5aec847f86268800a9fad2ba14f9110069f3f5ffddc30b081d44b62156a2"
+  },
+  {
+    "path": "frontend/tests/self-managed.spec.ts-snapshots/self-managed-dark-1280-win32.png",
+    "sha256": "4554dd7b51a60e58065a4dfd7931e6954f8bb8ad6723af0730bc724950687ced"
+  },
+  {
+    "path": "frontend/tests/self-managed.spec.ts-snapshots/self-managed-dark-390-win32.png",
+    "sha256": "63d249104f2e056de9c409fed1e847e0e90b8fecde09f8bf145e8cad7f26ba3a"
+  },
+  {
+    "path": "frontend/tests/self-managed.spec.ts-snapshots/self-managed-light-1280-win32.png",
+    "sha256": "cd8c0118eae1f81899eeb8c18a6a7c1b066b31563ba3c27fb3927c54611a9a5f"
+  },
+  {
+    "path": "frontend/tests/self-managed.spec.ts-snapshots/self-managed-light-390-win32.png",
+    "sha256": "7355433953d374c1e6d8cd2a08a967668dfaf5bfd3f9986408e064c9299cc320"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/catalog-error-win32.png",
+    "sha256": "9157d87806ac8b2d38d0677f314c2e6910dcf29cef6cc85fa7403af3ec5686f6"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/catalog-loading-win32.png",
+    "sha256": "e9813612c3de04cc5056924110a619594461c8ab098cb6762d2061f6980adead"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-dark-1280-win32.png",
+    "sha256": "3ff6cd7f58e9a6ce171fcf8b8d060b385e50cc36256a1438f1fba0f812719664"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-dark-1440-win32.png",
+    "sha256": "b0b6858a6fb2f1f9c01941903d0d65b8e444e5122994fca16f4157981defaf2a"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-dark-390-win32.png",
+    "sha256": "4a821d5063923d88ded22185aa4e6af9ae684f1a0e43d693c7eebfad48cad29a"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-dark-768-win32.png",
+    "sha256": "b0bea33fea5ef478d500093cc72f3615c4f2af35861fcb6bb1e8eef991efe1e6"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-light-1280-win32.png",
+    "sha256": "c2d79e928271476f0db86880dce923b2e38775999a7c1d6f1c6b2b08d8d6b55d"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-light-1440-win32.png",
+    "sha256": "56fd0a93efb90b8732ad58fc210ba4037cbbc051a160e4d61cdc49cbfa870451"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-light-390-win32.png",
+    "sha256": "1fdecaf150052d1ec4eb35400a23cf48a372a70ead57f26bcbdc334fdc852c9d"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-light-768-win32.png",
+    "sha256": "dd33b278e699e53aa67e683cdb3dc5bd7b5f314024235df2149f8ec830ea5563"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/memory-oom-win32.png",
+    "sha256": "4b7704840bbd0b829b1801e0cbcf5d9523a8206a0b7767e1701837af1c2643e3"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-dark-1280-win32.png",
+    "sha256": "27b7d1a47ad1ec0fff331ac73983e469299cbb9cf9178891a7b1c10e7813b4bc"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-dark-1440-win32.png",
+    "sha256": "a3733725dc46588ef9cf065997f30723532178af637731e13984c5b8bb2ad9ac"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-dark-390-win32.png",
+    "sha256": "56cf35c52525eb13adc8345a705a4c84a90214bffd894ccee456080c55a0e702"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-dark-768-win32.png",
+    "sha256": "1e935df864b38ec83323f8ad1fb7af80974670f7f409597b45648d1b7bc92fe9"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-light-1280-win32.png",
+    "sha256": "d857e2aaa7ccd02f4fcf3eaa0e57951609e288849b67cd3c688fb414fd2d0c3b"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-light-1440-win32.png",
+    "sha256": "7ec327129d8bb38ee6d7d348ac747b0115cefac953bd559abbb07e7ecde9f563"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-light-390-win32.png",
+    "sha256": "e4de4fc3611004b4f5d2b84a425151cdde437cecf9ec846020f2585581048f68"
+  },
+  {
+    "path": "frontend/tests/web.spec.ts-snapshots/tco-light-768-win32.png",
+    "sha256": "c86885f0308ee759855aaab27c77ed1239840b0993dfb00eac90b272b8f19c22"
+  }
+]

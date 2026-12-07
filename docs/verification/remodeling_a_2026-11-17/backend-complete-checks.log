@@ -1,0 +1,12 @@
+
+.venv/Scripts/python.exe -m ruff check src/ai_tco_dss/domain/results.py src/ai_tco_dss/decision/candidates.py src/ai_tco_dss/decision/filters.py src/ai_tco_dss/engines/tco.py src/ai_tco_dss/services/scenario_service.py tests/unit/test_recommendation_evidence.py tests/unit/test_tco.py
+All checks passed!
+
+.venv/Scripts/python.exe -m ruff format --check src/ai_tco_dss/domain/results.py src/ai_tco_dss/decision/candidates.py src/ai_tco_dss/decision/filters.py src/ai_tco_dss/engines/tco.py src/ai_tco_dss/services/scenario_service.py tests/unit/test_recommendation_evidence.py tests/unit/test_tco.py
+7 files already formatted
+
+.venv/Scripts/python.exe -m mypy src/ai_tco_dss
+Success: no issues found in 47 source files
+
+.venv/Scripts/ai-tco-validate.exe
+Validated 9 hardware, 12 model, 3 benchmark, 9 reference files: 0 errors

@@ -175,6 +175,7 @@ def _deployment(
     params: EngineParameters,
 ) -> tuple[WorkloadResult, SizingResult, PerformanceResult | None]:
     """Workload, sizing and (for feasible pairings) performance of one deployment."""
+    scenario.deployment.require_supported_calculation()
     workload = compute_workload(
         WorkloadInput(profile=scenario.workload, model=model, harnesses=catalog.harnesses), params
     )
@@ -312,6 +313,7 @@ def _project_onprem(request: TcoRequest, *, repo: CatalogRepository | None = Non
     ref_model = _model(catalog, baselines.reference_model_id)
     tco = compute_tco(
         TcoInput(
+            deployment=scenario.deployment,
             hardware=hardware,
             nodes=nodes,
             sizing=sizing,
@@ -331,7 +333,9 @@ def _project_onprem(request: TcoRequest, *, repo: CatalogRepository | None = Non
         candidate_id=request.candidate_id,
         kind=CandidateKind.ONPREM,
         label=f"{hardware.name} x {nodes} + {model.name} {precision.value}",
-        archetype=_archetype(hardware),
+        archetype="Sovereign Shared Server"
+        if scenario.deployment.topology == "shared-server"
+        else _archetype(hardware),
         hardware_id=hardware.id,
         nodes=nodes,
         model_id=model.id,
@@ -444,6 +448,12 @@ def _recommend(catalog: Catalog, scenario: Scenario, params: EngineParameters) -
         explanation=ranking.explanation,
         ranking_error=ranking.ranking_error,
         warnings=candidates.warnings + _coverage_warnings(filtered.rejected),
+        evidence_status=(
+            "no_known_feasible_option"
+            if not filtered.feasible
+            and all(any(f.status == "unmet" for f in c.failures) for c in filtered.rejected)
+            else "insufficient_evidence"
+        ),
     )
 
 

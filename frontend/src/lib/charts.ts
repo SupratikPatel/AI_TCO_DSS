@@ -73,7 +73,7 @@ export function tcoChart(result: TcoProjection, currency: Currency, fx: number, 
   }
   const danger = result.candidate.utilization != null && result.candidate.utilization < .7;
   const shapes: Partial<Shape>[] = danger ? [{ type: 'rect', x0: 0, x1: 1, y0: 0, y1: 1, xref: 'paper', yref: 'paper', fillcolor: colors.orange, opacity: .06, line: { width: 0 }, layer: 'below' }] : [];
-  if (danger) annotations.push({ text: 'Utilization Danger Zone (<70%)', x: 0, y: 1.05, xref: 'paper', yref: 'paper', xanchor: 'left', showarrow: false, font: { size: 10 } });
+  if (danger) annotations.push({ text: 'Modeled token load below 70% budget threshold', x: 0, y: 1.05, xref: 'paper', yref: 'paper', xanchor: 'left', showarrow: false, font: { size: 10 } });
   return { data, layout: { ...base, hovermode: 'x unified', shapes, height: 440,
     margin: { l: 100, r: 18, t: 35, b: 48 },
     xaxis: { ...base.xaxis, title: { text: 'Month' }, range: [1, 60], tickvals: [1, 12, 24, 36, 48, 60] },

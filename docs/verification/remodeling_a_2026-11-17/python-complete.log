@@ -1,0 +1,79 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\TUM\Thesis\AI_TCO_DSS
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.15
+collected 902 items
+
+tests\unit\test_api.py .....                                             [  0%]
+tests\unit\test_audit_export.py ...........                              [  1%]
+tests\unit\test_baselines.py .............................               [  4%]
+tests\unit\test_benchmark_eligibility.py ........................        [  7%]
+tests\unit\test_calibration_followup.py .......                          [  8%]
+tests\unit\test_calibration_report.py .......................            [ 10%]
+tests\unit\test_charts.py ..........                                     [ 12%]
+tests\unit\test_contracts.py ..................................          [ 15%]
+tests\unit\test_decision.py ...............................              [ 19%]
+tests\unit\test_engine_purity.py ........                                [ 20%]
+tests\unit\test_fleet.py ............................................    [ 25%]
+tests\unit\test_import_boundaries.py .........                           [ 26%]
+tests\unit\test_matching_policy.py ..................................... [ 30%]
+............                                                             [ 31%]
+tests\unit\test_migration_history.py .                                   [ 31%]
+tests\unit\test_mvp_catalog.py .......................                   [ 34%]
+tests\unit\test_offline_guard.py ..                                      [ 34%]
+tests\unit\test_peak_capacity.py ..........                              [ 35%]
+tests\unit\test_performance.py ......................................... [ 40%]
+                                                                         [ 40%]
+tests\unit\test_recommendation_evidence.py ....                          [ 40%]
+tests\unit\test_reference_data.py ..................                     [ 42%]
+tests\unit\test_relocate_specs.py .....                                  [ 43%]
+tests\unit\test_repository.py ................                           [ 44%]
+tests\unit\test_repository_layout.py ................................... [ 48%]
+......                                                                   [ 49%]
+tests\unit\test_review_fixes.py ...........                              [ 50%]
+tests\unit\test_schema_export.py .....                                   [ 51%]
+tests\unit\test_session_artefacts.py .................................   [ 54%]
+tests\unit\test_settings.py ...........                                  [ 55%]
+tests\unit\test_sizing.py .............................................. [ 61%]
+.....                                                                    [ 61%]
+tests\unit\test_tco.py ................................................. [ 67%]
+...............                                                          [ 68%]
+tests\unit\test_tco_accounting.py ......                                 [ 69%]
+tests\unit\test_thesis_notes.py ...........                              [ 70%]
+tests\unit\test_timeline.py .............                                [ 72%]
+tests\unit\test_toolchain.py ........                                    [ 72%]
+tests\unit\test_topsis.py ........                                       [ 73%]
+tests\unit\test_validate_cli.py ........................................ [ 78%]
+..                                                                       [ 78%]
+tests\unit\test_web_cutover.py .....                                     [ 79%]
+tests\unit\test_web_foundation.py ..                                     [ 79%]
+tests\unit\test_workload.py ..................                           [ 81%]
+tests\calibration\test_calibration.py .sssssssssssss                     [ 82%]
+tests\calibration\test_historical_deviations.py xxx                      [ 83%]
+tests\property\test_baseline_props.py ....                               [ 83%]
+tests\property\test_calibration_props.py ..                              [ 83%]
+tests\property\test_catalog_props.py ...                                 [ 84%]
+tests\property\test_contract_props.py .................................. [ 87%]
+.................................................                        [ 93%]
+tests\property\test_decision_props.py ....                               [ 93%]
+tests\property\test_performance_props.py ......                          [ 94%]
+tests\property\test_preset_validator_props.py ..                         [ 94%]
+tests\property\test_service_determinism.py .                             [ 94%]
+tests\property\test_sizing_props.py ........                             [ 95%]
+tests\property\test_tco_props.py .....                                   [ 96%]
+tests\property\test_ui_props.py ..                                       [ 96%]
+tests\property\test_workload_props.py ..                                 [ 96%]
+tests\integration\test_concurrency_performance.py ...                    [ 97%]
+tests\integration\test_service_end_to_end.py ..................          [ 99%]
+tests\integration\test_service_validation.py .                           [ 99%]
+tests\integration\test_web_api.py ....                                   [ 99%]
+tests\integration\test_web_presentation.py ....                          [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\TUM\Thesis\AI_TCO_DSS\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====== 886 passed, 13 skipped, 3 xfailed, 1 warning in 440.36s (0:07:20) ======

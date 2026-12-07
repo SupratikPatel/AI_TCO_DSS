@@ -1,0 +1,22 @@
+docs/verification/remodeling_a_2026-11-17/browser-all-update.log:151: trailing whitespace.
++  1) frontend\tests\peak-capacity.spec.ts:3:1 › simultaneous peak capacity rejects a three-slot local option with a visible reason 
+docs/verification/remodeling_a_2026-11-17/browser-all-update.log:178: trailing whitespace.
++    frontend\tests\peak-capacity.spec.ts:3:1 › simultaneous peak capacity rejects a three-slot local option with a visible reason 
+docs/verification/remodeling_a_2026-11-17/frontend-chart-final.log:41: new blank line at EOF.
+docs/verification/remodeling_a_2026-11-17/frontend-final.log:43: new blank line at EOF.
+docs/verification/remodeling_a_2026-11-17/python-final.log:92: trailing whitespace.
++E         
+docs/verification/remodeling_a_2026-11-17/python-verified.log:84: trailing whitespace.
++tests\property\test_tco_props.py:236: 
+docs/verification/workload_phase3_2026-11-17/browser-no-update.log:2104: trailing whitespace.
++  35) frontend\tests\self-managed.spec.ts:3:1 › one user can compare purchase and electricity with a literal cheapest preset 
+docs/verification/workload_phase3_2026-11-17/browser-no-update.log:2154: trailing whitespace.
++  36) frontend\tests\web.spec.ts:73:1 › 43.7 infeasible memory is a result, keyboard tabs and expert disclosure work 
+docs/verification/workload_phase3_2026-11-17/browser-no-update.log:2639: trailing whitespace.
++    frontend\tests\self-managed.spec.ts:3:1 › one user can compare purchase and electricity with a literal cheapest preset 
+docs/verification/workload_phase3_2026-11-17/browser-no-update.log:2640: trailing whitespace.
++    frontend\tests\web.spec.ts:73:1 › 43.7 infeasible memory is a result, keyboard tabs and expert disclosure work 
+docs/verification/workload_phase3_2026-11-17/browser-update.log:155: trailing whitespace.
++  1) frontend\tests\expert.spec.ts:68:1 › Task 10 Expert payload and server validation retain inputs (33.3, 43.7) 
+docs/verification/workload_phase3_2026-11-17/browser-update.log:184: trailing whitespace.
++    frontend\tests\expert.spec.ts:68:1 › Task 10 Expert payload and server validation retain inputs (33.3, 43.7) 

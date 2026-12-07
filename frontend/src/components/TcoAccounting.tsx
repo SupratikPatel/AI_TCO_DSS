@@ -18,8 +18,8 @@ export function TcoAccounting({ data, currency, warnings, insufficient, meetsThr
     </table></div>
     <p className="accounting-context"><strong>{data.fx.rate.toFixed(6)} USD/EUR</strong> · {data.fx.is_override ? 'Original Expert FX override' : 'Original catalog FX'} · {data.fx.source_id} · {data.fx.rate_date}. Display currency changes presentation only. Equations retain USD; totals use unrounded inputs.</p>
     <div className={`notice ${insufficient || !meetsThreshold ? 'warning' : ''}`}><TriangleAlert size={20} /><div>
-      <strong>{insufficient ? 'CAPACITY DEFICIT' : meetsThreshold ? 'UTILIZATION THRESHOLD MET' : 'LOW UTILIZATION'}</strong>
-      <p>Utilization: {data.utilization_text}. Low utilization alone does not establish which option is cheaper.</p>
+      <strong>{data.utilization_text === 'Not available' ? 'TOKEN CAPACITY UNKNOWN' : insufficient ? 'MODELED TOKEN CAPACITY DEFICIT' : meetsThreshold ? 'TOKEN-LOAD BUDGET THRESHOLD MET' : 'BELOW TOKEN-LOAD BUDGET THRESHOLD'}</strong>
+      <p>Modeled monthly token load: {data.utilization_text}; output-token demand / estimated output capacity. This is not RAM/GPU occupancy or loaded-service validation. This ratio alone does not establish which option is cheaper.</p>
       {warnings.length > 0 && <p>{warnings.join(' ')}</p>}
     </div></div>
     <p className="accounting-comparison">Break-even vs Baseline C: <strong>{data.break_even_month === null ? 'No break-even within 60 months' : `${data.break_even_month} months`}</strong>. Positive 60-month savings favor local; negative savings favor the API, under these assumptions.</p>

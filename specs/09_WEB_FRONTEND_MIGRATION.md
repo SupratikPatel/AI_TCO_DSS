@@ -1,5 +1,13 @@
 # Web frontend migration — approved direction
 
+**Current delivery amendment (2026-11-17, C-084):** React/FastAPI remains the active
+architecture. Milestone A phases 1-2 are verified in engine/result 0.1.5: provisional
+rankings, separate evidence/planning status and honest token-load/workload labels.
+Existing measured origins alone do not validate a loaded service or quantized task
+quality. See [the current checkpoint](../docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md).
+No new minimum precision, frontier-equivalence claim or fleet integration is implied.
+
+
 Decision date: 2026-11-07. The author rejected the Streamlit approximation of the
 Stitch design and explicitly requested a dedicated web UI, accepting the additional
 implementation work. This document supersedes the Streamlit delivery instructions

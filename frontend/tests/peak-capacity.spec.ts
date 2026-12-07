@@ -13,6 +13,7 @@ test('simultaneous peak capacity rejects a three-slot local option with a visibl
   expect(rejected.sizing.max_concurrent_users).toBe(3);
   expect(rejected.failures).toContainEqual({
     name: 'peak_capacity',
+    status: 'unmet',
     measured: '3 resident request slots',
     threshold: '>= 5 simultaneous requests at target context',
   });

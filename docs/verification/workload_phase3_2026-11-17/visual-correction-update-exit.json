@@ -1,0 +1,16 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\npx.cmd",
+    "playwright",
+    "test",
+    "--config",
+    "docs\\verification\\workload_phase3_2026-11-17\\playwright.config.ts",
+    "--output",
+    "docs\\verification\\workload_phase3_2026-11-17\\visual-correction-update-artifacts",
+    "--grep",
+    "Task 10 Expert reference (light|dark) (768|390)|Task 9 ranking reference",
+    "--update-snapshots"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 61.279990673065186
+}

@@ -68,6 +68,7 @@ def archetype(hw: HardwareSpec) -> str:
 
 def generate_candidates(inp: CandidateInput, params: EngineParameters) -> CandidateSet:
     catalog, scenario = inp.catalog, inp.scenario
+    scenario.deployment.require_supported_calculation()
     use_case = next((u for u in catalog.use_cases if u.id == scenario.decision.use_case), None)
     if use_case is None:
         raise UnknownIdentifierError("use case", scenario.decision.use_case)
@@ -120,6 +121,7 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
             )
         return dict(
             model_id=model.id,
+            workload=workloads[model.id],
             quality=score,
             popularity=popularity.get(model.id, 0.0),
             notes=notes,
@@ -172,6 +174,7 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                 )
             tco = compute_tco(
                 TcoInput(
+                    deployment=scenario.deployment,
                     hardware=hw,
                     nodes=nodes,
                     sizing=sizing,
@@ -214,7 +217,9 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                 candidate_id=cid,
                 kind=CandidateKind.ONPREM,
                 label=f"{hw.name} x {nodes} + {model.name} {precision.value}",
-                archetype=archetype(hw),
+                archetype="Sovereign Shared Server"
+                if scenario.deployment.topology == "shared-server"
+                else archetype(hw),
                 hardware_id=hw.id,
                 nodes=nodes,
                 precision=precision,
@@ -410,7 +415,11 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
     eligible_ids = {
         c.candidate_id
         for c in apply_hard_filters(
-            FilterInput(candidates=tuple(routed), scenario=scenario, use_case=use_case), params
+            FilterInput(candidates=tuple(routed), scenario=scenario, use_case=use_case),
+            params,
+            # This internal eligibility pass keeps only IDs. Disclose evidence once
+            # on the final candidates, including their full hybrid components.
+            include_evidence=False,
         ).feasible
     }
     feasible_local = [

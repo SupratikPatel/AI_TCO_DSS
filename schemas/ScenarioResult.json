@@ -1,5 +1,65 @@
 {
   "$defs": {
+    "ArrivalPattern": {
+      "additionalProperties": false,
+      "description": "Declared load descriptors; monthly demand does not imply any arrival process.",
+      "properties": {
+        "burst_requests": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Burst Requests"
+        },
+        "burst_window_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Burst Window Seconds"
+        },
+        "requests_per_second": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requests Per Second"
+        },
+        "trace_reference": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Reference"
+        }
+      },
+      "title": "ArrivalPattern",
+      "type": "object"
+    },
     "BaselineResult": {
       "additionalProperties": false,
       "properties": {
@@ -459,6 +519,14 @@
           ],
           "title": "Rental Id"
         },
+        "requirements": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementEvidence"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
         "risk": {
           "title": "Risk",
           "type": "number"
@@ -493,6 +561,17 @@
             }
           ],
           "title": "Utilization"
+        },
+        "workload": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkloadResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -679,6 +758,44 @@
       "title": "DecisionOptions",
       "type": "object"
     },
+    "DeploymentIntent": {
+      "additionalProperties": false,
+      "description": "Serving topology, separate from hardware archetype and priced operations.",
+      "properties": {
+        "active_replicas": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Replicas"
+        },
+        "spare_replicas": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Spare Replicas",
+          "type": "integer"
+        },
+        "topology": {
+          "default": "legacy-catalog",
+          "enum": [
+            "legacy-catalog",
+            "shared-server",
+            "dedicated-per-employee",
+            "replica-fleet"
+          ],
+          "title": "Topology",
+          "type": "string"
+        }
+      },
+      "title": "DeploymentIntent",
+      "type": "object"
+    },
     "ElectricityTariffTier": {
       "enum": [
         "de-industrial-bdew",
@@ -849,6 +966,15 @@
         },
         "name": {
           "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "default": "unmet",
+          "enum": [
+            "unmet",
+            "unknown"
+          ],
+          "title": "Status",
           "type": "string"
         },
         "threshold": {
@@ -1232,6 +1358,23 @@
     "Recommendation": {
       "additionalProperties": false,
       "properties": {
+        "evidence_backed_ranked": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RankedCandidate"
+          },
+          "title": "Evidence Backed Ranked",
+          "type": "array"
+        },
+        "evidence_status": {
+          "default": "insufficient_evidence",
+          "enum": [
+            "insufficient_evidence",
+            "no_known_feasible_option"
+          ],
+          "title": "Evidence Status",
+          "type": "string"
+        },
         "explanation": {
           "anyOf": [
             {
@@ -1305,6 +1448,64 @@
       "title": "Recommendation",
       "type": "object"
     },
+    "RequirementEvidence": {
+      "additionalProperties": false,
+      "description": "A configured check or unresolved service requirement, with its existing origin.",
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValueOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "planning_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "met",
+                "unmet",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Status"
+        },
+        "status": {
+          "enum": [
+            "met",
+            "unmet",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "status",
+        "detail"
+      ],
+      "title": "RequirementEvidence",
+      "type": "object"
+    },
     "RuntimeFormat": {
       "enum": [
         "auto",
@@ -1320,6 +1521,9 @@
       "properties": {
         "decision": {
           "$ref": "#/$defs/DecisionOptions"
+        },
+        "deployment": {
+          "$ref": "#/$defs/DeploymentIntent"
         },
         "financials": {
           "$ref": "#/$defs/EnterpriseFinancials"
@@ -1337,6 +1541,20 @@
           ],
           "default": null,
           "title": "Fx Override"
+        },
+        "migration_notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Migration Notes",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": 2,
+          "default": 2,
+          "title": "Schema Version",
+          "type": "integer"
         },
         "sizing": {
           "$ref": "#/$defs/SizingOptions"
@@ -1725,6 +1943,18 @@
             }
           ]
         },
+        "capacity_formula_streams": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capacity Formula Streams"
+        },
         "capacity_insufficient": {
           "title": "Capacity Insufficient",
           "type": "boolean"
@@ -1779,6 +2009,18 @@
         "munich_vs_romania_personnel_savings_monthly": {
           "title": "Munich Vs Romania Personnel Savings Monthly",
           "type": "number"
+        },
+        "output_demand_tokens_month": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Demand Tokens Month"
         },
         "resale_retention_3yr": {
           "title": "Resale Retention 3Yr",
@@ -1919,6 +2161,53 @@
       "title": "TimelineResult",
       "type": "object"
     },
+    "TokenQuantiles": {
+      "additionalProperties": false,
+      "description": "Descriptive token counts; input/output scope is identified by the parent field.",
+      "properties": {
+        "p50": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P50"
+        },
+        "p90": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P90"
+        },
+        "p99": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P99"
+        }
+      },
+      "title": "TokenQuantiles",
+      "type": "object"
+    },
     "UseCaseId": {
       "enum": [
         "writing-email",
@@ -1976,10 +2265,14 @@
         },
         "active_users": {
           "default": 25,
+          "description": "Employee seats, not peak requests",
           "maximum": 100000,
           "minimum": 1,
           "title": "Active Users",
           "type": "integer"
+        },
+        "arrival": {
+          "$ref": "#/$defs/ArrivalPattern"
         },
         "avg_input_tokens": {
           "default": 15000,
@@ -2004,6 +2297,7 @@
         },
         "concurrent_agent_instances": {
           "default": 8,
+          "description": "Retained sessions, fleet-wide",
           "minimum": 1,
           "title": "Concurrent Agent Instances",
           "type": "integer"
@@ -2061,6 +2355,17 @@
           "title": "Has Verification Agent Layer",
           "type": "boolean"
         },
+        "input_token_quantiles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TokenQuantiles"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "max_acceptable_ttft_seconds": {
           "anyOf": [
             {
@@ -2099,6 +2404,31 @@
           "default": 20.0,
           "title": "Min Acceptable Tps"
         },
+        "occupied_prompt_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Effective occupied prompt including scaffolding; None uses t_in_hat",
+          "title": "Occupied Prompt Tokens"
+        },
+        "output_token_quantiles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TokenQuantiles"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "peak_concurrent_requests": {
           "default": 5,
           "minimum": 1,
@@ -2119,9 +2449,39 @@
           "title": "Reasoning Token Multiplier",
           "type": "number"
         },
+        "retained_active_overlap": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retained Active Overlap"
+        },
+        "retained_sessions_scope": {
+          "const": "fleet-wide",
+          "default": "fleet-wide",
+          "title": "Retained Sessions Scope",
+          "type": "string"
+        },
         "thinking_effort_preset": {
           "$ref": "#/$defs/ThinkingEffortPreset",
           "default": "medium"
+        },
+        "ttft_statistic": {
+          "default": "unspecified",
+          "enum": [
+            "unspecified",
+            "p50",
+            "p95",
+            "p99"
+          ],
+          "title": "Ttft Statistic",
+          "type": "string"
         },
         "work_schedule_mode": {
           "$ref": "#/$defs/WorkScheduleMode",
@@ -2136,6 +2496,65 @@
         }
       },
       "title": "WorkloadProfile",
+      "type": "object"
+    },
+    "WorkloadResult": {
+      "additionalProperties": false,
+      "properties": {
+        "kappa_mega": {
+          "title": "Kappa Mega",
+          "type": "number"
+        },
+        "monthly_output_demand": {
+          "title": "Monthly Output Demand",
+          "type": "number"
+        },
+        "monthly_requests": {
+          "title": "Monthly Requests",
+          "type": "integer"
+        },
+        "monthly_tokens": {
+          "title": "Monthly Tokens",
+          "type": "number"
+        },
+        "nu_verify": {
+          "title": "Nu Verify",
+          "type": "number"
+        },
+        "out_think": {
+          "title": "Out Think",
+          "type": "number"
+        },
+        "s_effective": {
+          "title": "S Effective",
+          "type": "number"
+        },
+        "t_in_hat": {
+          "title": "T In Hat",
+          "type": "number"
+        },
+        "t_out_hat": {
+          "title": "T Out Hat",
+          "type": "number"
+        },
+        "tau": {
+          "title": "Tau",
+          "type": "number"
+        }
+      },
+      "required": [
+        "monthly_requests",
+        "s_effective",
+        "t_in_hat",
+        "t_out_hat",
+        "out_think",
+        "kappa_mega",
+        "nu_verify",
+        "tau",
+        "monthly_tokens",
+        "monthly_output_demand"
+      ],
+      "title": "WorkloadResult",
       "type": "object"
     }
   },
@@ -2157,7 +2576,7 @@
       "title": "Catalog Fingerprint"
     },
     "engine_version": {
-      "default": "0.1.4",
+      "default": "0.1.6",
       "title": "Engine Version",
       "type": "string"
     },

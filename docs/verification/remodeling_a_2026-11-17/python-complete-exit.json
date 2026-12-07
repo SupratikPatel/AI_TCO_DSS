@@ -1,0 +1,13 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/unit",
+    "tests/calibration",
+    "tests/property",
+    "tests/integration"
+  ],
+  "returncode": 0,
+  "seconds": 442.2659999999996
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-17",
+  "scope": "Opt-in fleet cost accounting; no recommendation/API/UI changes",
+  "observed_checks": [
+    {
+      "command": "python -m pytest tests/unit/test_fleet.py tests/unit/test_engine_purity.py -q",
+      "exit_code": 0,
+      "passed": 52
+    },
+    {
+      "command": "python -m ruff check src tests scripts",
+      "exit_code": 0,
+      "result": "All checks passed!"
+    },
+    {
+      "command": "python -m ruff format --check src tests scripts",
+      "exit_code": 0,
+      "result": "110 files already formatted"
+    },
+    {
+      "command": "python -m mypy src/ai_tco_dss",
+      "exit_code": 0,
+      "result": "Success: no issues found in 47 source files"
+    },
+    {
+      "check": "Original plan_fleet AST equals HEAD",
+      "result": true
+    },
+    {
+      "check": "New handoff and scope relative Markdown links resolve",
+      "result": true
+    },
+    {
+      "command": "python -m pytest tests/unit/test_session_artefacts.py -q",
+      "exit_code": 0,
+      "passed": 33,
+      "note": "Run after replacing pending result text with full-suite result."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "note": "Records observed command outputs from this session; no checks rerun to write this file. Full Python native exit and output are preserved separately. Prior combined frontend/browser/launcher proof is reused."
+}

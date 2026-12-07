@@ -1,5 +1,64 @@
 # Unfinished calibration and recommendation work
 
+**Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
+skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
+(74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
+mypy, catalog/API drift and frontend types/lint/build pass. Proof:
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next; empirical U tasks
+remain open. Old checkpoints below remain historical proof.
+
+**Latest continuation:** phase 3 explicit workload/deployment contracts and controls are implemented (engine/result 0.1.6; scenario schema 2). See [the phase 3 record](REMODELING_PHASE3_2026-11-17.md). Phase 4 exact artifact/task evidence is next; joint placement, loaded SLA and dedicated/fleet integration remain unfinished. The small-Qwen4 identity check ran first and remained unresolved. No U task is closed, precision policy added or catalog observation imported.
+
+**Conversation switch, 2026-11-17:** start with
+[the latest checkpoint](SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md). Default:
+phase 3 implementation, then phase 4. Optional author-selected research:
+[identify and review the intended small Qwen4](QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md).
+Identity/release state is unresolved; no Qwen4 model was added to the catalog and
+no Max task scores were transferred to a local artifact. No U task is newly closed.
+Reuse completed research and 0.1.5 proof; preserve all older checkpoints as history.
+
+
+**Milestone A implementation, 2026-11-17:** phases 1–2 are implemented and verified
+(full Python native exit 0: 886 passed / 13 skipped / 3 historical xfails; 34
+component tests, 80 no-update browser checks + 8 final no-update chart checks). See [the implementation record](REMODELING_MILESTONE_A_2026-11-17.md).
+Results now expose provisional status, workload assumptions, monthly output-token
+load and separate evidence/planning checks. No exact-artifact task quality,
+joint-state placement or loaded SLA is inferred. Current evidence-backed ranking
+is empty; missing API timings remain unknown. This delivers the reporting subset
+of U-05/U-06, not their empirical completion. Start phase 3 next, then phase 4 in
+bounded increments. No U task is closed; preserve all historical evidence/proof. C-085 separately
+corrects rounding at the exact 36-month resale anchor; the curve and 60-month totals
+are unchanged. Proof: docs/verification/remodeling_a_2026-11-17/.
+
+The following restart notes predate the implemented Milestone A checkpoint:
+
+**Current implementation restart, 2026-11-17:** the author is switching conversations
+to implement the remodeling plan. Read
+[the current handoff](REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md) and start
+Milestone A, phases 1-2 (honest output labels, assumptions and evidence status).
+This supersedes starting with more U-07 placement work or producing another plan.
+The handoff preserves discussion conclusions, diagnostics, exact code boundary,
+proof and later dependencies. Remodeling remains unimplemented; no U task closed.
+
+**Proposed execution plan, 2026-11-17:** see
+[recommendation remodeling](REMODELING_PLAN_2026-11-17.md). It orders the work
+across U-02 through U-07 around the demonstrated 25-user Spark result: fix reporting
+and evidence status first, then workload/artifact identity, joint memory and loaded
+capacity, then fleet integration. This is a proposal, not an implemented policy or
+completion of any empirical task.
+
+**U-07 continuation, 2026-11-17:** see the
+[current handoff](SESSION_HANDOFF_2026-11-17.md) and
+[cost/state scope](FLEET_COST_STATE_SCOPE_2026-11-17.md). Added opt-in `cost_fleet`
+for explicit caller-selected active/spare counts and sourced USD budgets, keeping
+per-replica, shared and employee costs separate. Missing applicable prices remain
+unknown. Retained-state placement semantics and missing fields are documented;
+placement, failure behavior, load/SLA evidence and recommendation integration remain
+unfinished. Fleet/purity: 52 passed; full Python native exit 0: 880 passed /
+13 skipped / 3 historical xfails (proof in `docs/verification/fleet_cost_2026-11-17/`). Existing
+catalog, planner, recommendation/API/UI and empirical coverage are unchanged.
+No U task closed. Preserve original archives/logs; never commit or push.
+
 **Week-break checkpoint, 2026-11-12:** resume from
 [SESSION_HANDOFF_2026-11-12.md](SESSION_HANDOFF_2026-11-12.md) and progress.md's saved
 prompt. The enterprise review and bounded planner are delivered; U-07's next phase

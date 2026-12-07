@@ -1,5 +1,23 @@
 # AI TCO DSS
 
+**Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
+skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
+(74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
+mypy, catalog/API drift and frontend types/lint/build pass. Proof:
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next; empirical U tasks
+remain open. Old checkpoints below remain historical proof.
+
+**Phase 3 continuation (2026-11-17):** engine/result 0.1.6 and scenario schema 2 expose workload/deployment intent independently of operating costs, with explicit legacy import migration. Expert controls distinguish retained overlap, occupied prompt, context, token distributions, arrival descriptors and TTFT targets. Dedicated/fleet calculations remain unavailable pending later integration; current percentile SLA evidence is unknown. See [the phase 3 record](docs/REMODELING_PHASE3_2026-11-17.md) and read progress.md first. Small-Qwen4 research ran first without establishing an exact small release or adding catalog data. Phase 4 is next; the older 0.1.5 checkpoint below remains historical proof.
+
+**Latest implementation / restart (2026-11-17):** Milestone A phases 1-2 are
+verified, engine/result 0.1.5. Rankings are provisional; monthly token load is not
+physical utilization or a service SLA. Read [the conversation checkpoint](docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md)
+and progress.md before resuming. Phase 3 is next, with an optional
+[small-Qwen4 identity/research branch](docs/QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md).
+Full Python: 886 passed / 13 skips / 3 historical xfails; frontend components 34;
+no-update browser 80 plus 8 final chart checks. No empirical task is closed.
+
+
 React/TypeScript, Vite, Tailwind and shadcn UI over FastAPI and Python services.
 Ranking, Normal/Expert controls, independent memory/TCO simulators, audit and JSON/CSV
 ZIP downloads are implemented. All sizing, financial and ranking math stays in Python.

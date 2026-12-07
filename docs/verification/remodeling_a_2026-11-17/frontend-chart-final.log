@@ -1,0 +1,41 @@
+
+> typecheck
+> npm run typecheck -w frontend
+
+
+> @ai-tco-dss/frontend@0.1.0 typecheck
+> tsc --noEmit
+
+
+> lint
+> npm run lint -w frontend
+
+
+> @ai-tco-dss/frontend@0.1.0 lint
+> eslint src tests --max-warnings 0
+
+
+> test
+> npm run test -w frontend
+
+
+> @ai-tco-dss/frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/TUM/Thesis/AI_TCO_DSS/frontend
+
+ ✓ tests/expert.test.tsx (2 tests) 8ms
+ ✓ tests/calculation.test.tsx (4 tests) 248ms
+ ✓ tests/app.test.tsx (2 tests) 214ms
+ ✓ tests/accounting.test.tsx (3 tests) 493ms
+   ✓ explains simulator costs, assumptions and disabled zero values without asserting APIs are cheaper  385ms
+ ✓ tests/ranking.test.tsx (3 tests) 300ms
+ ✓ tests/audit.test.tsx (3 tests) 372ms
+ ✓ tests/presentation.test.tsx (17 tests) 379ms
+
+ Test Files  7 passed (7)
+      Tests  34 passed (34)
+   Start at  12:45:32
+   Duration  3.68s (transform 559ms, setup 0ms, collect 5.27s, tests 2.01s, environment 12.15s, prepare 1.35s)
+

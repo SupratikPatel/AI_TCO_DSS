@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\TUM\Thesis\AI_TCO_DSS
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, hypothesis-6.170.15
+collected 901 items
+
+tests\calibration\test_calibration.py .sssssssssssss                     [  1%]
+tests\calibration\test_historical_deviations.py xxx                      [  1%]
+tests\integration\test_concurrency_performance.py ..F                    [  2%]
+tests\integration\test_service_end_to_end.py ..................          [  4%]
+tests\integration\test_service_validation.py .                           [  4%]
+tests\integration\test_web_api.py ....                                   [  4%]
+tests\integration\test_web_presentation.py ....                          [  5%]
+tests\property\test_baseline_props.py ....                               [  5%]
+tests\property\test_calibration_props.py ..                              [  5%]
+tests\property\test_catalog_props.py ...                                 [  6%]
+tests\property\test_contract_props.py .................................. [  9%]
+...............

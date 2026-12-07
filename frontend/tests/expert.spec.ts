@@ -9,7 +9,7 @@ async function expert(page: import('@playwright/test').Page) {
 
 test('Task 10 full Expert inputs, preset initialization, paired ranks and Normal reset (30.1/3/4, 33.3-5)', async ({ page }) => {
   await expert(page);
-  for (const name of ['Target TPS', 'Target TTFT (s)', 'Concurrent agents', 'Peak concurrent requests', 'Target context (tokens)', 'KV quantization precision', 'Harness', 'Thinking effort', 'FX override (USD/EUR)', 'Expert local token share', 'Weight: tco 60m']) await expect(page.getByLabel(name, { exact: true })).toBeVisible();
+  for (const name of ['Target TPS', 'Target TTFT (s)', 'Retained sessions (fleet-wide)', 'Peak concurrent requests', 'Target context (tokens)', 'KV quantization precision', 'Harness', 'Thinking effort', 'FX override (USD/EUR)', 'Expert local token share', 'Weight: tco 60m']) await expect(page.getByLabel(name, { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'SAW', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'cheapest', exact: true }).click();
   const options = await (await page.request.get('/api/v1/options')).json();
@@ -69,7 +69,7 @@ test('Task 10 Expert payload and server validation retain inputs (33.3, 43.7)', 
   await expert(page);
   await page.getByLabel('Target TPS', { exact: true }).fill('');
   await page.getByLabel('Target TTFT (s)', { exact: true }).fill('');
-  await page.getByLabel('Concurrent agents', { exact: true }).fill('3');
+  await page.getByLabel('Retained sessions (fleet-wide)', { exact: true }).fill('3');
   await page.getByLabel('Peak concurrent requests', { exact: true }).fill('2');
   await page.getByLabel('Target context (tokens)', { exact: true }).fill('64000');
   await page.getByLabel('KV quantization precision', { exact: true }).selectOption('INT4');

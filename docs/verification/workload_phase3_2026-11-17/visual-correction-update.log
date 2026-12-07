@@ -1,0 +1,28 @@
+[WebServer] INFO:     Started server process [15488]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+Running 12 tests using 1 worker
+
+(node:27140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-light-768-win32.png is re-generated, writing actual.
+  ✓   1 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 768 (7.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-dark-768-win32.png is re-generated, writing actual.
+  ✓   2 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 768 (7.4s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-light-390-win32.png is re-generated, writing actual.
+  ✓   3 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 390 (6.2s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\expert.spec.ts-snapshots\expert-dark-390-win32.png is re-generated, writing actual.
+  ✓   4 frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 390 (6.8s)
+  ✓   5 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1280 (2.7s)
+  ✓   6 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 1280 (3.1s)
+  ✓   7 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1440 (3.4s)
+  ✓   8 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 1440 (2.9s)
+  ✓   9 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 768 (3.3s)
+  ✓  10 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 768 (3.2s)
+  ✓  11 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 390 (2.5s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts-snapshots\ranking-dark-390-win32.png is re-generated, writing actual.
+  ✓  12 frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 390 (4.1s)
+
+  12 passed (57.2s)

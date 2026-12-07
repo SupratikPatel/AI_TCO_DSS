@@ -1,0 +1,22 @@
+{
+  "viewports": [
+    1280,
+    390
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "capture_exit_code": 0,
+  "review": "Reviewed new topology/overlap/prompt/arrival/quantile controls and representative ranking/accounting differences. Only the four Expert tablet/mobile baseline mismatches remain, isolated to the renamed retained-session label. Existing field/theme styles and scroll access preserved; no horizontal overflow in the capture check.",
+  "captures": {
+    "controls-light-1280-top.png": "31f7d60f4062ee351102d459bc677e5fa382d328a298ace495701ec1b71d2f63",
+    "controls-light-1280-bottom.png": "f78f22e51ea32e57868f95b8a1a17865c71414bdd4d106482fa6a1923e69850b",
+    "controls-light-390-top.png": "0cd4923a48756b641f990c5c82addac981b36b11c96c1d38f7e16c61b969e545",
+    "controls-light-390-bottom.png": "7478d40f4c04985aea451548f57e6bb0018c374edee9ce94ddca148a6dc453e8",
+    "controls-dark-1280-top.png": "d41cadeda326d21294c76322c5a8dfe34d4e6b89eface0ef4900e168edb7455a",
+    "controls-dark-1280-bottom.png": "17c8ffec6ceaf671fcbf83fef6200bc4e9bde41917eb98b3a046fe739a4132bb",
+    "controls-dark-390-top.png": "c0e59a53ae5249e1ca39839f46a2d796ec47842d016cf2e4d0c47de84f38c828",
+    "controls-dark-390-bottom.png": "ce9bc55e7e30a084a824b8b221c6d04dd9fa599456b9a75a0a0b5a677f7c0011"
+  }
+}

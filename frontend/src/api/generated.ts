@@ -257,6 +257,20 @@ export interface components {
             /** Message */
             message: string;
         };
+        /**
+         * ArrivalPattern
+         * @description Declared load descriptors; monthly demand does not imply any arrival process.
+         */
+        ArrivalPattern: {
+            /** Burst Requests */
+            burst_requests?: number | null;
+            /** Burst Window Seconds */
+            burst_window_seconds?: number | null;
+            /** Requests Per Second */
+            requests_per_second?: number | null;
+            /** Trace Reference */
+            trace_reference?: string | null;
+        };
         /** AuditFormula */
         AuditFormula: {
             /**
@@ -430,12 +444,18 @@ export interface components {
             quality: components["schemas"]["QualityScore"] | null;
             /** Rental Id */
             rental_id: string | null;
+            /**
+             * Requirements
+             * @default []
+             */
+            requirements: components["schemas"]["RequirementEvidence"][];
             /** Risk */
             risk: number;
             sizing: components["schemas"]["SizingResult"] | null;
             tco: components["schemas"]["TcoResult"] | null;
             /** Utilization */
             utilization: number | null;
+            workload?: components["schemas"]["WorkloadResult"] | null;
         };
         /** CandidateEvaluation */
         "CandidateEvaluation-Output": {
@@ -488,12 +508,18 @@ export interface components {
             quality: components["schemas"]["QualityScore"] | null;
             /** Rental Id */
             rental_id: string | null;
+            /**
+             * Requirements
+             * @default []
+             */
+            requirements: components["schemas"]["RequirementEvidence"][];
             /** Risk */
             risk: number;
             sizing: components["schemas"]["SizingResult"] | null;
             tco: components["schemas"]["TcoResult"] | null;
             /** Utilization */
             utilization: number | null;
+            workload?: components["schemas"]["WorkloadResult"] | null;
         };
         /**
          * CandidateKind
@@ -583,6 +609,25 @@ export interface components {
             /** @default agentic-coding */
             use_case: components["schemas"]["UseCaseId"];
             weights?: components["schemas"]["CriterionWeights"] | null;
+        };
+        /**
+         * DeploymentIntent
+         * @description Serving topology, separate from hardware archetype and priced operations.
+         */
+        DeploymentIntent: {
+            /** Active Replicas */
+            active_replicas?: number | null;
+            /**
+             * Spare Replicas
+             * @default 0
+             */
+            spare_replicas: number;
+            /**
+             * Topology
+             * @default legacy-catalog
+             * @enum {string}
+             */
+            topology: "legacy-catalog" | "shared-server" | "dedicated-per-employee" | "replica-fleet";
         };
         /**
          * ElectricityTariffTier
@@ -698,6 +743,12 @@ export interface components {
             measured: string;
             /** Name */
             name: string;
+            /**
+             * Status
+             * @default unmet
+             * @enum {string}
+             */
+            status: "unmet" | "unknown";
             /** Threshold */
             threshold: string;
         };
@@ -861,6 +912,17 @@ export interface components {
         };
         /** Recommendation */
         "Recommendation-Input": {
+            /**
+             * Evidence Backed Ranked
+             * @default []
+             */
+            evidence_backed_ranked: components["schemas"]["RankedCandidate-Input"][];
+            /**
+             * Evidence Status
+             * @default insufficient_evidence
+             * @enum {string}
+             */
+            evidence_status: "insufficient_evidence" | "no_known_feasible_option";
             /** Explanation */
             explanation: string | null;
             method: components["schemas"]["RankingMethod"];
@@ -877,6 +939,17 @@ export interface components {
         };
         /** Recommendation */
         "Recommendation-Output": {
+            /**
+             * Evidence Backed Ranked
+             * @default []
+             */
+            evidence_backed_ranked: components["schemas"]["RankedCandidate-Output"][];
+            /**
+             * Evidence Status
+             * @default insufficient_evidence
+             * @enum {string}
+             */
+            evidence_status: "insufficient_evidence" | "no_known_feasible_option";
             /** Explanation */
             explanation: string | null;
             method: components["schemas"]["RankingMethod"];
@@ -892,6 +965,24 @@ export interface components {
             weights_normalised: components["schemas"]["CriterionWeights"] | null;
         };
         /**
+         * RequirementEvidence
+         * @description A configured check or unresolved service requirement, with its existing origin.
+         */
+        RequirementEvidence: {
+            /** Detail */
+            detail: string;
+            /** Name */
+            name: string;
+            origin?: components["schemas"]["ValueOrigin"] | null;
+            /** Planning Status */
+            planning_status?: ("met" | "unmet" | "unknown") | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "met" | "unmet" | "unknown";
+        };
+        /**
          * RuntimeFormat
          * @enum {string}
          */
@@ -899,9 +990,21 @@ export interface components {
         /** Scenario */
         Scenario: {
             decision: components["schemas"]["DecisionOptions"];
+            deployment?: components["schemas"]["DeploymentIntent"];
             financials: components["schemas"]["EnterpriseFinancials"];
             /** Fx Override */
             fx_override?: number | null;
+            /**
+             * Migration Notes
+             * @default []
+             */
+            migration_notes: string[];
+            /**
+             * Schema Version
+             * @default 2
+             * @constant
+             */
+            schema_version: 2;
             sizing: components["schemas"]["SizingOptions"];
             workload: components["schemas"]["WorkloadProfile"];
         };
@@ -916,7 +1019,7 @@ export interface components {
             catalog_fingerprint?: string | null;
             /**
              * Engine Version
-             * @default 0.1.4
+             * @default 0.1.6
              */
             engine_version: string;
             /** Fx Is Override */
@@ -945,7 +1048,7 @@ export interface components {
             catalog_fingerprint?: string | null;
             /**
              * Engine Version
-             * @default 0.1.4
+             * @default 0.1.6
              */
             engine_version: string;
             /** Fx Is Override */
@@ -1181,6 +1284,8 @@ export interface components {
         /** TcoResult */
         TcoResult: {
             aggregate_tps: components["schemas"]["Metric"] | null;
+            /** Capacity Formula Streams */
+            capacity_formula_streams?: number | null;
             /** Capacity Insufficient */
             capacity_insufficient: boolean;
             /** Capacity Tokens Month */
@@ -1201,6 +1306,8 @@ export interface components {
             monthly_opex_total: number;
             /** Munich Vs Romania Personnel Savings Monthly */
             munich_vs_romania_personnel_savings_monthly: number;
+            /** Output Demand Tokens Month */
+            output_demand_tokens_month?: number | null;
             /** Resale Retention 3Yr */
             resale_retention_3yr: number;
             /** Traces */
@@ -1237,6 +1344,18 @@ export interface components {
             single_stream_break_even_years?: components["schemas"]["Metric"] | null;
         };
         /**
+         * TokenQuantiles
+         * @description Descriptive token counts; input/output scope is identified by the parent field.
+         */
+        TokenQuantiles: {
+            /** P50 */
+            p50?: number | null;
+            /** P90 */
+            p90?: number | null;
+            /** P99 */
+            p99?: number | null;
+        };
+        /**
          * UseCaseId
          * @enum {string}
          */
@@ -1265,9 +1384,11 @@ export interface components {
             active_hours_per_month: number;
             /**
              * Active Users
+             * @description Employee seats, not peak requests
              * @default 25
              */
             active_users: number;
+            arrival?: components["schemas"]["ArrivalPattern"];
             /**
              * Avg Input Tokens
              * @default 15000
@@ -1285,6 +1406,7 @@ export interface components {
             batch_api_eligible_ratio: number;
             /**
              * Concurrent Agent Instances
+             * @description Retained sessions, fleet-wide
              * @default 8
              */
             concurrent_agent_instances: number;
@@ -1319,6 +1441,7 @@ export interface components {
              * @default false
              */
             has_verification_agent_layer: boolean;
+            input_token_quantiles?: components["schemas"]["TokenQuantiles"] | null;
             /**
              * Max Acceptable Ttft Seconds
              * @default 15
@@ -1340,6 +1463,12 @@ export interface components {
              */
             min_acceptable_tps: number | null;
             /**
+             * Occupied Prompt Tokens
+             * @description Effective occupied prompt including scaffolding; None uses t_in_hat
+             */
+            occupied_prompt_tokens?: number | null;
+            output_token_quantiles?: components["schemas"]["TokenQuantiles"] | null;
+            /**
              * Peak Concurrent Requests
              * @default 5
              */
@@ -1354,8 +1483,22 @@ export interface components {
              * @default 2.5
              */
             reasoning_token_multiplier: number;
+            /** Retained Active Overlap */
+            retained_active_overlap?: number | null;
+            /**
+             * Retained Sessions Scope
+             * @default fleet-wide
+             * @constant
+             */
+            retained_sessions_scope: "fleet-wide";
             /** @default medium */
             thinking_effort_preset: components["schemas"]["ThinkingEffortPreset"];
+            /**
+             * Ttft Statistic
+             * @default unspecified
+             * @enum {string}
+             */
+            ttft_statistic: "unspecified" | "p50" | "p95" | "p99";
             /** @default interactive-workday */
             work_schedule_mode: components["schemas"]["WorkScheduleMode"];
             /**

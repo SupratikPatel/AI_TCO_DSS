@@ -604,3 +604,8 @@ def test_req_34_3_cost_table_lists_capex_six_opex_utilization_and_baselines() ->
     utilization = rows["Value"][items.index("Utilization")]
     assert viability_badge(tco.utilization) in utilization
     assert len(rows["Value"]) == len(items) == len(rows["Origin"])
+
+
+def test_resale_reference_month_preserves_small_retention_anchor() -> None:
+    """Avoid cancellation at the specified 36-month CapEx * retention anchor."""
+    assert resale_value(7_178_533.0, 1e-9, 36) == 7_178_533.0 * 1e-9

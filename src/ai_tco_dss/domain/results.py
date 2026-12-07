@@ -79,6 +79,8 @@ class TcoResult(Contract):
     munich_vs_romania_personnel_savings_monthly: float
     aggregate_tps: Metric | None
     capacity_tokens_month: float | None
+    capacity_formula_streams: int | None = None
+    output_demand_tokens_month: float | None = None
     utilization: float | None
     meets_70_percent_utilization_threshold: bool
     capacity_insufficient: bool
@@ -155,6 +157,17 @@ class FilterFailure(Contract):
     name: str
     measured: str
     threshold: str
+    status: Literal["unmet", "unknown"] = "unmet"
+
+
+class RequirementEvidence(Contract):
+    """A configured check or unresolved service requirement, with its existing origin."""
+
+    name: str
+    status: Literal["met", "unmet", "unknown"]
+    planning_status: Literal["met", "unmet", "unknown"] | None = None
+    origin: ValueOrigin | None = None
+    detail: str
 
 
 class CriterionScore(Contract):
@@ -203,6 +216,8 @@ class CandidateEvaluation(Contract):
     model_max_context_tokens: int | None = None
     api_has_eu_endpoint: bool = False
     components: tuple["CandidateEvaluation", ...] = ()
+    workload: WorkloadResult | None = None
+    requirements: tuple[RequirementEvidence, ...] = ()
 
 
 class CandidateSet(Contract):
@@ -244,11 +259,17 @@ class Recommendation(Contract):
     explanation: str | None
     ranking_error: str | None
     warnings: tuple[str, ...]
+    # `ranked` preserves the provisional planning comparison and its literal presets.
+    # Current contracts cannot establish exact artifact, joint state or loaded SLA.
+    evidence_backed_ranked: tuple[RankedCandidate, ...] = ()
+    evidence_status: Literal["insufficient_evidence", "no_known_feasible_option"] = (
+        "insufficient_evidence"
+    )
 
 
 class ScenarioResult(Contract):
     catalog_fingerprint: str | None = None
-    engine_version: str = "0.1.4"
+    engine_version: str = "0.1.6"
     scenario: Scenario
     recommendation: Recommendation
     baselines: BaselineResult

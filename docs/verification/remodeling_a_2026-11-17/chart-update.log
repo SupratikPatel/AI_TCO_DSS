@@ -1,0 +1,27 @@
+[WebServer] INFO:     Started server process [18012]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+Running 8 tests using 1 worker
+
+(node:27152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-1280-win32.png is re-generated, writing actual.
+  ✓  1 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1280 (2.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-1280-win32.png is re-generated, writing actual.
+  ✓  2 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1280 (2.8s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-1440-win32.png is re-generated, writing actual.
+  ✓  3 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1440 (2.7s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-1440-win32.png is re-generated, writing actual.
+  ✓  4 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1440 (2.9s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-768-win32.png is re-generated, writing actual.
+  ✓  5 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 768 (2.5s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-768-win32.png is re-generated, writing actual.
+  ✓  6 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 768 (2.6s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-light-390-win32.png is re-generated, writing actual.
+  ✓  7 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 390 (2.3s)
+C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\web.spec.ts-snapshots\tco-dark-390-win32.png is re-generated, writing actual.
+  ✓  8 frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 390 (2.7s)
+
+  8 passed (23.0s)

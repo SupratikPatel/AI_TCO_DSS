@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\TUM\Thesis\AI_TCO_DSS
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, hypothesis-6.170.15
+collected 919 items
+
+tests\calibration\test_calibration.py .sssssssssssss                     [  1%]
+tests\calibration\test_historical_deviations.py xxx                      [  1%]
+tests\integration\test_concurrency_performance.py ...                    [  2%]
+tests\integration\test_service_end_to_end.py ..................          [  4%]
+tests\integration\test_service_validation.py .                           [  4%]
+tests\integration\test_web_api.py ....                                   [  4%]
+tests\integration\test_web_presentation.py ....                          [  5%]
+tests\property\test_baseline_props.py ....                               [  5%]
+tests\property\test_calibration_props.py ..                              [  5%]
+tests\property\test_catalog_props.py ...                                 [  6%]
+tests\property\test_contract_props.py .FF.F.F.F......F........F.....F... [  9%]
+..........F.........F.....FFF.F.F......F.F...F..FF..                     [ 15%]
+tests\property\test_decision_props.py ....                               [ 15%]
+tests\property\test_performance_props.py ......                          [ 16%]
+tests\property\test_preset_validator_props.py ..                         [ 16%]
+tests\property\test_service_determinism.py .                             [ 16%]
+tests\property\test_sizing_props.py ........                             [ 17%]
+tests\property\test_tco_props.py .....                                   [ 18%]
+tests\property\test_ui_props.py ..                                       [ 18%]
+tests\property\test_workload_props.py FF                                 [ 18%]
+tests\unit\test_api.py .....                                             [ 19%]
+tests\unit\test_audit_export.py ..........

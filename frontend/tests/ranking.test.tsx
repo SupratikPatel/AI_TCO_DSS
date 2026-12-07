@@ -40,3 +40,12 @@ describe('Normal scenario and ranking states (33.1/2/7, 43.6/7)', () => {
     expect(screen.getByText('no EU-pinned endpoint')).toBeTruthy();
   });
 });
+
+it('A3 labels the top option provisional and exposes missing evidence prominently', () => {
+  const data = { ...fixture, evidence_status: 'insufficient_evidence', ranked: [{ rank: 1, evaluation: { candidate_id: 'spark', label: 'Spark INT2', kind: 'onprem', cost_60m: 1, precision: 'INT2', notes: [], requirements: [{ name: 'task_quality', status: 'unknown', detail: 'model-level proxy; exact artifact task quality unknown' }, { name: 'loaded_service', status: 'unknown', detail: 'matched loaded latency unknown' }] }, criteria: [], saw_score: 1 }] } as unknown as Schema['Recommendation'];
+  render(<Ranking data={data} loading={false} currency="USD" fx={1} />);
+  expect(screen.getByText('Provisional modeled candidate')).toBeTruthy();
+  expect(screen.getByText(/No evidence-backed service recommendation/)).toBeTruthy();
+  expect(screen.getAllByText(/model-level proxy/).length).toBeGreaterThan(0);
+  expect(screen.queryByText('Recommended by DSS')).toBeNull();
+});
