@@ -155,6 +155,48 @@ def _effective(
     return metric, trace
 
 
+def match_loaded_service(inp: PerformanceInput) -> BenchmarkRecord | None:
+    """Resolve measured successful output at the declared local operating point."""
+    options, profile = inp.options, inp.profile
+    declared = options.benchmark_conditions
+    if (
+        not inp.use_measured
+        or inp.sizing.requested_nodes != 1
+        or declared is None
+        or declared.api_endpoint is not None
+        or declared.output_tokens is None
+        or profile.occupied_prompt_tokens is None
+        or not profile.arrival.is_declared
+    ):
+        return None
+    conditions = deployment_conditions(
+        inp.hardware,
+        inp.sizing.requested_nodes,
+        options,
+        profile.peak_concurrent_requests,
+        profile.prompt_cache_hit_rate,
+        declared.output_tokens,
+    )
+    assert conditions is not None
+    policy = options.joint_memory
+    occupied = conditions.occupied_context_tokens
+    if occupied is None or (policy and occupied > policy.active_context_tokens):
+        return None
+    return select_benchmark(
+        BenchmarkQuery(
+            conditions=conditions.model_copy(update={"arrival": profile.arrival}),
+            records=inp.benchmarks,
+            metric=BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS,
+            model_id=inp.model.id,
+            hardware_id=inp.hardware.id,
+            precision=inp.precision,
+            target_context=profile.occupied_prompt_tokens,
+            configured_context_tokens=options.target_context_length,
+            tolerance=0,
+        )
+    )
+
+
 def compute_performance(inp: PerformanceInput, params: EngineParameters) -> PerformanceResult:
     """Speed and latency of one open-weights deployment."""
     hardware, model, options = inp.hardware, inp.model, inp.options
@@ -314,13 +356,48 @@ def compute_performance(inp: PerformanceInput, params: EngineParameters) -> Perf
         prefill_1m_minutes=prefill_1m,
         warnings=tuple(warnings),
         traces=tuple(traces),
+        loaded_service=match_loaded_service(inp),
+    )
+
+
+def _api_loaded_service(inp: ApiPerformanceInput) -> BenchmarkRecord | None:
+    conditions, profile = inp.conditions, inp.profile
+    endpoint = conditions.api_endpoint if conditions else None
+    if (
+        conditions is None
+        or endpoint is None
+        or endpoint.model_id != inp.model.id
+        or endpoint.route != ("eu-pinned" if inp.eu_pinned else "global")
+        or endpoint.gateway_type != profile.gateway_type
+        or profile.occupied_prompt_tokens is None
+        or not profile.arrival.is_declared
+    ):
+        return None
+    return select_benchmark(
+        BenchmarkQuery(
+            conditions=conditions.model_copy(
+                update={
+                    "arrival": profile.arrival,
+                    "concurrency": profile.peak_concurrent_requests,
+                    "prompt_cache_hit_rate": profile.prompt_cache_hit_rate,
+                }
+            ),
+            records=inp.benchmarks,
+            metric=BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS,
+            model_id=inp.model.id,
+            hardware_id=None,
+            precision=None,
+            target_context=profile.occupied_prompt_tokens,
+            configured_context_tokens=inp.configured_context_tokens,
+            tolerance=0,
+        )
     )
 
 
 def compute_api_performance(
     inp: ApiPerformanceInput, params: EngineParameters
 ) -> PerformanceResult:
-    """Speed of a commercial API model from its catalog values; missing values stay None."""
+    """Catalog reference speed and an optional matched API operating point."""
     model = inp.model
     traces: list[FormulaTrace] = []
     decode: Metric | None = None
@@ -342,4 +419,5 @@ def compute_api_performance(
         effective_tps=effective,
         warnings=(),
         traces=tuple(traces),
+        loaded_service=_api_loaded_service(inp),
     )

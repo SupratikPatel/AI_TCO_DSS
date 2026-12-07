@@ -172,18 +172,25 @@ def test_p3_4_shared_topology_is_independent_of_hardware_and_cost_model(cost_mod
         {"topology": "replica-fleet", "active_replicas": 2, "spare_replicas": 1},
     ],
 )
-def test_p3_4_unimplemented_topologies_are_saved_but_never_silently_priced(deployment):
+def test_p3_4_dedicated_and_fleet_topologies_do_not_use_single_deployment_calculations(deployment):
     data = payload()
     data["deployment"] = deployment
     validated = client.post("/api/v1/scenario/validate", json=data)
     assert validated.status_code == 200
     assert validated.json()["deployment"]["topology"] == deployment["topology"]
     requests = [
-        ("recommend", {"scenario": data}),
-        ("evaluate", {"scenario": data}),
         ("size", size_body(data)),
         ("tco", {"scenario": data, "candidate_id": "onprem:dgx-spark-128gb:1x:qwen-3-8-27b:INT4"}),
     ]
+    if deployment["topology"] == "dedicated-per-employee":
+        requests.extend((route, {"scenario": data}) for route in ("recommend", "evaluate"))
+    else:
+        response = client.post("/api/v1/evaluate", json={"scenario": data})
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result["timeline"] is None
+        assert result["recommendation"]["ranked"] == []
+        assert result["recommendation"]["fleet_evaluated"] is True
     for route, body in requests:
         response = client.post(f"/api/v1/{route}", json=body)
         assert response.status_code == 422

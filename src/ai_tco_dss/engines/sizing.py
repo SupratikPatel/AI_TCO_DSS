@@ -27,6 +27,7 @@ from ai_tco_dss.domain import (
     ValueOrigin,
 )
 from ai_tco_dss.domain.errors import EngineInputError
+from ai_tco_dss.domain.results import JointMemoryEstimate
 
 POWER_OF_TWO_NODES = (1, 2, 4, 8)
 AGENTIC_CONTEXT_FLOOR = 128_000
@@ -50,13 +51,15 @@ def precision_bits(precision: PrecisionFormat) -> int:
 
 
 def _effective_nodes(inp: SizingInput, warnings: list[str]) -> tuple[int, int]:
-    """(requested, effective) node count; rejects invalid counts, snaps 3 to 7 (Req 18.1-18.7)."""
+    """Keep exact counts for explicit modeled topologies and snap legacy topologies."""
     requested = inp.requested_nodes
     if requested != int(requested) or not 1 <= requested <= 8:
         raise EngineInputError(
             "requested_nodes", f"an integer from 1 to 8, got {requested}", inp.hardware.id
         )
     count = int(requested)
+    if inp.hardware.modeled_node_counts is not None:
+        return count, count
     effective = next(n for n in POWER_OF_TWO_NODES if n >= count)
     if effective != count:
         warnings.append(
@@ -158,15 +161,49 @@ def _weights(
     return metric, trace
 
 
+def fleet_kv_basis(model: ModelSpec, options: SizingOptions) -> tuple[bool, str]:
+    """Whether the KV formula supplies at least a conditional resident-slot ceiling."""
+    if model.attention_mechanism != AttentionMechanism.MULTI_HEAD_LATENT:
+        return True, "Formula for resident requests at configured context and KV precision"
+    if model.latent_cache_geometry is None:
+        return False, (
+            "Model-specific latent cache geometry and runtime allocation are unknown. "
+            "The legacy DeepSeek reference coefficient cannot establish fleet request slots."
+        )
+    if options.kv_precision not in (PrecisionFormat.FP16, PrecisionFormat.BF16):
+        return False, (
+            f"Runtime packing of {options.kv_precision.value} latent KV is unverified. "
+            "The ideal packed payload is only a sensitivity estimate."
+        )
+    geometry = model.latent_cache_geometry.value
+    return True, (
+        f"Assuming independent, fully resident contexts with {options.kv_precision.value} "
+        f"latent rows in {geometry.layers} layers at rank {geometry.rank}. "
+        "Request slots are an upper bound. Indexer cache, recurrent state and "
+        "allocator overhead can reduce capacity."
+    )
+
+
 def _kv_per_token(
     hardware: HardwareSpec, model: ModelSpec, options: SizingOptions, params: EngineParameters
 ) -> tuple[float, FormulaTrace]:
     """KV cache bytes per token (Req 17.3, 17.4, 17.12)."""
     if model.attention_mechanism == AttentionMechanism.MULTI_HEAD_LATENT:
+        if model.latent_cache_geometry is not None:
+            geometry = model.latent_cache_geometry.value
+            bits = precision_bits(options.kv_precision)
+            value = geometry.layers * geometry.rank * bits / 8
+            return value, FormulaTrace(
+                name="kv_per_token",
+                symbolic="Latent row payload per token = sparse layers * latent rank * KV bits / 8",
+                substituted=f"{geometry.layers} * {geometry.rank} * {bits} / 8",
+                result=value,
+                unit="bytes",
+            )
         value = params.mla_kv_bytes_per_token
         trace = FormulaTrace(
             name="kv_per_token",
-            symbolic="M_kv_per_token = 890 bytes (multi-head latent attention)",
+            symbolic="M_kv_per_token = legacy DeepSeek MLA reference coefficient",
             substituted=f"{value} bytes",
             result=value,
             unit="bytes",
@@ -223,6 +260,73 @@ def _alpha(hardware: HardwareSpec, nodes: int, params: EngineParameters) -> floa
     return alpha
 
 
+def _joint_memory(
+    inp: SizingInput, nodes: int, available: float, weights: Metric, kv_bytes_per_token: float
+) -> JointMemoryEstimate | None:
+    policy = inp.options.joint_memory
+    overlap = inp.profile.retained_active_overlap
+    shared = inp.hardware.shared_host_device_memory
+    if (
+        policy is None
+        or inp.model.attention_mechanism == AttentionMechanism.MULTI_HEAD_LATENT
+        or overlap is None
+        or nodes != 1
+        or shared is None
+        or not shared.value
+        or inp.hardware.deployment_mode == DeploymentMode.TIERED_OFFLOAD_APPLIANCE
+    ):
+        return None
+
+    active = inp.profile.peak_concurrent_requests
+    parked = inp.profile.concurrent_agent_instances - overlap
+    active_kv = active * policy.active_context_tokens * kv_bytes_per_token / BYTES_PER_GB
+    parked_kv = parked * policy.retained_context_tokens * kv_bytes_per_token / BYTES_PER_GB
+    workspace = (
+        (active + parked) * inp.options.repo_workspace_gb
+        if policy.workspace_placement == "shared-pool"
+        else 0.0
+    )
+    overhead = inp.options.runtime_overhead_gb
+    headroom = policy.additional_headroom_gb
+    required = math.fsum((weights.value, overhead, active_kv, parked_kv, workspace, headroom))
+    return JointMemoryEstimate(
+        active_requests=active,
+        retained_active_overlap=overlap,
+        parked_sessions=parked,
+        active_kv_gb=active_kv,
+        parked_kv_gb=parked_kv,
+        workspace_gb=workspace,
+        weights_gb=weights.value,
+        runtime_overhead_gb=overhead,
+        system_reserve_gb=inp.hardware.advertised_memory_gb.value - available,
+        additional_headroom_gb=headroom,
+        available_gb=available,
+        required_gb=required,
+        weights_fit=weights.value <= available,
+        fits=required <= available,
+        origin=ValueOrigin(
+            origin="formula",
+            source_ids=tuple(
+                dict.fromkeys(
+                    (
+                        shared.source_id,
+                        inp.hardware.advertised_memory_gb.source_id,
+                        *weights.origin.source_ids,
+                        "ASSUMPTION-MVP",
+                    )
+                )
+            ),
+        ),
+    )
+
+
+def weight_offload_budget(hardware: HardwareSpec, nodes: int) -> float | None:
+    if hardware.deployment_mode != DeploymentMode.TIERED_OFFLOAD_APPLIANCE:
+        return None
+    ram = hardware.system_ram_offload_gb
+    return nodes * ram.value if ram is not None else 0.0
+
+
 def size_deployment(inp: SizingInput, params: EngineParameters) -> SizingResult:
     """Usable memory, weights, KV pool, concurrency, flags and warnings for one pairing."""
     hardware, model, options = inp.hardware, inp.model, inp.options
@@ -235,7 +339,7 @@ def size_deployment(inp: SizingInput, params: EngineParameters) -> SizingResult:
 
     # 1. Node count (18.1, 18.2, 18.7, 18.8)
     requested, nodes = _effective_nodes(inp, warnings)
-    valid_counts = list(hardware.valid_node_counts.value)
+    valid_counts = list(hardware.simulation_node_counts)
     if nodes not in valid_counts:
         reasons.append(
             f"effective node count {nodes} is not in the valid node counts {valid_counts} "
@@ -252,13 +356,14 @@ def size_deployment(inp: SizingInput, params: EngineParameters) -> SizingResult:
     weights, weights_trace = _weights(model, inp.precision, params)
     kv_per_token, kv_trace = _kv_per_token(hardware, model, options, params)
     m_kv_single = kv_per_token * options.target_context_length / BYTES_PER_GB
+    if model.attention_mechanism == AttentionMechanism.MULTI_HEAD_LATENT:
+        warnings.append(fleet_kv_basis(model, options)[1])
     overhead = options.runtime_overhead_gb
 
     # 3./6. Tiered offload: the Shelf (system RAM) takes weights first (18.6, 18.9, ledger C-034)
     on_device = weights.value
-    if hardware.deployment_mode == DeploymentMode.TIERED_OFFLOAD_APPLIANCE:
-        offload = hardware.system_ram_offload_gb
-        shelf = nodes * offload.value if offload is not None else 0.0
+    shelf = weight_offload_budget(hardware, nodes)
+    if shelf is not None:
         capacity = usable_total + shelf
         if weights.value > capacity:
             reasons.append(
@@ -405,4 +510,5 @@ def size_deployment(inp: SizingInput, params: EngineParameters) -> SizingResult:
         thunderbolt_mesh_cables=cables,
         warnings=tuple(warnings),
         traces=traces,
+        joint_memory=_joint_memory(inp, nodes, usable_node, weights, kv_per_token),
     )

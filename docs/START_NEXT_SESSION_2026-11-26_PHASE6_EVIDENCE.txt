@@ -1,0 +1,19 @@
+Resume work in C:\TUM\Thesis\AI_TCO_DSS.
+Read progress.md first, then docs/REMODELING_PHASE6_2026-11-26.md and
+docs/UNFINISHED_TASKS.md. Follow CLAUDE.md and the relevant MVP requirements,
+design and task scopes under .kiro/specs/ai-tco-dss-mvp.
+
+Start from engine/result 0.1.10 and scenario schema 2. The local
+successful_output_tps resolver and synthetic five-request Spark regressions
+are delivered. Seek the missing primary run bundle specified in the Phase 6
+record for one pinned Qwen3.8-27B or Flash-Next 4-bit pack. If an eligible
+measurement appears, reconcile the request events and provenance before
+adding a catalog row. Keep the observed rate scoped to that protocol and
+preserve explicit unknowns if a required fact is unavailable. Carry a
+versioned API endpoint with comparable client traces into the evidence pass.
+Pi task evidence still awaits the publisher's evaluated BF16 merge manifest.
+
+Retain the saved Spark scenario, M5-only Mac scope, existing stage, archives,
+failed logs and unrelated work. U-02 through U-08 remain open. No commitments
+to paid inference, rentals, weight downloads, git commits or pushes. Inspect
+listeners before starting a server and use 8011 for isolated browser checks.

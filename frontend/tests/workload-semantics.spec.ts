@@ -69,7 +69,7 @@ test('P3-5 saved dedicated intent reports unavailable calculations', async ({ pa
   await page.getByRole('button', { name: 'Expert', exact: true }).click();
   await page.getByText('Deployment & workload semantics', { exact: true }).click();
   await page.getByLabel('Deployment topology', { exact: true }).selectOption('dedicated-per-employee');
-  await expect(page.getByText(/Dedicated and fleet calculations require/)).toBeVisible();
+  await expect(page.getByText(/Dedicated calculations require/)).toBeVisible();
   await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
   await expect(page.getByRole('alert').filter({ hasText: /deployment.topology/ }).first()).toBeVisible();
   await expect(page.getByTestId('ranking-result')).not.toBeVisible();

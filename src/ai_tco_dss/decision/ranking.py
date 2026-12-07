@@ -100,8 +100,14 @@ def rank_candidates(inp: RankingInput, params: EngineParameters) -> RankingResul
     def compare(a: RankedCandidate, b: RankedCandidate) -> int:
         if abs(a.saw_score - b.saw_score) > 1e-9:
             return -1 if a.saw_score > b.saw_score else 1
-        ka = (a.evaluation.cost_60m, a.evaluation.candidate_id)
-        kb = (b.evaluation.cost_60m, b.evaluation.candidate_id)
+        ka = (
+            a.evaluation.cost_60m if a.evaluation.cost_60m is not None else float("inf"),
+            a.evaluation.candidate_id,
+        )
+        kb = (
+            b.evaluation.cost_60m if b.evaluation.cost_60m is not None else float("inf"),
+            b.evaluation.candidate_id,
+        )
         return (ka > kb) - (ka < kb)
 
     ranked = tuple(
@@ -142,7 +148,9 @@ def rank_candidates(inp: RankingInput, params: EngineParameters) -> RankingResul
                     rows,
                     key=lambda row: (
                         -float(row.topsis_closeness or 0),
-                        row.evaluation.cost_60m,
+                        row.evaluation.cost_60m
+                        if row.evaluation.cost_60m is not None
+                        else float("inf"),
                         row.evaluation.candidate_id,
                     ),
                 ),

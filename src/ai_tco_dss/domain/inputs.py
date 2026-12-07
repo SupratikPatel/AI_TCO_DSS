@@ -71,6 +71,7 @@ class BenchmarkQuery(Contract):
     precision: PrecisionFormat | None
     target_context: int | None
     tolerance: float
+    configured_context_tokens: int | None = Field(None, ge=1)
 
 
 class PerformanceInput(Contract):
@@ -89,6 +90,10 @@ class ApiPerformanceInput(Contract):
     model: ModelSpec
     workload: WorkloadResult
     profile: WorkloadProfile
+    conditions: BenchmarkConditions | None = None
+    configured_context_tokens: int | None = Field(None, ge=1)
+    benchmarks: BenchmarkSet = BenchmarkSet(records=())
+    eu_pinned: bool = False
 
 
 class TcoInput(Contract):
@@ -140,6 +145,7 @@ class RentalCostInput(Contract):
 
 
 class HybridCostInput(Contract):
+    include_resale: bool = False
     local: TcoResult
     api_c_monthly_usd: float
     local_offload_ratio: float  # no bound here: the engine raises the Req 25.6 error
@@ -152,7 +158,7 @@ class TimelineInput(Contract):
     baselines: BaselineResult
     baseline_d: BaselineD
     rental: RentalCost
-    hybrid: HybridCost
+    hybrid: HybridCost | None
     hybrid_api_model_id: str
     decode_tps: Metric | None
     open_output_price: Money | None

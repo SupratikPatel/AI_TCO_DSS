@@ -242,6 +242,23 @@ This document serves as the master evidence and citation catalog for the **Enter
 
 ---
 
+### [YT-23] Qwen 4 27B? ("HungerG") Is INSANE & Bonsai 2.5 Shrinks Qwen 3.8 to 6GB
+
+- **Supplied video:** Shaown Ships AI (2026-11-25). [Video](https://www.youtube.com/watch?v=Je6Z2gzVt1k)
+- **Publisher evidence:** PrismML reports 5.93 GB for the PTQ1_0 pack (1.76 bits per weight), versus 53.8 GB for the FP16 comparison. Its five tool-use benchmarks average 77.2 versus 77.7 for FP16. The coding suite separately reports 75.6 on SWE-bench Verified and 60.1 on Terminal-Bench 2.1. GGUF packing and runtime requirements differ across PTQ1_0, PQ2_0 and Q2_0. The MTP variants carry an extra draft head. [Pinned PrismML model card](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/28a7093cc25bc151cc2b284c5570f12ce343fdcf/README.md)
+- **Demo leads:** The supplied summary reports RTX 3080 10 GB at 51K context (79.2 decode and 1,237 prefill tokens/s, 8.5 GB VRAM), RTX 3060 12 GB at 262K (about 74 decode tokens/s and over 92 with MTP), an 8 GB system and an offline coding session. Video retrieval was throttled and both operator posts were blocked. The publisher throughput tables leave these hardware and workload combinations unverified. Seek the exact pack, measured tokens, draft settings and cache configuration before treating the numbers as comparable. HungerG's model identity and the reported harness quota and speed deltas remain unverified. [RTX 3080 operator post](https://x.com/PaulGug/status/2125487323207139682) · [RTX 3060 operator post](https://x.com/DogukanUrker/status/2125316772676980825)
+- **Spec coverage:** Workload/physics, seed candidates and proposed artifact contract fields in specs 01, 03 and 04.
+
+### [YT-24] Inkling 2 Mini Is INSANE! NEW 26B Local AI Model BEATS Qwen 3.8 27B!
+
+- **Supplied video:** WorldofAI (2026-11-22). [Video](https://www.youtube.com/watch?v=cUuVObUqbn0)
+- **Publisher evidence:** Apache 2.0, multimodal input, up to 1M context, 26.4B total weights and 3.4B active before accounting for loops. The middle 12 layers run three times, for 5.4B effective weight activations per token. The published checkpoint is about 20 GB in mixed NVFP4 and MXFP8. The card lists AA v5 20.1, 77.9% on SWE-bench Pro v2 (Hard), 48.2% on DeepSWE v1.1 and 79.0% on BrowseComp with compaction. [Pinned Thinking Machines model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/c9d028302cd0f035fdf8e7e91f089a4ce94d2195/README.md)
+- **Small pack evidence:** LookAtMyQuant's current cards identify the 5.4 and 8.9 GB variants as 5.38 and 8.85 GB of text weights. Their GSM8K and HumanEval results depend on the thinking-token cap. The supplied 91.2% and 96.8% retention figures are not general task-quality or runtime-memory values. The Thinking Machines checkpoint lists 32 GB or more for Apple silicon. [Pinned 5.4 GB card](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB/blob/d470c9c15fdccf7380c401c7fd72e291d92c6b0d/README.md) · [Pinned 8.9 GB card](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB/blob/ce249fc36862904b879988f341b9a596cb7565d2/README.md)
+- **Runtime leads:** EXO attributes 125 decode / 1,750 prefill tokens/s to a 48 GB M5 Max and 210 / 3,620 to a 96 GB M5 Ultra using its then-upcoming engine. Its cost ratio comes from a weather-app demo. A separate oMLX v0.8.3 report on a 128 GB M5 Max lists 36.1 generation tokens/s and 25.0 GB peak at 131,072 tokens for its oQ4e pack with Lightning MTP. These reports leave matched runtime performance and five-request latency open. The supplied RTX 5090 demo remains unverified and video retrieval was throttled. Loop-depth experiments motivate matched task traces before deriving a workload multiplier. [EXO announcement](https://x.com/exolabs/status/2123953913342935486) · [oMLX run](https://omlx.ai/benchmarks/performance/1zzv7uus) · [Thinking Machines technical report](https://thinkingmachines.ai/news/inkling-2-mini/)
+- **Spec coverage:** Workload/physics, seed candidates and proposed architecture fields in specs 01, 03 and 04.
+
+---
+
 ## 2. Industry Technical Standards, Empirical Whitepapers & Regulatory References
 
 | Ref ID | Organization / Author | Publication / Standard | Core Calibrated Constants & Findings | Primary Spec Sections |
@@ -282,6 +299,8 @@ This document serves as the master evidence and citation catalog for the **Enter
 | **[YT-20]** | The Three Lifecycle Clocks & 4× Pro 6000 | Software, Model, and Money Clocks; Volta/MI50 EOL; macOS `sysctl` 90%–94% override; 4× Pro 6000 serves 32 users @ 900+ TPS (~$1.00/1M tokens); DeepSeek V4 $\rightarrow$ V4.1 bloat | `specs/01` (§2 Stage 1.1, Stage 1.4, Stage 3.2), `specs/02` (§2.2), `specs/03` (§2) |
 | **[YT-21]** | M5 Ultra Profile & MoE Dual-Parameter Law | M5 Ultra 512 GB (1.2 TB/s, 2,700 tok/s prefill); GLM 5.3 (25–26 TPS) vs. Llama 405B (~4 TPS); Context degradation curve ($\delta_{\text{ctx}} = 0.565$ at 128K context) | `specs/01` (§2 Stage 2.1, Stage 2.2), `specs/03` (§2) |
 | **[YT-22]** | Workstation CapEx Opportunity Cost & MLX Mesh | 4.5% annual capital opportunity cost; Apple trade-in (~10%) vs. P2P resale (60%–65%); TB5 mesh packet drops; sub-2-bit JSON syntax failure; interactive vs. unattended batch | `specs/00` (§1), `specs/01` (§1.1, Stage 3.1, Stage 4.2), `specs/02` (§2.1, §2.2) |
+| **[YT-23]** | PrismML Ternary Bonsai 2.5 27B | Pack-specific footprint and publisher tool-use evaluation. Consumer GPU and long-context timings remain demo leads. | `specs/01`, `specs/03`, `specs/04` |
+| **[YT-24]** | Thinking Machines Inkling 2 Mini | Looped MoE separates stored weights from repeated work. Smaller packs and device rates remain demo leads. | `specs/01`, `specs/03`, `specs/04` |
 | **[IND-01]** | Artificial Analysis v5 Benchmark Index | Normalized open-weights vs. frontier scores: Opus 5.5 (`58.4`), Kimi K3.1 (`46.0`), DeepSeek V4.1 (`32.5`), GLM 5.3 (`27.8`), Qwen 27B (`20.1`) | `specs/01` (§2 Stage 1.1), `specs/03` (§1, §3), `specs/05` (View 1, 4) |
 | **[IND-02]** | SemiAnalysis InferenceX Benchmarks | H100 SXM prefill ($18,000\text{ tok/s}$); RTX Pro 6000 Blackwell 1.8 TB/s bus and 8-card scaling ($8,700\text{ tok/s}$) | `specs/01` (§2 Stage 2.3), `specs/03` (§2) |
 | **[IND-03]** | Unsloth Token-Agreement Empirical Data | DeepSeek V4.1 4-bit (98.5%), 3-bit (95.1%), Kimi K3 2-bit (90.4% / 84.1%), Qwen Flash Next 3-bit (81.6%) | `specs/01` (§2 Stage 3.1), `specs/03` (§3), `specs/04` |

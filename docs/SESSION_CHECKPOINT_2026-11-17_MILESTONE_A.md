@@ -1,8 +1,9 @@
 # Conversation-switch checkpoint after Milestone A
 
-Read `progress.md` first, then this checkpoint, the implementation handoff,
-unfinished backlog, Milestone A record and remodeling plan. This is the latest
-restart authority. Earlier instructions to start Milestone A are historical.
+This checkpoint records the Milestone A handoff on 2026-11-17. For the current
+restart, read [progress.md](../progress.md) and the
+[unfinished backlog](UNFINISHED_TASKS.md). Modeled fleet planning was delivered
+after this checkpoint.
 
 The author is switching conversations and requested complete continuity plus an
 option to research "Qwen 4, the new small model" next. This checkpoint does not

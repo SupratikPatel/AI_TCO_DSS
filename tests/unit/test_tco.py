@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 from tests.benchmark_fixtures import conditions
 
+from ai_tco_dss.api.app import default_scenario
 from ai_tco_dss.catalog import get_default_repository
 from ai_tco_dss.domain import (
     BenchmarkRecord,
@@ -17,6 +18,7 @@ from ai_tco_dss.domain import (
     PerformanceInput,
     PrecisionFormat,
     Scenario,
+    ScenarioRequest,
     SizingInput,
     SizingOptions,
     TcoInput,
@@ -29,7 +31,7 @@ from ai_tco_dss.engines.performance import compute_performance
 from ai_tco_dss.engines.sizing import size_deployment
 from ai_tco_dss.engines.tco import classify_utilization, compute_tco, resale_value
 from ai_tco_dss.engines.workload import compute_workload
-from ai_tco_dss.services import project_tco
+from ai_tco_dss.services import evaluate_scenario, project_tco
 from ai_tco_dss.settings import load_engine_parameters
 from ai_tco_dss.ui.formatting import tco_cost_rows, viability_badge
 
@@ -402,12 +404,21 @@ def test_req_22_14_non_usd_money_raises(item: str) -> None:
 # --- 23.1 to 23.8: Utilization -----------------------------------------------------------
 
 
-def test_req_23_1_23_4_utilization_formula_fallback() -> None:
+@pytest.mark.parametrize(
+    ("resident_slots", "cap_per_node", "expected_streams"),
+    [(10, 64, 5), (3, 64, 3), (10, 1, 4)],
+)
+def test_req_23_1_23_4_utilization_formula_fallback(
+    resident_slots: int, cap_per_node: int, expected_streams: int
+) -> None:
     inp = _base()
-    result = compute_tco(inp, PARAMS)
+    sizing = inp.sizing.model_copy(update={"max_concurrent_users": resident_slots})
+    params = PARAMS.model_copy(update={"batch_streams_cap_per_node": cap_per_node})
+    result = compute_tco(inp.model_copy(update={"sizing": sizing}), params)
     decode = inp.performance.decode_tps
     assert decode is not None and inp.hardware.base_prefill_tps_at_32k is not None
-    n = min(inp.sizing.max_concurrent_users, 64 * NODES)
+    assert result.capacity_formula_streams == expected_streams
+    n = expected_streams
     raw = decode.value * n / (1 + 0.03 * (n - 1))
     cap = NODES * inp.hardware.base_prefill_tps_at_32k.value
     aggregate = min(raw, cap)
@@ -423,15 +434,70 @@ def test_req_23_1_23_4_utilization_formula_fallback() -> None:
 
 def test_req_23_3_measured_aggregate_throughput_is_used_and_labelled() -> None:
     inp = _base(records=(_aggregate_record(900.0),))
-    result = compute_tco(inp, PARAMS)
+    params = PARAMS.model_copy(update={"batch_streams_cap_per_node": 1})
+    result = compute_tco(inp, params)
     assert result.aggregate_tps is not None
     assert result.aggregate_tps.value == 900.0
     assert result.aggregate_tps.origin.origin == "measured"
     assert result.aggregate_tps.origin.source_ids == ("AGG-1",)
+    assert result.capacity_formula_streams is None
     capacity = 900.0 * 3600 * inp.profile.active_hours_per_month
     assert result.utilization == pytest.approx(
         inp.workload.monthly_output_demand / capacity, rel=REL
     )
+
+
+@pytest.mark.parametrize(("daily_requests", "admitted"), [(20, True), (40, False)])
+def test_workstation_peak_bounds_monthly_admission(daily_requests: int, admitted: bool) -> None:
+    data = default_scenario().model_dump(mode="json")
+    data["workload"].update(peak_concurrent_requests=1, daily_requests_per_user=daily_requests)
+    data["financials"]["max_capex_budget_usd"] = 250_000
+    scenario = Scenario.model_validate(data)
+    candidate_id = "onprem:mac-studio-m5-max-128gb:1x:qwen-3-8-flash-next:INT2"
+    result = evaluate_scenario(ScenarioRequest(scenario=scenario)).recommendation
+    ranked = {row.evaluation.candidate_id: row.evaluation for row in result.ranked}
+    rejected = {row.candidate_id: row for row in result.rejected}
+    assert (candidate_id in ranked) is admitted
+    candidate = (ranked if admitted else rejected)[candidate_id]
+    assert {failure.name for failure in candidate.failures} == (
+        set() if admitted else {"users_served"}
+    )
+    assert candidate.tco is not None and candidate.tco.aggregate_tps is not None
+    assert candidate.performance is not None and candidate.performance.decode_tps is not None
+    assert candidate.tco.units == 25
+    assert candidate.tco.aggregate_tps.value == pytest.approx(
+        candidate.performance.decode_tps.value
+    )
+    projection = project_tco(TcoRequest(scenario=scenario, candidate_id=candidate_id))
+    assert projection.candidate.tco == candidate.tco
+
+
+def test_workstation_aggregate_records_match_each_group_of_active_machines() -> None:
+    inp = _base(profile=WorkloadProfile(active_users=2, peak_concurrent_requests=3))
+    hardware = inp.hardware.model_copy(
+        update={"deployment_mode": DeploymentMode.PER_SEAT_WORKSTATION}
+    )
+    template = _aggregate_record(999.0)
+    assert template.conditions is not None
+    records = tuple(
+        template.model_copy(
+            update={
+                "conditions": template.conditions.model_copy(update={"concurrency": streams}),
+                "value": tps,
+                "source_id": f"AGG-{streams}",
+            }
+        )
+        for streams, tps in [(1, 100.0), (2, 190.0), (3, 999.0)]
+    )
+    result = compute_tco(
+        inp.model_copy(update={"hardware": hardware, "benchmarks": BenchmarkSet(records=records)}),
+        PARAMS,
+    )
+    assert result.aggregate_tps is not None
+    assert result.aggregate_tps.value == 290.0
+    assert result.aggregate_tps.origin.origin == "formula"
+    assert result.aggregate_tps.origin.source_ids == ("AGG-1", "AGG-2")
+    assert result.capacity_formula_streams is None
 
 
 def test_req_23_3_aggregate_record_outside_the_context_tolerance_is_ignored() -> None:
@@ -456,7 +522,7 @@ def test_req_23_2_23_7_utilization_above_one_is_not_clipped_and_flagged() -> Non
 
 
 def test_req_23_6_idle_warning_states_the_utilization() -> None:
-    result = compute_tco(_base(), PARAMS)
+    result = compute_tco(_base(records=(_aggregate_record(900.0),)), PARAMS)
     assert result.utilization is not None and result.utilization < 0.55
     idle = [w for w in result.warnings if "idle capacity" in w.lower()]
     assert len(idle) == 1

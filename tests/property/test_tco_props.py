@@ -273,6 +273,7 @@ def test_property_26_tco_monotonicity(
 @given(
     decode=st.floats(min_value=0.1, max_value=500.0),
     u_max=st.integers(min_value=1, max_value=2_000),
+    peak=st.integers(min_value=1, max_value=2_000),
     nodes=st.sampled_from([1, 2, 4, 8]),
     prefill=st.floats(min_value=1.0, max_value=50_000.0),
     hours=st.integers(min_value=1, max_value=730),
@@ -283,6 +284,7 @@ def test_property_26_tco_monotonicity(
 def test_property_27_utilization_formula(
     decode: float,
     u_max: int,
+    peak: int,
     nodes: int,
     prefill: float,
     hours: int,
@@ -290,10 +292,10 @@ def test_property_27_utilization_formula(
     per_seat: bool,
     users: int,
 ) -> None:
-    """Property 27 (Req 23.1, 23.2, 23.4): without an aggregate record, Utilization =
-    demand / (min(decode * n * E(n), nodes * prefill_32k) * units_factor * 3600 * H_active),
-    n = min(U_max, 64 * nodes), E(n) = 1 / (1 + 0.03 (n - 1)), unrounded and uncapped;
-    the aggregate throughput never exceeds the compute cap."""
+    """Without measurements, utilization is demand divided by the sum of unit capacities.
+
+    Spread the team peak evenly, with each unit capped by its slots and batching limit.
+    """
     hw = BASE.hardware
     assert hw.base_prefill_tps_at_32k is not None
     mode = DeploymentMode.PER_SEAT_WORKSTATION if per_seat else DeploymentMode.CENTRALIZED_SERVER
@@ -314,17 +316,23 @@ def test_property_27_utilization_formula(
             "performance": BASE.performance.model_copy(update={"decode_tps": metric}),
             "workload": BASE.workload.model_copy(update={"monthly_output_demand": demand}),
             "profile": BASE.profile.model_copy(
-                update={"active_hours_per_month": hours, "active_users": users}
+                update={
+                    "active_hours_per_month": hours,
+                    "active_users": users,
+                    "peak_concurrent_requests": peak,
+                }
             ),
         }
     )
     result = compute_tco(inp, PARAMS)
-    n = min(u_max, 64 * nodes)
-    per_unit = min(decode * n / (1 + 0.03 * (n - 1)), nodes * prefill)
-    units_factor = users if per_seat else 1
-    capacity = per_unit * units_factor * 3600 * hours
+    units = users if per_seat else 1
+    streams = [min((peak + i) // units, u_max, 64 * nodes) for i in range(units)]
+    aggregate = sum(min(decode * n / (1 + 0.03 * (n - 1)), nodes * prefill) for n in streams)
+    capacity = aggregate * 3600 * hours
     assert result.aggregate_tps is not None
-    assert result.aggregate_tps.value <= nodes * prefill * units_factor * (1 + REL)
+    assert result.capacity_formula_streams == max(streams)
+    assert _close(result.aggregate_tps.value, aggregate)
+    assert result.aggregate_tps.value <= nodes * prefill * units * (1 + REL)
     assert result.utilization is not None
     assert _close(result.utilization, demand / capacity)
 

@@ -1,0 +1,37 @@
+Resume work in C:\TUM\Thesis\AI_TCO_DSS.
+Read progress.md first, then docs/REMODELING_PHASE4_2026-11-17.md,
+docs/UNFINISHED_TASKS.md and docs/REMODELING_PLAN_2026-11-17.md.
+Follow CLAUDE.md and the relevant .kiro/specs/ai-tco-dss-mvp requirements.md,
+design.md and tasks.md. Older restart prompts are historical.
+
+Engine/result 0.1.8 and scenario schema 2 are current. C-091 completed the
+analytical aggregate-TPS cap at the declared peak, resident slots and existing
+batch cap across nodes. The saved 25-seat Spark INT2 case now uses five streams
+at 65.4% modeled monthly output-token load. Its eight retained sessions and
+deployment accounting are unchanged. The prior ten-stream 37.1% result is
+historical. Matched measurements still take precedence.
+
+Reuse delivered phases 1–3 and Phase 4 exact local matching. Remaining Phase 4
+work includes sourced pack profiles and footprint/runtime/KV compatibility, versioned API
+endpoint evidence, and a pinned task evaluation. The Qwen3.8-27B Pi adapter
+is the strongest lead. Resolve the evaluated base/adapter revisions and format
+before using its results or comparing a GGUF. Reuse the recorded Pi, HC1 and
+Surogate reviews. YT-23 and YT-24 add publisher cards and demo leads for
+Bonsai 2.5 and Inkling 2 Mini. The proposed seed and schema values are research
+candidates. See specs/06_RESEARCH_SOURCES.md and C-092/C-093.
+Small Qwen4 and the claimed HungerG identity remain unresolved.
+
+Later work covers joint per-device residents and nullable retained/active overlap,
+matched loaded service with percentiles and failure counts, and dedicated/fleet
+integration. Dedicated/fleet calculations remain gated. Reuse plan_fleet/cost_fleet.
+Preserve schema-2 migration, matched-measurement precedence, simultaneous
+resident peak policy, and the distinction between modeled token load and service
+evidence. No not-started task remains in original MVP Tasks 1-13.
+U-02 through U-08 remain open. Mac purchase options stay M5-only.
+
+Cite thesis-only evidence in thesis/literature.bib and thesis/thesis_notes.md.
+For catalog inputs, register sources in data/sources.json and regenerate
+thesis/references.bib with scripts/export_bib.py. Keep unsupported values unknown.
+Preserve the staged index, archives, failed logs and unrelated files.
+No commit, push, paid inference, rentals or model-weight downloads.
+Inspect listeners before starting servers. Isolated browser verification uses 8011.

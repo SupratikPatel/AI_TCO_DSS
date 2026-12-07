@@ -1,6 +1,10 @@
 """Pure deployment enumeration over one immutable catalog (Req 27)."""
 
-from ai_tco_dss.decision.quality import quality_ratios, resolve_quality
+from ai_tco_dss.decision.quality import (
+    quality_ratios,
+    resolve_artifact_task_evidence,
+    resolve_quality,
+)
 from ai_tco_dss.domain import (
     ApiCostInput,
     ApiPerformanceInput,
@@ -27,6 +31,7 @@ from ai_tco_dss.domain import (
     ValueOrigin,
     WorkloadInput,
 )
+from ai_tco_dss.domain.catalog import RentalSpec
 from ai_tco_dss.domain.errors import EngineInputError, UnknownIdentifierError
 from ai_tco_dss.engines import compute_performance, compute_tco, compute_workload, size_deployment
 from ai_tco_dss.engines.baselines import api_monthly_cost, compute_hybrid_cost, compute_rental_cost
@@ -66,6 +71,19 @@ def archetype(hw: HardwareSpec) -> str:
     return "Sovereign Centralized Server / PD-Disagg"
 
 
+def rental_hardware(hardware: HardwareSpec, rental: RentalSpec) -> HardwareSpec:
+    # Sizing multiplies per-node host RAM by nodes. Rental RAM describes the entire server.
+    ram = rental.system_ram_total_installed_gb
+    return hardware.model_copy(
+        update={
+            "deployment_mode": DeploymentMode.CLOUD_RENTAL,
+            "system_ram_total_installed_gb": ram.model_copy(
+                update={"value": ram.value / rental.gpu_count.value}
+            ),
+        }
+    )
+
+
 def generate_candidates(inp: CandidateInput, params: EngineParameters) -> CandidateSet:
     catalog, scenario = inp.catalog, inp.scenario
     scenario.deployment.require_supported_calculation()
@@ -89,6 +107,16 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
         None,
     )
     quality = {m.id: resolve_quality(catalog, m.id, use_case, ratios, params) for m in models}
+    artifacts = {
+        (m.id, item.value.precision): item
+        for m in open_models
+        for item in m.local_artifacts
+        if item.value.matches(scenario.sizing.benchmark_conditions)
+    }
+    task_evidence = {
+        key: resolve_artifact_task_evidence(catalog, key[0], item.value, use_case)
+        for key, item in artifacts.items()
+    }
     popularity = {e.model_id: e.value for e in catalog.popularity.entries}
     workloads = {
         m.id: compute_workload(
@@ -105,6 +133,19 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
         for h in catalog.hardware
         for m in open_models
     }
+    api_conditions = scenario.decision.api_benchmark_conditions
+    api_endpoint = api_conditions.api_endpoint if api_conditions else None
+    api_benchmarks = BenchmarkSet(
+        records=tuple(
+            record
+            for record in catalog.benchmarks
+            if record.model_id == api_endpoint.model_id
+            and record.hardware_id is None
+            and record.loaded_service is not None
+        )
+        if api_endpoint
+        else ()
+    )
     alternatives = tuple(
         m.name for m in open_models if m.license_type in (LicenseType.MIT, LicenseType.APACHE_2)
     )
@@ -239,16 +280,24 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                 utilization=tco.utilization if tco else None,
                 eu_compliant=sizing.eu_commercial_license_valid if sizing else False,
                 failures=failures,
+                artifact=artifacts.get((model.id, precision)),
+                artifact_task_evidence=task_evidence.get((model.id, precision)),
                 **fields,
             )
         )
         cache[key] = result
         return result
 
+    def purchase_counts(hardware: HardwareSpec) -> tuple[int, ...]:
+        limit = scenario.decision.max_rtx_pro_6000_gpus
+        if hardware.id == "rtx-pro-6000-96gb" and limit is not None:
+            return tuple(sorted({n for n in hardware.simulation_node_counts if n <= limit}))
+        return tuple(sorted(set(hardware.valid_node_counts.value) & {1, 2, 4, 8}))
+
     onprem = [
         local(hw, model, precision, nodes)
         for hw in sorted(catalog.hardware, key=lambda h: h.id)
-        for nodes in sorted(set(hw.valid_node_counts.value) & {1, 2, 4, 8})
+        for nodes in purchase_counts(hw)
         for model in open_models
         for precision in precisions(hw, model)
     ]
@@ -262,6 +311,10 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
         failures: tuple[FilterFailure, ...] = ()
         fields = common(model)
         try:
+            if force_eu and not endpoint:
+                raise EngineInputError(
+                    "api_price_band", "published rate for a supported EU endpoint", model.id
+                )
             cost = api_monthly_cost(
                 ApiCostInput(
                     model_id=model.id,
@@ -273,19 +326,45 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                 ),
                 params,
             )
+        except EngineInputError as exc:
+            failures = (
+                FilterFailure(
+                    name=exc.field if exc.field == "api_price_band" else "engine_input",
+                    status="unknown" if exc.field == "api_price_band" else "unmet",
+                    measured=str(exc),
+                    threshold="valid engine inputs",
+                ),
+            )
+            fields["notes"] = (*fields["notes"], str(exc))  # type: ignore[misc]
+        band = model.api_prices.long_prompt
+        if band:
+            prompt = workloads[model.id].t_in_hat
+            tier = "long" if prompt > band.above_input_tokens.value else "standard"
+            fields["notes"] = (
+                *fields["notes"],
+                f"The {tier} prompt tier uses the modeled mean of "
+                f"{prompt:g} input tokens. A mix of prompt lengths can cross the "
+                f"{band.above_input_tokens.value:,}-token boundary.",
+            )  # type: ignore[misc]
+        try:
             perf = compute_api_performance(
                 ApiPerformanceInput(
-                    model=model, workload=workloads[model.id], profile=scenario.workload
+                    model=model,
+                    workload=workloads[model.id],
+                    profile=scenario.workload,
+                    conditions=api_conditions,
+                    configured_context_tokens=scenario.sizing.target_context_length,
+                    benchmarks=api_benchmarks,
+                    eu_pinned=eu and endpoint,
                 ),
                 params,
             )
         except EngineInputError as exc:
-            failures = (
+            failures += (
                 FilterFailure(
-                    name="engine_input", measured=str(exc), threshold="valid engine inputs"
+                    name="engine_input", measured=str(exc), threshold="valid performance inputs"
                 ),
             )
-            fields["notes"] = (*fields["notes"], str(exc))  # type: ignore[misc]
         return CandidateEvaluation.model_validate(
             dict(
                 candidate_id=f"api:{model.id}",
@@ -302,8 +381,8 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                 performance=perf,
                 tco=None,
                 capex=0.0,
-                monthly_cost=cost.monthly.value if cost else 0.0,
-                cost_60m=60 * cost.monthly.value if cost else 0.0,
+                monthly_cost=cost.monthly.value if cost else None,
+                cost_60m=60 * cost.monthly.value if cost else None,
                 price_origin=cost.monthly.origin
                 if cost
                 else ValueOrigin(
@@ -324,15 +403,7 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
         if original is None:
             raise UnknownIdentifierError("hardware", rental.gpu_hardware_id)
         nodes = rental.gpu_count.value
-        # Sizing multiplies per-node host RAM by nodes. Rental RAM describes the entire server.
-        hw = original.model_copy(
-            update={
-                "deployment_mode": DeploymentMode.CLOUD_RENTAL,
-                "system_ram_total_installed_gb": rental.system_ram_total_installed_gb.model_copy(
-                    update={"value": rental.system_ram_total_installed_gb.value / nodes}
-                ),
-            }
-        )
+        hw = rental_hardware(original, rental)
         for model in open_models:
             options = [local(hw, model, p, nodes) for p in precisions(hw, model)]
             fits = [c for c in options if c.sizing and c.sizing.is_feasible and c.tco]
@@ -346,6 +417,7 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                 min(
                     peak_fits or fits,
                     key=lambda c: (
+                        -c.sizing.max_concurrent_users if not peak_fits and c.sizing else 0,
                         -dict(BITS)[PrecisionFormat(str(c.precision))],
                         str(c.precision),
                     ),
@@ -440,17 +512,31 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
     else:
         anchor = min(
             feasible_local,
-            key=lambda c: (c.cost_60m, c.hardware_id, c.nodes, c.model_id, c.precision),
+            key=lambda c: (
+                c.cost_60m if c.cost_60m is not None else float("inf"),
+                c.hardware_id,
+                c.nodes,
+                c.model_id,
+                c.precision,
+            ),
         )
         assert anchor.tco is not None
         r = scenario.financials.local_offload_ratio
         for model in api_models:
             remote = api(model, force_eu=True)
-            hybrid_cost = compute_hybrid_cost(
-                HybridCostInput(
-                    local=anchor.tco, api_c_monthly_usd=remote.monthly_cost, local_offload_ratio=r
-                ),
-                params,
+            remote_monthly = 0.0 if r == 1 else remote.monthly_cost
+            hybrid_cost = (
+                compute_hybrid_cost(
+                    HybridCostInput(
+                        include_resale=scenario.financials.effective_costs().include_resale_value,
+                        local=anchor.tco,
+                        api_c_monthly_usd=remote_monthly,
+                        local_offload_ratio=r,
+                    ),
+                    params,
+                )
+                if remote_monthly is not None
+                else None
             )
             # Full fixed local cost; only demanded local token share is reduced.
             assert anchor.precision is not None and anchor.nodes is not None
@@ -476,9 +562,9 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                         "api_has_eu_endpoint": remote.api_has_eu_endpoint,
                         "local_candidate_id": anchor.candidate_id,
                         "components": parts,
-                        "capex": hybrid_cost.capex_usd,
-                        "monthly_cost": hybrid_cost.monthly_usd,
-                        "cost_60m": hybrid_cost.cost_60m,
+                        "capex": anchor.capex,
+                        "monthly_cost": hybrid_cost.monthly_usd if hybrid_cost else None,
+                        "cost_60m": hybrid_cost.cost_60m if hybrid_cost else None,
                         "price_origin": ValueOrigin(
                             origin="formula",
                             source_ids=tuple(
@@ -492,6 +578,8 @@ def generate_candidates(inp: CandidateInput, params: EngineParameters) -> Candid
                         ),
                         "performance": perf,
                         "quality": score,
+                        "artifact": None,
+                        "artifact_task_evidence": None,
                         "risk": r * anchor.risk + (1 - r) * remote.risk,
                         "popularity": r * anchor.popularity + (1 - r) * remote.popularity,
                         "utilization": part.utilization,

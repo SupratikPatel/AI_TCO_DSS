@@ -1,5 +1,20 @@
 # U-01: metric-specific benchmark matching policy
 
+The Phase 6 `successful_output_tps` metric uses exact prompt, configured and
+occupied context, and offered-load conditions. Its achieved rate stays scoped
+to one measured run. Local records match hardware and pack identity. API
+records match the pinned served model, provider route, region, service tier
+and gateway with the declared client protocol. The original policy below
+covers legacy performance metrics.
+[Local matching](REMODELING_PHASE6_2026-11-26.md)
+[API matching](REMODELING_PHASE6_API_2026-11-26.md)
+
+Active-batch generation rates and client drain rates use different wall-time
+windows. Swiss Safe's vendor rates describe its RAM and SSD deployment
+profiles. The Phase 6 metric requires elapsed client time from the first
+measured submission to the last terminal outcome of the same run.
+[Evidence matrix](BENCHMARK_EVIDENCE_MATRIX.md#swiss-safe-and-penkin-evidence-2026-11-26)
+
 Reviewed 2026-11-11. Scope: `domain/benchmark_conditions.py`, `engines/resolver.py`,
 `engines/performance.py`, `services/calibration_report.py`, the TCO eviction-cost consumer,
 their regression tests,
@@ -129,6 +144,12 @@ the conservative existing load assumption rather than guessing a per-machine pea
 Formula calibration continues to reject concurrency other than one: no concurrent
 decode/prefill formula is established. Multi-node matching requires exact hardware/node
 facts, but a match alone does not validate the existing scaling coefficient (C-011).
+
+The enterprise fleet planner takes a fleet-wide peak and uses ideal balance to
+show a modeled peak per active replica. It leaves the throughput bound and
+loaded latency unknown. A fleet observation needs the complete replica
+configuration, the offered load per replica and the placement and balancing
+conditions. [Fleet scope](UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 For RAM-shelf/offload deployments, resident GPU bandwidth is still not an acceptable
 fallback. Matching measured performance is allowed; absent that evidence performance

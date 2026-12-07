@@ -34,11 +34,30 @@ class SizeRequest(Contract):
     nodes: float = 1.0  # float so that non-integers reach the engine check (Req 18.7)
 
 
+class MemoryFit(Contract):
+    memory_pool: Literal["vram", "unified"]
+    usable_memory_basis: str
+    model_context_limit_tokens: int
+    within_model_context: bool
+    single_request_fits: bool
+    peak_requests_fit: bool
+    declared_peak_requests: int
+    plotted_active_requests: int
+    unmet_peak_requests: int
+    retained_sessions: int
+    device_weights_gb: float
+    offloaded_weights_gb: float
+    weight_offload_budget_gb: float | None
+    host_ram_budget_gb: float | None
+    memory_only_hardware: bool
+
+
 class SizeResult(Contract):
     sizing: SizingResult
     performance: PerformanceResult | None
     workload: WorkloadResult
     aa_index_v5: QualityScore | None
+    memory_fit: MemoryFit
 
 
 class SizePairings(Contract):

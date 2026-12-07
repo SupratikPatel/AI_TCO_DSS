@@ -22,6 +22,8 @@ class AttentionMechanism(StrEnum):
 class LicenseType(StrEnum):
     APACHE_2 = "Apache-2.0"
     MIT = "MIT"
+    KIMI_K3_1_PRO = "Kimi K3.1-Pro License"
+    QWEN_COMMUNITY_1 = "Qwen Community License 1.0"
     LLAMA_4_EU_RESTRICTED = "Llama-4-EU-Ban"
     COMMERCIAL_PROPRIETARY = "Proprietary-API"
 
@@ -97,6 +99,7 @@ class BenchmarkMetric(StrEnum):
     DECODE_TPS = "decode_tps"
     PREFILL_TPS = "prefill_tps"
     AGGREGATE_TPS = "aggregate_tps"
+    SUCCESSFUL_OUTPUT_TPS = "successful_output_tps"
     TTFT_S = "ttft_s"
     AA_INDEX_V5 = "aa_index_v5"
     TERMINAL_BENCH = "terminal_bench"

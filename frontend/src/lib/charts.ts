@@ -1,5 +1,5 @@
 import type { Data, Layout, Shape } from 'plotly.js';
-import type { SizeResult, TcoProjection } from '../api/client';
+import type { TcoProjection } from '../api/client';
 import type { Currency } from './format';
 import { OKABE_ITO as colors } from './theme';
 
@@ -78,28 +78,5 @@ export function tcoChart(result: TcoProjection, currency: Currency, fx: number, 
     margin: { l: 100, r: 18, t: 35, b: 48 },
     xaxis: { ...base.xaxis, title: { text: 'Month' }, range: [1, 60], tickvals: [1, 12, 24, 36, 48, 60] },
     yaxis: { ...base.yaxis, title: { text: currency }, tickprefix: symbol, tickformat: ',.2f', automargin: true }, annotations,
-  } };
-}
-
-const segments = [['weights', colors.blue], ['kv_cache_active', colors.skyBlue], ['agent_state_parked', colors.green], ['os_reserved', colors.yellow], ['runtime_overhead', colors.purple]] as const;
-export function memoryChart(result: SizeResult, dark: boolean): { data: Data[]; layout: Partial<Layout> } {
-  const sizing = result.sizing;
-  const base = chartLayout(dark);
-  const breakdown = Object.fromEntries(sizing.memory_breakdown);
-  const max = Math.max(sizing.usable_memory_gb, sizing.usable_system_ram_gb ?? 0, sizing.memory_breakdown.reduce((sum, [, value]) => sum + value, 0)) * 1.15;
-  const thresholds = [['Usable memory', sizing.usable_memory_gb, 'dash'], ['System RAM', sizing.usable_system_ram_gb, 'dot']] as const;
-  const agreement = sizing.token_agreement_rate == null ? 'n/a' : `${(sizing.token_agreement_rate * 100).toFixed(1)}%`;
-  return { data: segments.map(([name, color]) => ({
-    type: 'bar', orientation: 'h', name: name.replaceAll('_', ' '), x: [breakdown[name] ?? 0], y: ['Selected pairing'],
-    marker: { color, line: { color: colors.black, width: .5 }, pattern: { shape: sizing.context_eviction_risk ? '/' : '', fgcolor: colors.vermillion } }, hovertemplate: `${name.replaceAll('_', ' ')}: %{x:.2f} GB<extra></extra>`,
-  })), layout: { ...base, height: 250, barmode: 'stack', bargap: 0.65,
-    margin: { l: 12, r: 25, b: 65, t: 70 },
-    yaxis: { visible: false }, xaxis: { ...base.xaxis, title: { text: 'Memory (GB) · cluster totals' }, range: [0, max] },
-    shapes: thresholds.filter(([, value]) => value != null).map(([, value, dash]) => ({ type: 'line', x0: value!, x1: value!, y0: 0, y1: 1, yref: 'paper', line: { color: colors.black, dash, width: 2 } })),
-    annotations: [
-      ...thresholds.filter(([, value]) => value != null).map(([name, value], index) => ({ x: value!, y: 1, yref: 'paper' as const, text: `${name} ${value!.toFixed(1)} GB`, showarrow: false, yshift: 18 + index * 18 })),
-      { x: 0, y: -.3, xref: 'paper', yref: 'paper', xanchor: 'left', text: `AA v5 ${result.aa_index_v5?.value.toFixed(1) ?? 'n/a'} · agreement ${agreement}`, showarrow: false },
-      ...(sizing.context_eviction_risk ? [{ x: 0, y: 1.45, xref: 'paper' as const, yref: 'paper' as const, xanchor: 'left' as const, text: 'EVICTION RISK', showarrow: false }] : []),
-    ],
   } };
 }

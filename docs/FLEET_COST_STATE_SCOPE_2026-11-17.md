@@ -1,10 +1,8 @@
 # U-07: complete-replica cost and retained-state boundary
 
-**Resume notice:** this delivered opt-in U-07 scope is preserved. Read
-[the latest checkpoint](SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md) for the verified
-0.1.5 boundary and phase 3 priority. The fleet primitives are not integrated into
-recommendations; retained-state placement, failover and matched loaded-service
-support remain unresolved. Do not reimplement costing or treat its bounds as an SLA.
+**Current status:** the modeled enterprise fleet path uses these U-07 primitives.
+Retained-state placement, failover and matched loaded-service support remain
+empirical gates. [Enterprise fleet planning](UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 
 This continues the November 12 planner without changing its resource bounds or
@@ -41,6 +39,14 @@ zero means explicitly excluded/not applicable and `None` means unknown. Quotes,
 assumptions and derivations retain their existing provenance tier/date/source.
 The caller must use non-overlapping amounts and disclose the accounting boundary.
 
+The fleet panel pre-fills the modeled active lower bound when the applied
+scenario does not declare a count. The caller can edit that count before
+calculating cost. The panel accepts priced line items in USD and records their
+user-entered source and date as assumptions. If the complete replica price is
+missing, the service shows the catalog street price multiplied by hardware
+nodes across active and spare replicas as a partial estimate. A one-time or
+60-month budget can be exceeded by known costs before all prices are available.
+
 | Bucket | Multiplier | Accounting meaning |
 |---|---|---|
 | Complete-replica purchase | active + spare replicas | All hardware/model-parallel nodes and replica-local interconnect; never multiply this price by GPUs again |
@@ -73,7 +79,7 @@ retained allocation; summing both demands may double-count, while treating them 
 disjoint independent ceilings may over-admit. Preserve that relationship as unknown
 until the workload/runtime defines it.
 
-Before placement implementation or candidate/API/UI integration, obtain:
+Before implementing placement or claiming evidence-backed fleet admission, obtain:
 
 - Exact artifact/runtime, occupied context and KV dtype; usable memory and joint
   request/retention capacity on each complete replica, including fragmentation.

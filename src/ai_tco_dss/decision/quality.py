@@ -3,8 +3,10 @@
 from statistics import median
 
 from ai_tco_dss.domain import (
+    TIER_RANK,
     BenchmarkMetric,
     BenchmarkQuery,
+    BenchmarkRecord,
     BenchmarkSet,
     Catalog,
     EngineParameters,
@@ -12,6 +14,8 @@ from ai_tco_dss.domain import (
     UseCaseSpec,
     ValueOrigin,
 )
+from ai_tco_dss.domain.benchmark_conditions import ARTIFACT_ID_FIELDS, PACK_ID_FIELDS
+from ai_tco_dss.domain.catalog import LocalArtifactProfile, TaskEvaluationIdentity
 from ai_tco_dss.engines.resolver import select_benchmark
 
 
@@ -21,7 +25,19 @@ def measured_quality(
     record = select_benchmark(
         BenchmarkQuery(
             records=BenchmarkSet(
-                records=tuple(r for r in catalog.benchmarks if r.model_id == model_id)
+                records=tuple(
+                    r
+                    for r in catalog.benchmarks
+                    if r.model_id == model_id
+                    and r.task_evaluation is None
+                    and (
+                        r.conditions is None
+                        or all(
+                            getattr(r.conditions, name) is None
+                            for name in (*ARTIFACT_ID_FIELDS, *PACK_ID_FIELDS)
+                        )
+                    )
+                )
             ),
             metric=metric,
             model_id=model_id,
@@ -38,6 +54,36 @@ def measured_quality(
         benchmark=metric,
         origin=ValueOrigin(origin="measured", source_ids=(record.source_id,)),
         fallback_note=None,
+    )
+
+
+def resolve_artifact_task_evidence(
+    catalog: Catalog, model_id: str, artifact: LocalArtifactProfile, use_case: UseCaseSpec
+) -> BenchmarkRecord | None:
+    """Resolve the declared task protocol for this pack without model-level fallback."""
+    target = use_case.task_evaluation
+    if target is None:
+        return None
+    matches = (
+        record
+        for record in catalog.benchmarks
+        if record.model_id == model_id
+        and record.metric == use_case.matching_benchmark
+        and record.precision == artifact.precision
+        and record.tier not in ("assumption", "formula")
+        and 0 <= record.value <= 100
+        and not record.uncertainty_reasons
+        and artifact.matches(record.conditions)
+        and (task := record.task_evaluation) is not None
+        and all(
+            getattr(task, name) == getattr(target, name)
+            for name in TaskEvaluationIdentity.model_fields
+        )
+    )
+    return min(
+        matches,
+        key=lambda r: (-TIER_RANK[r.tier], -r.accessed.toordinal(), r.source_id),
+        default=None,
     )
 
 

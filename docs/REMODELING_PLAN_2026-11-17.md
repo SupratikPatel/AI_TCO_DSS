@@ -1,18 +1,28 @@
 # Recommendation remodeling plan
 
+**Current evaluation handoff, 2026-12-06.** Engine 0.1.12 completes the thesis software corrections. Use the [current prompt](../progress.md#next-session-prompt) for empirical evaluation and the [validation plan](THESIS_VALIDATION_PLAN_2026-12-06.md#6-close-the-empirical-evidence-gaps) for evidence requirements.
+
+**November 26 checkpoint.** The modeled fleet workflow is implemented.
+Engine/result 0.1.11 matches declared local and commercial API operating points.
+The paired primary traces, multi-device state placement and evaluated Pi
+serving manifest still need evidence. [Fleet workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
+· [Phase 6 trace intake](REMODELING_PHASE6_TRACES_2026-11-26.md#next-evidence-intake)
+
 **Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
 skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
 (74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
 mypy, catalog/API drift and frontend types/lint/build pass. Proof:
-`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next; empirical U tasks
-remain open. Old checkpoints below remain historical proof.
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 followed this checkpoint.
 
-**Latest implementation:** phases 1-3 now have delivered increments. [Phase 3](REMODELING_PHASE3_2026-11-17.md) adds schema-2 migration, independent workload/deployment intent, explicit shared-server accounting and descriptive load/context/statistic contracts. Dedicated/fleet calculations remain gated for phases 5-7. Continue phase 4; no minimum precision, quantization penalty or loaded-service admission was invented.
+**Phase 4 checkpoint:** phases 1–3 were delivered. Phase 4 added exact
+local artifact and task protocol matching in engine/result 0.1.7. The shipped
+catalog lacks matching task observations. The
+[phase 4 record](REMODELING_PHASE4_2026-11-17.md) tracks the Pi adapter as a lead
+and preserves the research scope and verification.
 
-**Next-conversation authority:** [the current checkpoint](SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md)
-records the delivered phases, proof and constraints. Phase 3 is the default next
-implementation boundary. The author may instead select the saved
-[small-Qwen4 research branch](QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md).
+**Historical handoff:** [the Milestone A checkpoint](SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md)
+records the delivered phases, proof and original Phase 3 implementation boundary.
+It also links to the [small-Qwen4 research branch](QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md).
 Earlier instructions below to start phases 1-2 describe the original proposal;
 those phases are complete. No new precision policy or model import is authorized.
 
@@ -31,7 +41,7 @@ quality thresholds, serving assumptions or existing deployment policy. No
 implementation changes accompany this document. Preserve the staged U-07 cost
 increment, archives, historical results and logs; never commit or push.
 
-**Implementation restart:** the author subsequently requested a new conversation
+**Original implementation restart:** the author subsequently requested a new conversation
 to implement this plan. Follow
 [the current handoff](REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md), starting
 Milestone A, phases 1-2. This authorizes scoped implementation and verification;
@@ -47,9 +57,10 @@ as separate facts. Parameter count, precision labels and monthly token volume do
 not establish enterprise suitability.
 
 The reproduced Cheapest result assumes 25 employees, five peak requests, eight
-retained agents and 128000-token capacity. Its 37.1% is 82.5M demanded monthly
-output tokens divided by 222.3M formula capacity tokens, not RAM/GPU occupancy.
-The denominator uses ten modeled resident slots although declared peak is five.
+retained agents and 128000-token capacity. The historical 37.1% used ten modeled
+resident slots and 222.3M monthly capacity tokens. C-091 caps this case at five
+streams, yielding 126.1M monthly capacity tokens and 65.4% modeled token load
+for the same 82.5M monthly output demand.
 Its quality score is model-level SWE-bench Pro 62.5, not measured INT2 task success.
 Joint retained/request placement and loaded SLA remain unknown. There is no
 validated conclusion that the machine serves 25 developers at 37% physical load.
@@ -159,6 +170,11 @@ and can leave either quality unknown. Do not fabricate quantization penalties.
 
 ### 5. Make memory accounting joint and topology-aware
 
+Delivered for one shared Spark pool in engine/result 0.1.9 under explicit
+placement and peak occupancy. A modeled shortfall can exclude an opt-in
+candidate. Missing placement and other device topologies retain unknown joint
+fit. [Phase 5 implementation](REMODELING_PHASE5_2026-11-26.md)
+
 Scope: `engines/sizing.py`, hardware memory representation, sizing results, focused
 memory/peak regressions and catalog corrections supported by existing evidence.
 
@@ -180,13 +196,20 @@ runtime reservation cannot produce a verified feasibility claim.
 
 ### 6. Replace optimistic service admission with a matched capacity envelope
 
+The bounded increments match single-node local and versioned commercial API
+operating points and verify exact, missing and mismatched evidence against the
+saved Spark workload shape. The next pass reconciles same-run primary traces
+for both arms before catalog admission.
+[Local record](REMODELING_PHASE6_2026-11-26.md)
+[API continuation](REMODELING_PHASE6_API_2026-11-26.md)
+
 Scope: performance/TCO capacity calculation, performance benchmark resolution,
 capacity results, filters and their regression/property tests.
 
-As an immediate analytical correction, limit formula batching to the declared
-simultaneous workload as well as memory and scheduler constraints. Preserve old
-capacity outputs as history. In the reproduced case a five-stream calculation
-would be about 65.4% token load, still a formula rather than validation.
+The standalone correction (C-091) limits formula batching to declared
+simultaneous workload, resident slots and the configured batching cap. The
+saved Spark case now uses five streams at 65.4% modeled monthly token load.
+The earlier capacity outputs are retained as historical evidence.
 
 For evidence-backed admission, select measured operating points by actual artifact,
 runtime, prompt/output/context/cache conditions and offered load. Track successful
@@ -204,13 +227,15 @@ performance cannot borrow a ten-stream throughput assumption; unknown loaded SLA
 stays unknown. Report task throughput and cost per successful task only when the
 task denominator, retries and measurement boundary support it.
 
-### 7. Integrate complete-replica fleets after the earlier gates
+### 7. Integrate complete-replica fleet planning
 
-Reuse opt-in `plan_fleet` and `cost_fleet`; do not rewrite them or multiply a full
-existing `TcoResult` by replicas. Introduce candidates only after state placement,
-operating capacity and cost-bucket mapping are explicit. Keep model-parallel GPUs,
-replicas, seats and spares distinct. Include per-replica power/licenses, shared
-staffing/services, actual seat fees and applicable usage/retry/rebuild costs once.
+The first increment exposes sizing and cost through the React view and
+`POST /api/v1/fleet`. The 2,000-seat, 500-peak-request case derives seven active
+four-GPU replicas at zero spares from an 83-slot memory estimate. `plan_fleet`
+and `cost_fleet` keep model-parallel GPUs, active replicas, spares, employee
+seats and retained sessions distinct. Evidence-backed ranking still requires
+joint state placement, matched operating capacity and cost coverage.
+[Delivered workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 Compare candidate hypotheses: a dedicated larger-model setup; a shared 27B four-person
 pilot; a larger shared model; and a larger enterprise fleet. Never hardcode a hardware

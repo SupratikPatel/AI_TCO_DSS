@@ -344,7 +344,6 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
     opex_total = sum(value for _, value in monthly_opex)
 
     # Utilization (23.1 to 23.8)
-    units_factor = units if per_seat else 1
     demand = inp.workload.monthly_output_demand * inp.demand_share
     aggregate: Metric | None = None
     capacity: float | None = None
@@ -353,8 +352,10 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
     if not sizing.is_feasible:
         undefined_reason = "the Sizing_Engine marked the deployment infeasible"
     else:
-        aggregate, aggregate_trace, formula_streams = _aggregate_tps(
-            inp, params, target_context, units_factor
+        aggregate, aggregate_trace, formula_streams = (
+            _workstation_output_tps(inp, params, units)
+            if per_seat and units > 1
+            else _aggregate_tps(inp, params, profile.peak_concurrent_requests)
         )
         if aggregate is None:
             undefined_reason = "no decode TPS is available"
@@ -423,38 +424,99 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult:
     )
 
 
+def _batching_efficiency(streams: int, contention: float) -> float:
+    return 1 / (1 + contention * (streams - 1)) if streams > 0 else 0.0
+
+
+def batched_output_tps(
+    decode_tps: float, streams: int, contention: float, compute_cap_tps: float | None
+) -> float:
+    """One complete replica's formula output rate for its occupied serving streams."""
+    efficiency = _batching_efficiency(streams, contention)
+    raw = decode_tps * streams * efficiency
+    return raw if compute_cap_tps is None else min(raw, compute_cap_tps)
+
+
+def _workstation_output_tps(
+    inp: TcoInput, params: EngineParameters, units: int
+) -> tuple[Metric | None, FormulaTrace, int | None]:
+    """Spread the team peak evenly across independent workstations for a planning estimate."""
+    peak = inp.profile.peak_concurrent_requests
+    slots_per_unit = min(
+        inp.sizing.max_concurrent_users, params.batch_streams_cap_per_node * inp.nodes
+    )
+    active_streams = min(peak, units * slots_per_unit)
+    if active_streams == 0:
+        return _aggregate_tps(inp, params, 0)
+    base, extra = divmod(active_streams, units)
+    total = 0.0
+    sources: list[str] = []
+    terms: list[str] = []
+    formula_streams: list[int] = []
+    for streams, count in ((base, units - extra), (base + 1, extra)):
+        if streams == 0 or count == 0:
+            continue
+        metric, trace, modeled_streams = _aggregate_tps(inp, params, streams)
+        if metric is None:
+            return None, trace, None
+        total += count * metric.value
+        sources.extend(metric.origin.source_ids)
+        terms.append(
+            f"{count} machine(s) * {metric.value:.8g} tok/s at {streams} stream(s)"
+            f" [{trace.substituted}]"
+        )
+        if modeled_streams is not None:
+            formula_streams.append(modeled_streams)
+    trace = _trace(
+        "aggregate_tps",
+        "Workstation planning estimate with evenly distributed streams. "
+        "Active streams = min(team peak, machines * stream limit per machine). "
+        "Aggregate TPS = sum of machine count * per-machine TPS at each assigned load.",
+        f"min({peak}, {units} * {slots_per_unit}) = {active_streams} streams across "
+        f"{units} purchased machines. " + " + ".join(terms),
+        total,
+        TPS,
+    )
+    origin = ValueOrigin(origin="formula", source_ids=tuple(dict.fromkeys(sources)))
+    return Metric(value=total, unit=TPS, origin=origin), trace, max(formula_streams, default=None)
+
+
 def _aggregate_tps(
-    inp: TcoInput, params: EngineParameters, target_context: int, units_factor: int
+    inp: TcoInput, params: EngineParameters, concurrency: int
 ) -> tuple[Metric | None, FormulaTrace, int | None]:
     """Measured aggregate_tps record (23.3) or the saturating batching fallback (23.4, D-07)."""
     hw, sizing = inp.hardware, inp.sizing
     prompt_anchor = inp.profile.occupied_prompt_tokens or inp.options.performance_prompt_tokens
-    record = select_benchmark(
-        BenchmarkQuery(
-            conditions=deployment_conditions(
-                hw,
-                inp.nodes,
-                inp.options,
-                inp.profile.peak_concurrent_requests,
-                inp.profile.prompt_cache_hit_rate,
-                round(inp.workload.out_think),
-            ),
-            records=inp.benchmarks,
-            metric=BenchmarkMetric.AGGREGATE_TPS,
-            model_id=sizing.model_id,
-            hardware_id=hw.id,
-            precision=sizing.precision,
-            target_context=prompt_anchor,
-            tolerance=params.context_match_tolerance,
+    record = (
+        select_benchmark(
+            BenchmarkQuery(
+                conditions=deployment_conditions(
+                    hw,
+                    inp.nodes,
+                    inp.options,
+                    concurrency,
+                    inp.profile.prompt_cache_hit_rate,
+                    round(inp.workload.out_think),
+                ),
+                records=inp.benchmarks,
+                metric=BenchmarkMetric.AGGREGATE_TPS,
+                model_id=sizing.model_id,
+                hardware_id=hw.id,
+                precision=sizing.precision,
+                target_context=prompt_anchor,
+                tolerance=params.context_match_tolerance,
+            )
         )
+        if prompt_anchor is not None and concurrency > 0
+        else None
     )
     if record is not None and prompt_anchor is not None:
-        value = record.value * units_factor
+        value = record.value
         trace = _trace(
             "aggregate_tps",
-            "aggregate TPS = Benchmark_Record value * units_factor",
-            f"{record.source_id} at {record.prompt_tokens} prompt tokens = {record.value}"
-            f" * {units_factor}",
+            "aggregate TPS = Benchmark_Record value",
+            f"{record.source_id} at {record.prompt_tokens} prompt tokens and "
+            f"{concurrency} concurrent requests = {record.value}",
             value,
             TPS,
         )
@@ -465,21 +527,22 @@ def _aggregate_tps(
     if decode is None:
         return None, empty, None
     nodes = inp.nodes
-    n = min(sizing.max_concurrent_users, params.batch_streams_cap_per_node * nodes)
+    resident_slots = sizing.max_concurrent_users
+    batch_cap = params.batch_streams_cap_per_node * nodes
+    n = min(concurrency, resident_slots, batch_cap)
     c = params.batching_contention
-    efficiency = 1 / (1 + c * (n - 1)) if n > 0 else 0.0
-    raw = decode.value * n * efficiency
     prefill = hw.base_prefill_tps_at_32k
-    per_unit = raw if prefill is None else min(raw, nodes * prefill.value)
-    value = units_factor * per_unit
+    value = batched_output_tps(decode.value, n, c, nodes * prefill.value if prefill else None)
     prefill_sources = [prefill.source_id] if prefill is not None else []
     sources = [*decode.origin.source_ids, *prefill_sources, hw.advertised_memory_gb.source_id]
     cap_text = f"{nodes} * {prefill.value}" if prefill is not None else "no compute cap"
+    efficiency = _batching_efficiency(n, c)
     trace = _trace(
         "aggregate_tps",
-        "aggregate = units_factor * min(decode * n * 1/(1 + c(n - 1)), nodes * prefill_32k),"
-        " n = min(U_max, batch_cap * nodes)",
-        f"{units_factor} * min({decode.value:.4f} * {n} * {efficiency:.6f}, {cap_text})",
+        "aggregate = min(decode * n * 1/(1 + c(n - 1)), nodes * prefill_32k),"
+        " n = min(assigned_requests, resident_slots, batch_cap_per_node * nodes)",
+        f"min({decode.value:.4f} * {n} * {efficiency:.6f}, {cap_text}),"
+        f" n = min({concurrency}, {resident_slots}, {batch_cap})",
         value,
         TPS,
     )

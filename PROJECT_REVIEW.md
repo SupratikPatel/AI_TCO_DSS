@@ -1,5 +1,7 @@
 # MVP Project Review
 
+**December 6 follow-up.** Engine 0.1.12 addresses the four review findings. The workstation peak now bounds team output, hybrid resale reconciles to the timeline, saved settings reproduce the audit, and hosted API estimates use prompt-specific rates. Replaying all 21 thesis cases preserved their ranked candidates and raw criteria. Matched serving measurements and invoice reconciliation are still open. [Thesis validation results](docs/THESIS_VALIDATION_PLAN_2026-12-06.md#december-6-software-results)
+
 **Review date:** 2026-11-10  
 **Scope:** `progress.md`, implementation plan, corrections ledger, Python engines and services, API, frontend, tests, deployment setup and thesis notes.  
 **Review type:** Read-only project assessment; no source changes were made.

@@ -3,7 +3,7 @@
   "name": "Qwen 3.8 Flash Next",
   "family": "Qwen",
   "type": "open-weights",
-  "license_type": "MIT",
+  "license_type": "Qwen Community License 1.0",
   "architecture": "moe",
   "attention_mechanism": "hybrid-sparse",
   "total_parameters_billions": {"value": 180, "source_id": "HF-QWEN-3-8-FLASH-NEXT", "tier": "official", "accessed": "2026-11-07", "note": "125B MoE + 51B n-gram embedding + 4B MTP"},

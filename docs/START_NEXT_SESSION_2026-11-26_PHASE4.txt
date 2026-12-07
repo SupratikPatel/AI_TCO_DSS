@@ -1,0 +1,39 @@
+Resume work in C:\TUM\Thesis\AI_TCO_DSS.
+Read progress.md first, then docs/REMODELING_PHASE4_2026-11-17.md and
+check docs/UNFINISHED_TASKS.md and docs/REMODELING_PLAN_2026-11-17.md for scope.
+This handoff supersedes earlier restart prompts. Follow CLAUDE.md and relevant
+requirements.md, design.md and tasks.md under .kiro/specs/ai-tco-dss-mvp.
+
+Do one bounded Phase 4 evidence pass on the Qwen3.8-27B Pi adapter. Start from
+docs/REMODELING_PHASE4_2026-11-17.md and C-089, using the saved Pi, HC1 and
+Surogate reviews. Check original evaluation manifests, release history or run
+logs for the exact evaluated base and adapter revisions, the merged artifact
+and numerical format, and the harness/version and evaluation subsets. Verify
+attempts, successes and errors where available. Keep the 86-task paired
+Terminal-Bench result and 83-task four-way intersection distinct. Track the
+discrepancy between the summary and detailed SWE-bench Pro results. A pinned
+documentation revision alone does not identify the weights used in a run.
+
+If the evidence supports an exact match, record one narrowly scoped artifact
+and task observation using the existing Phase 4 contracts and provenance
+workflow. Keep a separately repacked GGUF distinct. If the run linkage is
+missing, save the exact source gaps and the smallest evidence bundle needed
+to resolve them. Keep uncertain values unknown. Register admitted catalog
+sources in data/sources.json and regenerate thesis/references.bib with
+scripts/export_bib.py. Use thesis/literature.bib and thesis/thesis_notes.md
+for thesis-only sources. Update the Phase 4 record, ledger and progress,
+and verify any affected contracts, matching and catalog validation.
+
+Start from engine/result 0.1.8 and scenario schema 2. C-091 is complete. The
+25-seat Spark INT2 case uses five formula streams and reports 65.4% modeled
+monthly token load, with eight retained sessions and the same deployment
+accounting. Preserve matched-measurement precedence and the saved verification.
+Keep YT-23/YT-24 candidates as scoped evidence leads. HungerG remains unresolved.
+
+Joint per-device memory and retained/active overlap, matched loaded service
+and API endpoint evidence, independent calibration, and dedicated/fleet
+integration remain open. No not-started task remains in original MVP Tasks 1–13.
+U-02 through U-08 remain open. Mac purchase options stay M5-only.
+Preserve the staged index, archives, failed logs and unrelated
+files. No commits, pushes, paid inference, rentals or weight downloads.
+Inspect listeners before starting servers. Isolated browser verification uses 8011.

@@ -350,13 +350,13 @@ The work is spec-driven and test-driven, and spans multiple chat sessions. The r
 #### Acceptance Criteria
 
 1. WHEN a sizing request specifies a node count in {1, 2, 4, 8} that is also listed in the hardware's valid node counts, THE Sizing_Engine SHALL compute the sizing result with that node count unchanged and SHALL add no node-count warning.
-2. IF a requested node count is an integer from 3 to 7, THEN THE Sizing_Engine SHALL snap the node count up to the next value in {1, 2, 4, 8} (3 → 4; 5, 6, 7 → 8), SHALL use the snapped node count as the effective node count for all subsequent sizing computations, and SHALL add a warning naming the original and the snapped node count.
+2. WHEN the hardware supplies explicit modeled node counts, THE Sizing_Engine SHALL evaluate the requested count exactly against that list. Otherwise, THE Sizing_Engine SHALL snap 3, 5, 6 and 7 to the next value in {1, 2, 4, 8}, use that value in subsequent sizing computations, and add a warning naming the two counts.
 3. THE Sizing_Engine SHALL compute aggregate usable memory in GB as the effective node count (the requested node count, or the snapped node count under criterion 2) multiplied by the per-node usable memory in GB.
-4. THE Sizing_Engine SHALL set `α_scaling` to 1.0 for an effective node count of 1 and, for an effective node count of 2, 4 or 8, to the value of the hardware's interconnect type (NVLink 0.90, PCIe Gen5 0.75, DGX ring cable 0.72, Thunderbolt 5 RDMA 0.65), and SHALL report the applied `α_scaling` value in the sizing result.
+4. THE Sizing_Engine SHALL set `α_scaling` to 1.0 for an effective node count of 1 and, for larger effective counts, to the value of the hardware's interconnect type (NVLink 0.90, PCIe Gen5 0.75, DGX ring cable 0.72, Thunderbolt 5 RDMA 0.65), and SHALL report the applied `α_scaling` value in the sizing result.
 5. WHILE the interconnect is Thunderbolt 5 RDMA, THE Sizing_Engine SHALL report `thunderbolt_mesh_cables = N × (N − 1) / 2` for effective node count N (0 cables for N = 1, 1 for N = 2, 6 for N = 4, 28 for N = 8).
 6. WHILE the hardware deployment mode is `tiered-offload-appliance`, THE Sizing_Engine SHALL compute weight capacity in GB as usable VRAM plus the hardware's system RAM offload capacity, and SHALL evaluate the weight-memory fit of the model against that sum instead of against usable VRAM alone.
 7. IF a requested node count is not an integer, is less than 1, or is greater than 8, THEN THE Sizing_Engine SHALL reject the request with a validation error naming the requested value and the allowed range 1 to 8, and SHALL return no sizing result.
-8. IF the effective node count is not listed in the hardware's valid node counts, THEN THE Sizing_Engine SHALL mark the sizing result as infeasible and SHALL record a reason naming the effective node count and the hardware's valid node counts.
+8. IF the effective node count is absent from the applicable hardware list, THE Sizing_Engine SHALL mark the sizing result as infeasible and record the effective node count and that list. The recommendation uses catalog counts by default. An explicit RTX PRO 6000 search ceiling includes each modeled count up to the ceiling and applies the same filters and ranking to each.
 9. WHILE the hardware deployment mode is `tiered-offload-appliance`, THE Sizing_Engine SHALL add exactly one warning per sizing result stating that Strata defaults to an 8,192-token context window.
 
 ### Requirement 19: Quality, License and Context Flags
@@ -438,6 +438,7 @@ The work is spec-driven and test-driven, and spans multiple chat sessions. The r
 6. IF Utilization is below 0.55, THEN THE TCO_Engine SHALL add one idle capacity financial warning to the result. The warning SHALL state the computed Utilization value and that fixed amortization, idle power and MLOps FTE costs are likely to exceed pay-as-you-go API costs. A Utilization of exactly 0.55 SHALL produce no idle capacity financial warning.
 7. IF Utilization is above 1.0, THEN THE TCO_Engine SHALL mark the deployment as capacity-insufficient for the Workload_Profile and SHALL add a warning stating the computed Utilization value and the monthly token shortfall (monthly demanded output tokens − monthly capacity tokens). A Utilization of exactly 1.0 SHALL NOT be marked capacity-insufficient.
 8. IF monthly capacity tokens are 0 or cannot be computed because the deployment's Sizing_Engine result has `is_feasible = false`, THEN THE TCO_Engine SHALL report Utilization as undefined instead of dividing by zero, SHALL set `meets_70_percent_utilization_threshold` to false, SHALL mark the deployment as capacity-insufficient, and SHALL add a warning stating that capacity could not be determined.
+9. WHEN modeling monthly output for multiple legacy per-seat workstations, THE TCO_Engine SHALL distribute at most the team-wide peak evenly across purchased machines, subject to each machine's resident slots and batching limit. THE TCO_Engine SHALL sum rates at each assigned per-machine load, apply criterion 3 at that load, and report the sum as a formula estimate with the allocation and input provenance. See C-107.
 
 ### Requirement 24: Cloud Baselines A–D
 
@@ -467,7 +468,7 @@ The work is spec-driven and test-driven, and spans multiple chat sessions. The r
 2. THE Baseline_Engine SHALL compute the Hybrid_Split monthly cost as local component + API component. The local component SHALL be the full monthly on-premise OpEx of the selected local deployment, as computed by the TCO_Engine under Requirement 22. The API component SHALL be (1 − `local_offload_ratio`) × Baseline C monthly cost for the same Workload_Profile.
 3. WHEN `local_offload_ratio` is 1.0, THE Baseline_Engine SHALL return an API component of 0. For every month m in [1, 60], it SHALL also return a Hybrid_Split cumulative cost equal, within ±0.01 USD, to the cumulative on-premise cost of the same local deployment as defined in Requirement 26 criterion 2.
 4. WHEN `local_offload_ratio` is 0.0, THE Baseline_Engine SHALL return an API component equal to the Baseline C monthly cost, within ±0.01 USD. The local component and the CapEx SHALL still be included as defined in criteria 2 and 5.
-5. THE Baseline_Engine SHALL compute the Hybrid_Split cumulative cost at month m, for every integer m in [1, 60], as the CapEx of the local deployment + m × Hybrid_Split monthly cost. The CapEx SHALL be counted once, at month 1.
+5. THE Baseline_Engine SHALL compute the Hybrid_Split cumulative cost at month m, for every integer m in [1, 60], as the CapEx of the local deployment + m × Hybrid_Split monthly cost less the applicable resale credit at month m. The CapEx SHALL be counted once, at month 1.
 6. IF `local_offload_ratio` is non-numeric, less than 0.0 or greater than 1.0, THEN THE Baseline_Engine SHALL reject the input with a validation error that names `local_offload_ratio` and the allowed range [0.0, 1.0]. In that case it SHALL return no Hybrid_Split result.
 7. THE Baseline_Engine SHALL express EU_Rental and Hybrid_Split costs in USD, the same currency as the Baseline A–D costs, using rental prices and setup fees already converted from EUR by the Catalog_Repository (Requirement 12).
 
@@ -731,6 +732,9 @@ The work is spec-driven and test-driven, and spans multiple chat sessions. The r
 7. IF a metric has zero compared records, THEN THE Calibration_Report SHALL print and write a record count of 0, a MAPE marked as not available and an empty top-five list for that metric, and SHALL complete without error.
 
 ### Requirement 43: Dedicated Web Frontend and Stitch Fidelity
+
+The post-MVP enterprise fleet view follows the web delivery, contract and
+verification criteria below. Acceptance covers 2,000 seats with five and 500 peak requests, equivalent results in Normal and Expert, and a selected configuration carried into the planner. [Fleet acceptance and evidence limits](../../../docs/UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 **User Story:** As the thesis author, I want the Stitch design implemented as a dedicated web application, so that the MVP has the intended visual experience while retaining the Python calculation engine.
 

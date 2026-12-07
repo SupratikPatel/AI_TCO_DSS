@@ -1,9 +1,8 @@
 # Restart checkpoint after the November 12 work
 
-Saved at the author's request before a week-long break. Stop substantive work at
-this checkpoint; resume only when the author returns. `progress.md` remains the
-first file to read. This is the current handoff; November 10/11 handoffs and their
-verification results are preserved as history. No commit or push was performed.
+This historical checkpoint records the November 12 handoff before the author's
+week-long break. The primitive described below now supports the modeled fleet
+workflow. [Current progress](../progress.md) · [Fleet workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 ## Exact restart point
 

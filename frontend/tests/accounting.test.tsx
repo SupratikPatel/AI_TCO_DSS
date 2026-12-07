@@ -16,7 +16,7 @@ it('explains simulator costs, assumptions and disabled zero values without asser
   expect(screen.getByText('Monthly cash operating costs')).toBeTruthy();
   expect(screen.getByText('Monthly modeled economic costs')).toBeTruthy();
   expect(screen.getByText('before resale; resale disabled')).toBeTruthy();
-  expect(screen.getByText(/Modeled monthly token load: 4.7%/)).toBeTruthy();
+  expect(screen.getByText(/Modeled monthly token load: 22.6%/)).toBeTruthy();
   expect(screen.getByText(/output-token demand.*estimated output capacity/)).toBeTruthy();
   expect(screen.getByText('$308,347.20')).toBeTruthy();
   expect(screen.getByText('$17,322.31')).toBeTruthy();

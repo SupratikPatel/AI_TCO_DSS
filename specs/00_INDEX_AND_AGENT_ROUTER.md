@@ -79,6 +79,7 @@ enterprise-ai-dss/
 | Feature | Existing interface | Package directory | Existing modules requiring changes |
 |---|---|---|---|
 | FastAPI adapter (implemented in MVP) | size, project_tco, recommend, evaluate_scenario | src/ai_tco_dss/api/ | none; adapter already calls services |
+| Enterprise fleet planning (implemented post-MVP) | plan_enterprise_fleet, plan_fleet, cost_fleet | src/ai_tco_dss/services/scenario_service.py, src/ai_tco_dss/engines/fleet.py | measured service and joint state placement are needed for fleet admission |
 | MCP adapter | size, project_tco, recommend, evaluate_scenario | src/ai_tco_dss/mcp/ | none |
 | Benchmark scraper | BenchmarkRecord | src/ai_tco_dss/ingestion/ | none; writes validated catalog JSON |
 | Workload importer | WorkloadProfile | src/ai_tco_dss/ingestion/ | none; produces the existing load_workload file format |

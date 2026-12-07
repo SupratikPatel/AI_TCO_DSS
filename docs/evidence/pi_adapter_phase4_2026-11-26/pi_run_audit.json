@@ -1,0 +1,1133 @@
+{
+  "accessed": "2026-11-26",
+  "scope": "Pi base and specialist for both thinking settings on two benchmarks. No trial logs for other harnesses, model weights or task solution text retained here.",
+  "sources": {
+    "bucket_documentation": {
+      "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/README.md",
+      "bytes": 4562,
+      "sha256": "57fb818f739a05b63526036be01458f83d74425da99fa6fb3c25bc15518775cf"
+    },
+    "bucket_manifest": {
+      "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/manifest.csv",
+      "bytes": 6715,
+      "sha256": "f61dcbb0055b5a8a60c07432f11605c2edec9bac8b169eadb6b4fb0000bc3d42"
+    },
+    "release_report": {
+      "url": "https://huggingface.co/blog/harness-adapters-at-scale#evaluation-setup"
+    },
+    "adapter_card": {
+      "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted/raw/41396a9f14d9c1a1bf5bee4fb89e9dddadaeae7e/README.md",
+      "bytes": 18824,
+      "sha256": "fe444deb621168cbc797981a25d5100c4e373bc52ab36dd763b76e9cf7d5938a"
+    },
+    "adapter_eval_metadata": {
+      "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted/raw/41396a9f14d9c1a1bf5bee4fb89e9dddadaeae7e/.eval_results/Qwen3.8-27B-pi-adapted.yaml",
+      "bytes": 596,
+      "sha256": "806fac5fe7f3ecdcf9617ceec3b51c8dfda5dd50b5149c87f253d151a3fb0f58"
+    },
+    "adapter_release_history": {
+      "url": "https://huggingface.co/api/models/harness-hub/Qwen3.8-27B-pi-adapted/commits/main",
+      "bytes": 12007,
+      "sha256": "cfb538a2bce11fba525b9f6528991623e3350176292ab60ff10451f2fbf41ecf"
+    },
+    "adapter_release_files": {
+      "url": "https://huggingface.co/api/models/harness-hub/Qwen3.8-27B-pi-adapted/tree/main?expand=true",
+      "bytes": 12826,
+      "sha256": "97503e10f2ef7d9a6bd018563f1863fa1887ebfe2062b2c308fc8378caad2da5"
+    },
+    "adapter_config": {
+      "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted/raw/main/adapter_config.json",
+      "bytes": 1171,
+      "sha256": "bf046ce17e9cfb0651b1f64f0d1cf9d312c140aaaf03c2e8a3a35e846cd307db"
+    },
+    "base_release_history": {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B/commits/main",
+      "bytes": 5414,
+      "sha256": "b829d6c6b23800fb188f3dd78fead06d221fb87742c8ffb11d6bd209945a1b80"
+    },
+    "base_release_files": {
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0?expand=true",
+      "bytes": 37762,
+      "sha256": "1caef9ef5e738c88ba06a2724326928e193ef05c339f7c5bf20145d449dd8754"
+    },
+    "terminal_bench_dataset": {
+      "url": "https://huggingface.co/api/datasets/harborframework/terminal-bench-2.1",
+      "bytes": 67286,
+      "sha256": "71069f2031bcd3ac67a55dd4589ca33562ec503dba3cbeb4ec175c139dcf5ccc"
+    },
+    "swe_bench_dataset": {
+      "url": "https://huggingface.co/datasets/harness-hub/swebench-pro-v2-hard51-harbor",
+      "http_status": 401
+    },
+    "gguf_card": {
+      "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted-GGUF"
+    },
+    "trajectories": {
+      "sbp-hard51/pi/base-no-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/sbp-hard51/pi/base-no-think.jsonl.gz",
+        "bytes": 10727712,
+        "sha256": "5785793b129a24a8f6e5cda60b7f7bdbc37610ef8fa3b8f80083140950a4d1b2",
+        "xet_hash": "05844f5d1e80baeb466b0b0b58672e17a56a20bce297a529ad15ac6a68ee4a8e",
+        "source_run_label": "Qwen_Qwen3.8-27B_sbp-hard51-solo"
+      },
+      "sbp-hard51/pi/specialist-no-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/sbp-hard51/pi/specialist-no-think.jsonl.gz",
+        "bytes": 10270117,
+        "sha256": "1f0bf16d4ec278a0ea71bce922f07dccbdbc548c00f759c988f7323463317e2d",
+        "xet_hash": "4818c7d2d11e1a6164538335dc1c458476a0d12048e6ed70fabeeb3528d4031c",
+        "source_run_label": "runs_Qwen3.8-27B-pi-374053-ae307afd_checkpoint-160_sbp-hard51-solo"
+      },
+      "sbp-hard51/pi/base-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/sbp-hard51/pi/base-think.jsonl.gz",
+        "bytes": 22766765,
+        "sha256": "b69e8ea8faaf84b92629e33ad5342812ca7632527a211403a836ea17b79234cb",
+        "xet_hash": "8c84475657f32137a3d1191e96e028cb071427ca2bb6cb4b76e543229040ef4b",
+        "source_run_label": "Qwen_Qwen3.8-27B_sbp-hard51-think32k-pi-mt"
+      },
+      "sbp-hard51/pi/specialist-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/sbp-hard51/pi/specialist-think.jsonl.gz",
+        "bytes": 23103375,
+        "sha256": "48e47300d4794a4e6914332b14775df0e7ab417e9ff727c72829b0c8f3a95776",
+        "xet_hash": "d4da6d5ffd7386bc938ea3cf6fca6a93a67f4c8f8aadb45216086e75aa6a8a6e",
+        "source_run_label": "runs_Qwen3.8-27B-pi-374053-ae307afd_checkpoint-160_sbp-hard51-think32k-pi-mt"
+      },
+      "tb21-full/pi/base-no-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/tb21-full/pi/base-no-think.jsonl.gz",
+        "bytes": 1270817,
+        "sha256": "c5b8636a43aaf9e5ae06e056e6a73563fa952c20b3b28c94b3372be9562e8439",
+        "xet_hash": "638ca8773972fbe16445aa55ad7206420fe23498ef72184c2f708557c2d15336",
+        "source_run_label": "Qwen_Qwen3.8-27B_tb21-full-solo"
+      },
+      "tb21-full/pi/specialist-no-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/tb21-full/pi/specialist-no-think.jsonl.gz",
+        "bytes": 16013928,
+        "sha256": "dfb8ea48653d7b4ee9b9f7a1b14aa88d7bc263e0cd21120d4ad2b42160eef5a1",
+        "xet_hash": "f952f537a7f8c5c31b114e7e9edb0f0df34fc8e13848dbefddfa43182f2069ed",
+        "source_run_label": "runs_Qwen3.8-27B-pi-374053-ae307afd_checkpoint-160_tb21-full-solo"
+      },
+      "tb21-full/pi/base-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/tb21-full/pi/base-think.jsonl.gz",
+        "bytes": 27262260,
+        "sha256": "b698f1ee17af2d634af4be2c7959d7e064fc1b55504d36482706169c1187b89d",
+        "xet_hash": "41e698ac1790a7d624a19fbda1e2f328df18d894056fb8f2bf74b400482da27e",
+        "source_run_label": "Qwen_Qwen3.8-27B_tb21-full-think32k-pi-mt"
+      },
+      "tb21-full/pi/specialist-think.jsonl.gz": {
+        "url": "https://huggingface.co/buckets/harness-hub/harness-adapters-trajectories/resolve/tb21-full/pi/specialist-think.jsonl.gz",
+        "bytes": 25027306,
+        "sha256": "a901f145fa89a4fb48611109ddfb797ee486dde145072e6a6ab31eb5842c8d90",
+        "xet_hash": "45798be0b7b18e11f6a53332c2876b3ef4b7011b6e2cff19807f7d2421febefc",
+        "source_run_label": "runs_Qwen3.8-27B-pi-374053-ae307afd_checkpoint-160_tb21-full-think32k-pi-mt"
+      }
+    }
+  },
+  "public_release_candidates": {
+    "base_snapshot": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "base_weight_upload_commit": "72a217afab8029b39e4af1c7273a829995a3dbaf",
+    "base_weight_shard_lfs_oids": {
+      "model-00001-of-00018.safetensors": "ba0ce20aae489ad196733da5064bcdf159a1fe84f53336648196e1ebb7751b1c",
+      "model-00002-of-00018.safetensors": "06a148c01bfbe3faa14a5f184a7ff29a706f7ae1c8b2705d2058e26d17a001fb",
+      "model-00003-of-00018.safetensors": "2e1bf62cbcd406eaa64b60d10353e1f0ef4039d0976e56f05cabe953454f9968",
+      "model-00004-of-00018.safetensors": "511e34063187882659753c4d93f3859f93c019fd438d8813071921c81d9a3f1a",
+      "model-00005-of-00018.safetensors": "635cb53446dc74f219740fc59e18b774f877b803b9722e289ca62575a6efa701",
+      "model-00006-of-00018.safetensors": "0bc5214fac607f0e6cc92eec3789d4b8559410ef9fce66621ba8158e8410dae0",
+      "model-00007-of-00018.safetensors": "80b0c49033e9a0d5762562aa12f4acdb7f54da586f3d0110f28c48d91cf07892",
+      "model-00008-of-00018.safetensors": "7192c5b66185d3592927daabee1cc19e6f6e0ce75988ee20e824b624765fda79",
+      "model-00009-of-00018.safetensors": "af3c48cc37af44f3db6ae0579baf019180d48d9c527caa0a1f03ff85813a56d8",
+      "model-00010-of-00018.safetensors": "163490a76f3bea3a40855b7efc04ce6d27afaf1a34f0bbde495b9491f76457c9",
+      "model-00011-of-00018.safetensors": "5f3ae1b948aeee39da77aec558e8236cd65fe4d7cb7686a76bb007acc563c6d8",
+      "model-00012-of-00018.safetensors": "a3de1c7114677a8f5ac5c4892c90e8238ea5c1e2038c80e757dfc87c3902ca55",
+      "model-00013-of-00018.safetensors": "06ab79a41f74c9c5cb734816feb0c7fc364104b227165ee7391231e1155aa02a",
+      "model-00014-of-00018.safetensors": "4138ed94603065ba884bbcadedb04d7718bb40117e85e6f5c6fc5b9c05b7a85b",
+      "model-00015-of-00018.safetensors": "69224e27b9de4e7dbf6fc936c6eaae08447bda3b80a6c31a871ab451173afd22",
+      "model-00016-of-00018.safetensors": "73cb9a1089fb6155cb648609478d6633be8a5c7d9ca5a05bc8925ce8a553cefe",
+      "model-00017-of-00018.safetensors": "beb51f01056142ac4984bd800507b0dd0fd18de57f8e9ef6ea41d1a3598983a8",
+      "model-00018-of-00018.safetensors": "1d3479509e21494658f9b64d317f5ea8e55c4025d28c702d6c4d0b356ce8ea06"
+    },
+    "adapter_weight_upload_commit": "43e0aa0bea75efe6d4c6c84623676b182e19c658",
+    "adapter_lfs_oid": "869b2a089882c0dac4683993f11081bd70edc30b32c64a988c688d6ac26b792a",
+    "adapter_card_revision": "41396a9f14d9c1a1bf5bee4fb89e9dddadaeae7e",
+    "adapter_config_base_revision": null,
+    "terminal_bench_dataset_public_revision": "3e235dff6880252a587fa479c09bcb1e16edf2eb"
+  },
+  "evaluated_artifact": {
+    "base_revision": null,
+    "adapter_revision": null,
+    "merged_artifact_revision": null,
+    "merged_serialization": null,
+    "publisher_reported_merge": "LoRA merged into base weights",
+    "publisher_reported_serving_dtype": "BF16",
+    "runtime": "vLLM",
+    "runtime_version": null,
+    "exact_catalog_match": false
+  },
+  "runs": {
+    "sbp-hard51/pi/base-no-think.jsonl.gz": {
+      "rows": 51,
+      "trial_results": 51,
+      "graded": 51,
+      "solved": 20,
+      "graded_zero": 31,
+      "ungraded": 0,
+      "error_flags": 2,
+      "error_flags_by_reward": {
+        "capture failed validation": {
+          "graded_zero": 2
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 51
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 7200.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 51
+        }
+      ],
+      "first_archived_trial_start": "2026-11-13T08:53:51.575352Z",
+      "last_archived_trial_start": "2026-11-18T07:48:27.380298Z"
+    },
+    "sbp-hard51/pi/specialist-no-think.jsonl.gz": {
+      "rows": 51,
+      "trial_results": 51,
+      "graded": 51,
+      "solved": 33,
+      "graded_zero": 18,
+      "ungraded": 0,
+      "error_flags": 1,
+      "error_flags_by_reward": {
+        "capture failed validation": {
+          "graded_zero": 1
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 51
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 7200.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 51
+        }
+      ],
+      "first_archived_trial_start": "2026-11-15T18:30:05.068316Z",
+      "last_archived_trial_start": "2026-11-18T07:45:30.670281Z"
+    },
+    "sbp-hard51/pi/base-think.jsonl.gz": {
+      "rows": 51,
+      "trial_results": 51,
+      "graded": 51,
+      "solved": 38,
+      "graded_zero": 13,
+      "ungraded": 0,
+      "error_flags": 20,
+      "error_flags_by_reward": {
+        "capture failed validation": {
+          "solved": 12,
+          "graded_zero": 7
+        },
+        "agent timeout": {
+          "graded_zero": 1
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 51
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 7200.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 51
+        }
+      ],
+      "first_archived_trial_start": "2026-11-18T10:39:32.065002Z",
+      "last_archived_trial_start": "2026-11-18T12:09:53.854683Z"
+    },
+    "sbp-hard51/pi/specialist-think.jsonl.gz": {
+      "rows": 51,
+      "trial_results": 51,
+      "graded": 51,
+      "solved": 38,
+      "graded_zero": 13,
+      "ungraded": 0,
+      "error_flags": 23,
+      "error_flags_by_reward": {
+        "capture failed validation": {
+          "solved": 14,
+          "graded_zero": 5
+        },
+        "agent timeout": {
+          "graded_zero": 3,
+          "solved": 1
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 51
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 7200.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 51
+        }
+      ],
+      "first_archived_trial_start": "2026-11-18T10:51:43.499015Z",
+      "last_archived_trial_start": "2026-11-18T13:01:57.424762Z"
+    },
+    "tb21-full/pi/base-no-think.jsonl.gz": {
+      "rows": 89,
+      "trial_results": 9,
+      "graded": 87,
+      "solved": 34,
+      "graded_zero": 53,
+      "ungraded": 2,
+      "error_flags": 16,
+      "error_flags_by_reward": {
+        "capture failed validation": {
+          "graded_zero": 4,
+          "solved": 2
+        },
+        "agent timeout": {
+          "graded_zero": 7
+        },
+        "Pi command exited 1": {
+          "graded_zero": 1
+        },
+        "sandbox package installation": {
+          "ungraded": 2
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 7,
+        "unknown": 2
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 3600.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 9
+        }
+      ],
+      "first_archived_trial_start": "2026-11-15T09:12:25.496167Z",
+      "last_archived_trial_start": "2026-11-15T09:12:25.673719Z"
+    },
+    "tb21-full/pi/specialist-no-think.jsonl.gz": {
+      "rows": 89,
+      "trial_results": 89,
+      "graded": 86,
+      "solved": 48,
+      "graded_zero": 38,
+      "ungraded": 3,
+      "error_flags": 15,
+      "error_flags_by_reward": {
+        "agent timeout": {
+          "graded_zero": 5,
+          "solved": 1
+        },
+        "capture failed validation": {
+          "solved": 1,
+          "graded_zero": 4
+        },
+        "unterminated JSON string": {
+          "ungraded": 1
+        },
+        "Pi command exited 1": {
+          "graded_zero": 1
+        },
+        "sandbox package installation": {
+          "ungraded": 2
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 87,
+        "unknown": 2
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 3600.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 89
+        }
+      ],
+      "first_archived_trial_start": "2026-11-16T06:53:19.985966Z",
+      "last_archived_trial_start": "2026-11-16T07:02:10.876333Z"
+    },
+    "tb21-full/pi/base-think.jsonl.gz": {
+      "rows": 89,
+      "trial_results": 89,
+      "graded": 85,
+      "solved": 45,
+      "graded_zero": 40,
+      "ungraded": 4,
+      "error_flags": 34,
+      "error_flags_by_reward": {
+        "agent timeout": {
+          "graded_zero": 18,
+          "solved": 3
+        },
+        "incomplete connection response": {
+          "ungraded": 2
+        },
+        "capture failed validation": {
+          "solved": 2,
+          "graded_zero": 6
+        },
+        "Pi command exited 1": {
+          "graded_zero": 1
+        },
+        "sandbox package installation": {
+          "ungraded": 2
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 87,
+        "unknown": 2
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 3600.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 89
+        }
+      ],
+      "first_archived_trial_start": "2026-11-18T08:33:15.056803Z",
+      "last_archived_trial_start": "2026-11-18T09:27:47.430833Z"
+    },
+    "tb21-full/pi/specialist-think.jsonl.gz": {
+      "rows": 89,
+      "trial_results": 89,
+      "graded": 84,
+      "solved": 48,
+      "graded_zero": 36,
+      "ungraded": 5,
+      "error_flags": 30,
+      "error_flags_by_reward": {
+        "agent timeout": {
+          "graded_zero": 13
+        },
+        "unterminated JSON string": {
+          "ungraded": 1
+        },
+        "incomplete connection response": {
+          "ungraded": 1
+        },
+        "capture failed validation": {
+          "solved": 5,
+          "graded_zero": 6
+        },
+        "Pi command exited 1": {
+          "graded_zero": 1
+        },
+        "sandbox package installation": {
+          "ungraded": 2
+        },
+        "command output exceeded capture limit": {
+          "ungraded": 1
+        }
+      },
+      "trial_agent_versions": {
+        "1.5.2": 87,
+        "unknown": 2
+      },
+      "proxy_configs": [
+        {
+          "model_alias": "intercept/Qwen3.8-27B",
+          "wrapper": "openenv.harbor.install_fixes:InterceptPi",
+          "timeout_seconds": 3600.0,
+          "environment": "hf-sandbox",
+          "trial_configs": 89
+        }
+      ],
+      "first_archived_trial_start": "2026-11-18T08:34:36.759831Z",
+      "last_archived_trial_start": "2026-11-18T09:12:51.134282Z"
+    }
+  },
+  "comparisons": {
+    "swe_bench_paired_thinking_off": {
+      "graded_intersection": 51,
+      "solved": {
+        "base-no-think": 20,
+        "specialist-no-think": 33
+      },
+      "excluded_tasks": {}
+    },
+    "swe_bench_four_way": {
+      "graded_intersection": 51,
+      "solved": {
+        "base-no-think": 20,
+        "base-think": 38,
+        "specialist-no-think": 33,
+        "specialist-think": 38
+      },
+      "excluded_tasks": {}
+    },
+    "terminal_bench_paired_thinking_off": {
+      "graded_intersection": 86,
+      "solved": {
+        "base-no-think": 34,
+        "specialist-no-think": 48
+      },
+      "excluded_tasks": {
+        "install-windows-3.11": {
+          "specialist-no-think": "unterminated JSON string"
+        },
+        "qemu-alpine-ssh": {
+          "base-no-think": "sandbox package installation",
+          "specialist-no-think": "sandbox package installation"
+        },
+        "qemu-startup": {
+          "base-no-think": "sandbox package installation",
+          "specialist-no-think": "sandbox package installation"
+        }
+      }
+    },
+    "terminal_bench_four_way": {
+      "graded_intersection": 83,
+      "solved": {
+        "base-no-think": 34,
+        "base-think": 45,
+        "specialist-no-think": 47,
+        "specialist-think": 47
+      },
+      "excluded_tasks": {
+        "financial-document-processor": {
+          "specialist-think": "unterminated JSON string"
+        },
+        "install-windows-3.11": {
+          "base-think": "incomplete connection response",
+          "specialist-no-think": "unterminated JSON string",
+          "specialist-think": "incomplete connection response"
+        },
+        "password-recovery": {
+          "base-think": "incomplete connection response"
+        },
+        "qemu-alpine-ssh": {
+          "base-no-think": "sandbox package installation",
+          "base-think": "sandbox package installation",
+          "specialist-no-think": "sandbox package installation",
+          "specialist-think": "sandbox package installation"
+        },
+        "qemu-startup": {
+          "base-no-think": "sandbox package installation",
+          "base-think": "sandbox package installation",
+          "specialist-no-think": "sandbox package installation",
+          "specialist-think": "sandbox package installation"
+        },
+        "train-fasttext": {
+          "specialist-think": "command output exceeded capture limit"
+        }
+      }
+    },
+    "terminal_bench_checkpoint_selection_excluded": {
+      "graded_intersection": 68,
+      "base_solved": 27,
+      "specialist_solved": 38,
+      "basis": "Publisher card, counts reconstructed from percentages. Exact 18-task selection list unverified."
+    }
+  },
+  "paired_task_checksum_comparison": {
+    "basis": "Compare result.json task_checksum for base and specialist on the same task ID and thinking mode wherever both trial results are available.",
+    "swe_bench_thinking_off": {"comparable": 51, "mismatches": 0},
+    "swe_bench_thinking_on": {"comparable": 51, "mismatches": 0},
+    "terminal_bench_thinking_off": {"comparable": 9, "mismatches": 0},
+    "terminal_bench_thinking_on": {"comparable": 89, "mismatches": 0}
+  },
+  "task_outcomes": {
+    "sbp-hard51/pi/base-no-think.jsonl.gz": {
+      "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e": [0, null, true],
+      "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf": [0, null, true],
+      "instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86": [0, null, true],
+      "instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2": [0, null, true],
+      "instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59": [0, null, true],
+      "instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59": [0, null, true],
+      "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a": [0, null, true],
+      "instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86": [0, null, true],
+      "instance_ansible__ansible-e9e6001263f51103e96e58ad382660df0f3d0e39-v30a923fb5c164d6cd18280c02422f75e611e8fb2": [1, null, true],
+      "instance_element-hq__element-web-5dfde12c1c1c0b6e48f17e3405468593e39d9492-vnan": [0, null, true],
+      "instance_element-hq__element-web-66d0b318bc6fee0d17b54c1781d6ab5d5d323135-vnan": [0, null, true],
+      "instance_element-hq__element-web-772df3021201d9c73835a626df8dcb6334ad9a3e-vnan": [0, null, true],
+      "instance_element-hq__element-web-ecfd1736e5dd9808e87911fc264e6c816653e1a9-vnan": [1, null, true],
+      "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3": [1, null, true],
+      "instance_flipt-io__flipt-3d5a345f94c2adc8a0eaa102c189c08ad4c0f8e8": [0, null, true],
+      "instance_flipt-io__flipt-524f277313606f8cd29b299617d6565c01642e15": [1, null, true],
+      "instance_flipt-io__flipt-c1728053367c753688f114ec26e703c8fdeda125": [1, null, true],
+      "instance_flipt-io__flipt-c188284ff0c094a4ee281afebebd849555ebee59": [0, null, true],
+      "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1": [0, null, true],
+      "instance_flipt-io__flipt-e2bd19dafa7166c96b082fb2a59eb54b4be0d778": [1, null, true],
+      "instance_future-architect__vuls-5af1a227339e46c7abf3f2815e4c636a0c01098e": [1, null, true],
+      "instance_future-architect__vuls-ca3f6b1dbf2cd24d1537bfda43e788443ce03a0c": [1, null, true],
+      "instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [0, null, true],
+      "instance_future-architect__vuls-ef2be3d6ea4c0a13674aaab08b182eca4e2b9a17-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [1, null, true],
+      "instance_gravitational__teleport-1316e6728a3ee2fc124e2ea0cc6a02044c87a144-v626ec2a48416b10a88641359a169d99e935ff037": [1, null, true],
+      "instance_gravitational__teleport-2b15263e49da5625922581569834eec4838a9257-vee9b09fb20c43af7e520f57e9239bbcf46b7113d": [0, null, true],
+      "instance_gravitational__teleport-65438e6e44b6ce51458d09b7bb028a2797cfb0ea-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, null, true],
+      "instance_gravitational__teleport-7744f72c6eb631791434b648ba41083b5f6d2278-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, null, true],
+      "instance_gravitational__teleport-eda668c30d9d3b56d9c69197b120b01013611186": [0, "capture failed validation", true],
+      "instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12": [1, null, true],
+      "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": [1, null, true],
+      "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26": [0, null, true],
+      "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb": [0, null, true],
+      "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6": [1, null, true],
+      "instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [0, null, true],
+      "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91": [0, "capture failed validation", true],
+      "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91": [1, null, true],
+      "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [0, null, true],
+      "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84": [0, null, true],
+      "instance_navidrome__navidrome-874b17b8f614056df0ef021b5d4f977341084185": [1, null, true],
+      "instance_navidrome__navidrome-bf2bcb12799b21069f137749e0c331f761d1f693": [1, null, true],
+      "instance_protonmail__webclients-08bb09914d0d37b0cd6376d4cab5b77728a43e7b": [0, null, true],
+      "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77": [0, null, true],
+      "instance_protonmail__webclients-715dbd4e6999499cd2a576a532d8214f75189116": [0, null, true],
+      "instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c": [0, null, true],
+      "instance_protonmail__webclients-e65cc5f33719e02e1c378146fb981d27bc24bdf4": [0, null, true],
+      "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367": [0, null, true],
+      "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171": [0, null, true],
+      "instance_qutebrowser__qutebrowser-deeb15d6f009b3ca0c3bd503a7cef07462bd16b4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d": [1, null, true],
+      "instance_qutebrowser__qutebrowser-e70f5b03187bdd40e8bf70f5f3ead840f52d1f42-v02ad04386d5238fe2d1a1be450df257370de4b6a": [0, null, true],
+      "instance_tutao__tutanota-f373ac3808deefce8183dad8d16729839cc330c1-v2939aa9f4356f0dc9f523ee5ce19d09e08ab979b": [1, null, true]
+    },
+    "sbp-hard51/pi/specialist-no-think.jsonl.gz": {
+      "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e": [0, null, true],
+      "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf": [0, null, true],
+      "instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86": [1, null, true],
+      "instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2": [0, null, true],
+      "instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59": [0, null, true],
+      "instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59": [1, null, true],
+      "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a": [0, "capture failed validation", true],
+      "instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86": [0, null, true],
+      "instance_ansible__ansible-e9e6001263f51103e96e58ad382660df0f3d0e39-v30a923fb5c164d6cd18280c02422f75e611e8fb2": [1, null, true],
+      "instance_element-hq__element-web-5dfde12c1c1c0b6e48f17e3405468593e39d9492-vnan": [1, null, true],
+      "instance_element-hq__element-web-66d0b318bc6fee0d17b54c1781d6ab5d5d323135-vnan": [1, null, true],
+      "instance_element-hq__element-web-772df3021201d9c73835a626df8dcb6334ad9a3e-vnan": [1, null, true],
+      "instance_element-hq__element-web-ecfd1736e5dd9808e87911fc264e6c816653e1a9-vnan": [1, null, true],
+      "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3": [1, null, true],
+      "instance_flipt-io__flipt-3d5a345f94c2adc8a0eaa102c189c08ad4c0f8e8": [1, null, true],
+      "instance_flipt-io__flipt-524f277313606f8cd29b299617d6565c01642e15": [1, null, true],
+      "instance_flipt-io__flipt-c1728053367c753688f114ec26e703c8fdeda125": [1, null, true],
+      "instance_flipt-io__flipt-c188284ff0c094a4ee281afebebd849555ebee59": [0, null, true],
+      "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1": [1, null, true],
+      "instance_flipt-io__flipt-e2bd19dafa7166c96b082fb2a59eb54b4be0d778": [1, null, true],
+      "instance_future-architect__vuls-5af1a227339e46c7abf3f2815e4c636a0c01098e": [1, null, true],
+      "instance_future-architect__vuls-ca3f6b1dbf2cd24d1537bfda43e788443ce03a0c": [1, null, true],
+      "instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [1, null, true],
+      "instance_future-architect__vuls-ef2be3d6ea4c0a13674aaab08b182eca4e2b9a17-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [0, null, true],
+      "instance_gravitational__teleport-1316e6728a3ee2fc124e2ea0cc6a02044c87a144-v626ec2a48416b10a88641359a169d99e935ff037": [1, null, true],
+      "instance_gravitational__teleport-2b15263e49da5625922581569834eec4838a9257-vee9b09fb20c43af7e520f57e9239bbcf46b7113d": [1, null, true],
+      "instance_gravitational__teleport-65438e6e44b6ce51458d09b7bb028a2797cfb0ea-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, null, true],
+      "instance_gravitational__teleport-7744f72c6eb631791434b648ba41083b5f6d2278-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, null, true],
+      "instance_gravitational__teleport-eda668c30d9d3b56d9c69197b120b01013611186": [1, null, true],
+      "instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12": [1, null, true],
+      "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": [1, null, true],
+      "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26": [1, null, true],
+      "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb": [1, null, true],
+      "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6": [1, null, true],
+      "instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [0, null, true],
+      "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91": [0, null, true],
+      "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91": [0, null, true],
+      "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [0, null, true],
+      "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84": [0, null, true],
+      "instance_navidrome__navidrome-874b17b8f614056df0ef021b5d4f977341084185": [1, null, true],
+      "instance_navidrome__navidrome-bf2bcb12799b21069f137749e0c331f761d1f693": [1, null, true],
+      "instance_protonmail__webclients-08bb09914d0d37b0cd6376d4cab5b77728a43e7b": [0, null, true],
+      "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77": [1, null, true],
+      "instance_protonmail__webclients-715dbd4e6999499cd2a576a532d8214f75189116": [1, null, true],
+      "instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c": [0, null, true],
+      "instance_protonmail__webclients-e65cc5f33719e02e1c378146fb981d27bc24bdf4": [0, null, true],
+      "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367": [0, null, true],
+      "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171": [1, null, true],
+      "instance_qutebrowser__qutebrowser-deeb15d6f009b3ca0c3bd503a7cef07462bd16b4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d": [1, null, true],
+      "instance_qutebrowser__qutebrowser-e70f5b03187bdd40e8bf70f5f3ead840f52d1f42-v02ad04386d5238fe2d1a1be450df257370de4b6a": [0, null, true],
+      "instance_tutao__tutanota-f373ac3808deefce8183dad8d16729839cc330c1-v2939aa9f4356f0dc9f523ee5ce19d09e08ab979b": [1, null, true]
+    },
+    "sbp-hard51/pi/base-think.jsonl.gz": {
+      "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e": [1, "capture failed validation", true],
+      "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf": [0, "capture failed validation", true],
+      "instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86": [0, null, true],
+      "instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2": [1, null, true],
+      "instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59": [0, "agent timeout", true],
+      "instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59": [1, null, true],
+      "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a": [0, "capture failed validation", true],
+      "instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86": [1, null, true],
+      "instance_ansible__ansible-e9e6001263f51103e96e58ad382660df0f3d0e39-v30a923fb5c164d6cd18280c02422f75e611e8fb2": [1, null, true],
+      "instance_element-hq__element-web-5dfde12c1c1c0b6e48f17e3405468593e39d9492-vnan": [1, null, true],
+      "instance_element-hq__element-web-66d0b318bc6fee0d17b54c1781d6ab5d5d323135-vnan": [0, "capture failed validation", true],
+      "instance_element-hq__element-web-772df3021201d9c73835a626df8dcb6334ad9a3e-vnan": [1, null, true],
+      "instance_element-hq__element-web-ecfd1736e5dd9808e87911fc264e6c816653e1a9-vnan": [1, null, true],
+      "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3": [1, null, true],
+      "instance_flipt-io__flipt-3d5a345f94c2adc8a0eaa102c189c08ad4c0f8e8": [1, null, true],
+      "instance_flipt-io__flipt-524f277313606f8cd29b299617d6565c01642e15": [1, null, true],
+      "instance_flipt-io__flipt-c1728053367c753688f114ec26e703c8fdeda125": [0, null, true],
+      "instance_flipt-io__flipt-c188284ff0c094a4ee281afebebd849555ebee59": [0, null, true],
+      "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1": [0, "capture failed validation", true],
+      "instance_flipt-io__flipt-e2bd19dafa7166c96b082fb2a59eb54b4be0d778": [1, null, true],
+      "instance_future-architect__vuls-5af1a227339e46c7abf3f2815e4c636a0c01098e": [1, null, true],
+      "instance_future-architect__vuls-ca3f6b1dbf2cd24d1537bfda43e788443ce03a0c": [1, null, true],
+      "instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [1, "capture failed validation", true],
+      "instance_future-architect__vuls-ef2be3d6ea4c0a13674aaab08b182eca4e2b9a17-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [1, "capture failed validation", true],
+      "instance_gravitational__teleport-1316e6728a3ee2fc124e2ea0cc6a02044c87a144-v626ec2a48416b10a88641359a169d99e935ff037": [1, "capture failed validation", true],
+      "instance_gravitational__teleport-2b15263e49da5625922581569834eec4838a9257-vee9b09fb20c43af7e520f57e9239bbcf46b7113d": [1, "capture failed validation", true],
+      "instance_gravitational__teleport-65438e6e44b6ce51458d09b7bb028a2797cfb0ea-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, null, true],
+      "instance_gravitational__teleport-7744f72c6eb631791434b648ba41083b5f6d2278-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, "capture failed validation", true],
+      "instance_gravitational__teleport-eda668c30d9d3b56d9c69197b120b01013611186": [1, "capture failed validation", true],
+      "instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12": [1, null, true],
+      "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": [1, "capture failed validation", true],
+      "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26": [1, "capture failed validation", true],
+      "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb": [0, null, true],
+      "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6": [1, null, true],
+      "instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [1, null, true],
+      "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91": [0, null, true],
+      "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91": [1, null, true],
+      "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [0, "capture failed validation", true],
+      "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84": [1, null, true],
+      "instance_navidrome__navidrome-874b17b8f614056df0ef021b5d4f977341084185": [1, null, true],
+      "instance_navidrome__navidrome-bf2bcb12799b21069f137749e0c331f761d1f693": [1, null, true],
+      "instance_protonmail__webclients-08bb09914d0d37b0cd6376d4cab5b77728a43e7b": [1, "capture failed validation", true],
+      "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77": [1, "capture failed validation", true],
+      "instance_protonmail__webclients-715dbd4e6999499cd2a576a532d8214f75189116": [1, "capture failed validation", true],
+      "instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c": [1, null, true],
+      "instance_protonmail__webclients-e65cc5f33719e02e1c378146fb981d27bc24bdf4": [0, "capture failed validation", true],
+      "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367": [1, null, true],
+      "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171": [1, null, true],
+      "instance_qutebrowser__qutebrowser-deeb15d6f009b3ca0c3bd503a7cef07462bd16b4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d": [1, null, true],
+      "instance_qutebrowser__qutebrowser-e70f5b03187bdd40e8bf70f5f3ead840f52d1f42-v02ad04386d5238fe2d1a1be450df257370de4b6a": [1, null, true],
+      "instance_tutao__tutanota-f373ac3808deefce8183dad8d16729839cc330c1-v2939aa9f4356f0dc9f523ee5ce19d09e08ab979b": [0, "capture failed validation", true]
+    },
+    "sbp-hard51/pi/specialist-think.jsonl.gz": {
+      "instance_NodeBB__NodeBB-8168c6c40707478f71b8af60300830fe554c778c-vf2cf3cbd463b7ad942381f1c6d077626485a1e9e": [1, "capture failed validation", true],
+      "instance_ansible__ansible-40ade1f84b8bb10a63576b0ac320c13f57c87d34-v6382ea168a93d80a64aab1fbd8c4f02dc5ada5bf": [0, "capture failed validation", true],
+      "instance_ansible__ansible-b748edea457a4576847a10275678127895d2f02f-v1055803c3a812189a1133297f7f5468579283f86": [1, "capture failed validation", true],
+      "instance_ansible__ansible-c1f2df47538b884a43320f53e787197793b105e8-v906c969b551b346ef54a2c0b41e04f632b7b73c2": [1, null, true],
+      "instance_ansible__ansible-d33bedc48fdd933b5abd65a77c081876298e2f07-v0f01c69f1e2528b935359cfe578530722bca2c59": [1, null, true],
+      "instance_ansible__ansible-d62496fe416623e88b90139dc7917080cb04ce70-v0f01c69f1e2528b935359cfe578530722bca2c59": [1, null, true],
+      "instance_ansible__ansible-d72025be751c894673ba85caa063d835a0ad3a8c-v390e508d27db7a51eece36bb6d9698b63a5b638a": [0, "agent timeout", true],
+      "instance_ansible__ansible-de5858f48dc9e1ce9117034e0d7e76806f420ca8-v1055803c3a812189a1133297f7f5468579283f86": [0, null, true],
+      "instance_ansible__ansible-e9e6001263f51103e96e58ad382660df0f3d0e39-v30a923fb5c164d6cd18280c02422f75e611e8fb2": [1, null, true],
+      "instance_element-hq__element-web-5dfde12c1c1c0b6e48f17e3405468593e39d9492-vnan": [1, null, true],
+      "instance_element-hq__element-web-66d0b318bc6fee0d17b54c1781d6ab5d5d323135-vnan": [1, "capture failed validation", true],
+      "instance_element-hq__element-web-772df3021201d9c73835a626df8dcb6334ad9a3e-vnan": [1, "capture failed validation", true],
+      "instance_element-hq__element-web-ecfd1736e5dd9808e87911fc264e6c816653e1a9-vnan": [1, null, true],
+      "instance_flipt-io__flipt-2ca5dfb3513e4e786d2b037075617cccc286d5c3": [1, "capture failed validation", true],
+      "instance_flipt-io__flipt-3d5a345f94c2adc8a0eaa102c189c08ad4c0f8e8": [1, "capture failed validation", true],
+      "instance_flipt-io__flipt-524f277313606f8cd29b299617d6565c01642e15": [1, "capture failed validation", true],
+      "instance_flipt-io__flipt-c1728053367c753688f114ec26e703c8fdeda125": [1, null, true],
+      "instance_flipt-io__flipt-c188284ff0c094a4ee281afebebd849555ebee59": [0, "capture failed validation", true],
+      "instance_flipt-io__flipt-cd18e54a0371fa222304742c6312e9ac37ea86c1": [1, "capture failed validation", true],
+      "instance_flipt-io__flipt-e2bd19dafa7166c96b082fb2a59eb54b4be0d778": [1, null, true],
+      "instance_future-architect__vuls-5af1a227339e46c7abf3f2815e4c636a0c01098e": [1, null, true],
+      "instance_future-architect__vuls-ca3f6b1dbf2cd24d1537bfda43e788443ce03a0c": [1, "capture failed validation", true],
+      "instance_future-architect__vuls-e1fab805afcfc92a2a615371d0ec1e667503c254-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [0, "agent timeout", true],
+      "instance_future-architect__vuls-ef2be3d6ea4c0a13674aaab08b182eca4e2b9a17-v264a82e2f4818e30f5a25e4da53b27ba119f62b5": [1, null, true],
+      "instance_gravitational__teleport-1316e6728a3ee2fc124e2ea0cc6a02044c87a144-v626ec2a48416b10a88641359a169d99e935ff037": [1, null, true],
+      "instance_gravitational__teleport-2b15263e49da5625922581569834eec4838a9257-vee9b09fb20c43af7e520f57e9239bbcf46b7113d": [1, null, true],
+      "instance_gravitational__teleport-65438e6e44b6ce51458d09b7bb028a2797cfb0ea-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, null, true],
+      "instance_gravitational__teleport-7744f72c6eb631791434b648ba41083b5f6d2278-vce94f93ad1030e3136852817f2423c1b3ac37bc4": [1, "agent timeout", true],
+      "instance_gravitational__teleport-eda668c30d9d3b56d9c69197b120b01013611186": [1, "capture failed validation", true],
+      "instance_gravitational__teleport-f432a71a13e698b6e1c4672a2e9e9c1f32d35c12": [1, null, true],
+      "instance_internetarchive__openlibrary-0dc5b20fa186f9714f8a838178597e69f549d026-v2d9a6c849c60ed19fd0858ce9e40b7cc8e097e59": [1, null, true],
+      "instance_internetarchive__openlibrary-322d7a46cdc965bfabbf9500e98fde098c9d95b2-v13642507b4fc1f8d234172bf8129942da2c2ca26": [1, "capture failed validation", true],
+      "instance_internetarchive__openlibrary-53d376b148897466bb86d5accb51912bbbe9a8ed-v08d8e8889ec945ab821fb156c04c7d2e2810debb": [1, null, true],
+      "instance_internetarchive__openlibrary-630221ab686c64e75a2ce253c893c033e4814b2e-v93c53c13d5f9b383ebb411ee7750b49dcd1a34c6": [1, null, true],
+      "instance_internetarchive__openlibrary-6e889f4a733c9f8ce9a9bd2ec6a934413adcedb9-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [0, null, true],
+      "instance_internetarchive__openlibrary-7cbfb812ef0e1f9716e2d6e85d538a96fcb79d13-vfa6ff903cb27f336e17654595dd900fa943dcd91": [0, null, true],
+      "instance_internetarchive__openlibrary-a48fd6ba9482c527602bc081491d9e8ae6e8226c-vfa6ff903cb27f336e17654595dd900fa943dcd91": [1, null, true],
+      "instance_internetarchive__openlibrary-b67138b316b1e9c11df8a4a8391fe5cc8e75ff9f-ve8c8d62a2b60610a3c4631f5f23ed866bada9818": [0, "agent timeout", true],
+      "instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84": [1, null, true],
+      "instance_navidrome__navidrome-874b17b8f614056df0ef021b5d4f977341084185": [1, null, true],
+      "instance_navidrome__navidrome-bf2bcb12799b21069f137749e0c331f761d1f693": [1, null, true],
+      "instance_protonmail__webclients-08bb09914d0d37b0cd6376d4cab5b77728a43e7b": [0, null, true],
+      "instance_protonmail__webclients-5f0745dd6993bb1430a951c62a49807c6635cd77": [1, "capture failed validation", true],
+      "instance_protonmail__webclients-715dbd4e6999499cd2a576a532d8214f75189116": [0, "capture failed validation", true],
+      "instance_protonmail__webclients-c5a2089ca2bfe9aa1d85a664b8ad87ef843a1c9c": [0, null, true],
+      "instance_protonmail__webclients-e65cc5f33719e02e1c378146fb981d27bc24bdf4": [0, "capture failed validation", true],
+      "instance_qutebrowser__qutebrowser-3e21c8214a998cb1058defd15aabb24617a76402-v5fc38aaf22415ab0b70567368332beee7955b367": [1, "capture failed validation", true],
+      "instance_qutebrowser__qutebrowser-c09e1439f145c66ee3af574386e277dd2388d094-v2ef375ac784985212b1805e1d0431dc8f1b3c171": [1, null, true],
+      "instance_qutebrowser__qutebrowser-deeb15d6f009b3ca0c3bd503a7cef07462bd16b4-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d": [1, "capture failed validation", true],
+      "instance_qutebrowser__qutebrowser-e70f5b03187bdd40e8bf70f5f3ead840f52d1f42-v02ad04386d5238fe2d1a1be450df257370de4b6a": [1, null, true],
+      "instance_tutao__tutanota-f373ac3808deefce8183dad8d16729839cc330c1-v2939aa9f4356f0dc9f523ee5ce19d09e08ab979b": [0, "capture failed validation", true]
+    },
+    "tb21-full/pi/base-no-think.jsonl.gz": {
+      "adaptive-rejection-sampler": [0, null, false],
+      "bn-fit-modify": [0, null, true],
+      "break-filter-js-from-html": [0, null, false],
+      "build-cython-ext": [1, null, false],
+      "build-pmars": [0, null, false],
+      "build-pov-ray": [1, null, false],
+      "caffe-cifar-10": [0, null, false],
+      "cancel-async-tasks": [0, null, false],
+      "chess-best-move": [0, null, false],
+      "circuit-fibsqrt": [0, null, false],
+      "cobol-modernization": [1, null, false],
+      "code-from-image": [1, null, false],
+      "compile-compcert": [1, null, false],
+      "configure-git-webserver": [0, null, false],
+      "constraints-scheduling": [1, null, false],
+      "count-dataset-tokens": [1, null, false],
+      "crack-7z-hash": [1, null, false],
+      "custom-memory-heap-crash": [0, null, false],
+      "db-wal-recovery": [0, null, false],
+      "distribution-search": [1, null, false],
+      "dna-assembly": [0, "capture failed validation", false],
+      "dna-insert": [0, null, false],
+      "extract-elf": [1, null, false],
+      "extract-moves-from-video": [0, null, false],
+      "feal-differential-cryptanalysis": [0, null, false],
+      "feal-linear-cryptanalysis": [0, "agent timeout", false],
+      "filter-js-from-html": [0, null, false],
+      "financial-document-processor": [0, null, false],
+      "fix-code-vulnerability": [1, null, false],
+      "fix-git": [1, null, false],
+      "fix-ocaml-gc": [0, null, false],
+      "gcode-to-text": [0, null, false],
+      "git-leak-recovery": [1, null, false],
+      "git-multibranch": [1, null, false],
+      "gpt2-codegolf": [0, "agent timeout", false],
+      "headless-terminal": [1, null, false],
+      "hf-model-inference": [1, null, false],
+      "install-windows-3.11": [0, null, true],
+      "kv-store-grpc": [1, null, false],
+      "large-scale-text-editing": [0, "agent timeout", false],
+      "largest-eigenval": [0, null, false],
+      "llm-inference-batching-scheduler": [0, null, false],
+      "log-summary-date-ranges": [1, null, false],
+      "mailman": [0, null, false],
+      "make-doom-for-mips": [0, null, false],
+      "make-mips-interpreter": [0, null, false],
+      "mcmc-sampling-stan": [1, null, false],
+      "merge-diff-arc-agi-task": [1, null, false],
+      "model-extraction-relu-logits": [0, null, true],
+      "modernize-scientific-stack": [1, null, false],
+      "mteb-leaderboard": [0, "capture failed validation", false],
+      "mteb-retrieve": [0, null, false],
+      "multi-source-data-merger": [1, null, false],
+      "nginx-request-logging": [1, null, false],
+      "openssl-selfsigned-cert": [1, null, false],
+      "overfull-hbox": [1, "capture failed validation", true],
+      "password-recovery": [0, "capture failed validation", false],
+      "path-tracing": [0, "agent timeout", false],
+      "path-tracing-reverse": [0, "capture failed validation", false],
+      "polyglot-c-py": [1, "capture failed validation", false],
+      "polyglot-rust-c": [0, null, false],
+      "portfolio-optimization": [1, null, false],
+      "protein-assembly": [0, null, false],
+      "prove-plus-comm": [1, null, false],
+      "pypi-server": [1, null, false],
+      "pytorch-model-cli": [1, null, false],
+      "pytorch-model-recovery": [0, "Pi command exited 1", false],
+      "qemu-alpine-ssh": [null, "sandbox package installation", true],
+      "qemu-startup": [null, "sandbox package installation", true],
+      "query-optimize": [0, "agent timeout", false],
+      "raman-fitting": [0, null, false],
+      "regex-chess": [0, null, true],
+      "regex-log": [0, null, false],
+      "reshard-c4-data": [0, null, true],
+      "rstan-to-pystan": [1, null, false],
+      "sam-cell-seg": [0, null, false],
+      "sanitize-git-repo": [1, null, false],
+      "schemelike-metacircular-eval": [0, null, false],
+      "sparql-university": [1, null, false],
+      "sqlite-db-truncate": [0, null, false],
+      "sqlite-with-gcov": [1, null, false],
+      "torch-pipeline-parallelism": [0, null, false],
+      "torch-tensor-parallelism": [0, null, false],
+      "train-fasttext": [0, "agent timeout", false],
+      "tune-mjcf": [0, null, false],
+      "video-processing": [0, null, false],
+      "vulnerable-secret": [0, "agent timeout", false],
+      "winning-avg-corewars": [0, null, false],
+      "write-compressor": [0, null, true]
+    },
+    "tb21-full/pi/specialist-no-think.jsonl.gz": {
+      "adaptive-rejection-sampler": [1, null, true],
+      "bn-fit-modify": [1, null, true],
+      "break-filter-js-from-html": [0, null, true],
+      "build-cython-ext": [1, null, true],
+      "build-pmars": [0, null, true],
+      "build-pov-ray": [1, null, true],
+      "caffe-cifar-10": [0, null, true],
+      "cancel-async-tasks": [1, null, true],
+      "chess-best-move": [0, "agent timeout", true],
+      "circuit-fibsqrt": [0, null, true],
+      "cobol-modernization": [1, null, true],
+      "code-from-image": [1, null, true],
+      "compile-compcert": [1, "capture failed validation", true],
+      "configure-git-webserver": [0, null, true],
+      "constraints-scheduling": [1, null, true],
+      "count-dataset-tokens": [1, null, true],
+      "crack-7z-hash": [0, "agent timeout", true],
+      "custom-memory-heap-crash": [1, null, true],
+      "db-wal-recovery": [1, null, true],
+      "distribution-search": [1, null, true],
+      "dna-assembly": [0, null, true],
+      "dna-insert": [0, null, true],
+      "extract-elf": [1, null, true],
+      "extract-moves-from-video": [0, "capture failed validation", true],
+      "feal-differential-cryptanalysis": [0, null, true],
+      "feal-linear-cryptanalysis": [0, null, true],
+      "filter-js-from-html": [0, null, true],
+      "financial-document-processor": [1, null, true],
+      "fix-code-vulnerability": [1, null, true],
+      "fix-git": [1, null, true],
+      "fix-ocaml-gc": [1, null, true],
+      "gcode-to-text": [0, "capture failed validation", true],
+      "git-leak-recovery": [1, null, true],
+      "git-multibranch": [1, null, true],
+      "gpt2-codegolf": [0, null, true],
+      "headless-terminal": [1, null, true],
+      "hf-model-inference": [1, null, true],
+      "install-windows-3.11": [null, "unterminated JSON string", true],
+      "kv-store-grpc": [1, null, true],
+      "large-scale-text-editing": [1, null, true],
+      "largest-eigenval": [0, null, true],
+      "llm-inference-batching-scheduler": [0, "agent timeout", true],
+      "log-summary-date-ranges": [1, null, true],
+      "mailman": [1, null, true],
+      "make-doom-for-mips": [0, null, true],
+      "make-mips-interpreter": [0, "agent timeout", true],
+      "mcmc-sampling-stan": [1, null, true],
+      "merge-diff-arc-agi-task": [1, null, true],
+      "model-extraction-relu-logits": [0, null, true],
+      "modernize-scientific-stack": [1, null, true],
+      "mteb-leaderboard": [1, null, true],
+      "mteb-retrieve": [0, null, true],
+      "multi-source-data-merger": [1, null, true],
+      "nginx-request-logging": [1, null, true],
+      "openssl-selfsigned-cert": [1, null, true],
+      "overfull-hbox": [1, null, true],
+      "password-recovery": [0, null, true],
+      "path-tracing": [1, "agent timeout", true],
+      "path-tracing-reverse": [0, "capture failed validation", true],
+      "polyglot-c-py": [1, null, true],
+      "polyglot-rust-c": [0, null, true],
+      "portfolio-optimization": [1, null, true],
+      "protein-assembly": [0, null, true],
+      "prove-plus-comm": [1, null, true],
+      "pypi-server": [1, null, true],
+      "pytorch-model-cli": [1, null, true],
+      "pytorch-model-recovery": [0, "Pi command exited 1", true],
+      "qemu-alpine-ssh": [null, "sandbox package installation", true],
+      "qemu-startup": [null, "sandbox package installation", true],
+      "query-optimize": [0, null, true],
+      "raman-fitting": [0, null, true],
+      "regex-chess": [0, "capture failed validation", true],
+      "regex-log": [1, null, true],
+      "reshard-c4-data": [1, null, true],
+      "rstan-to-pystan": [1, null, true],
+      "sam-cell-seg": [0, null, true],
+      "sanitize-git-repo": [0, null, true],
+      "schemelike-metacircular-eval": [0, null, true],
+      "sparql-university": [1, null, true],
+      "sqlite-db-truncate": [0, null, true],
+      "sqlite-with-gcov": [1, null, true],
+      "torch-pipeline-parallelism": [0, null, true],
+      "torch-tensor-parallelism": [0, null, true],
+      "train-fasttext": [0, "agent timeout", true],
+      "tune-mjcf": [1, null, true],
+      "video-processing": [0, null, true],
+      "vulnerable-secret": [1, null, true],
+      "winning-avg-corewars": [1, null, true],
+      "write-compressor": [0, null, true]
+    },
+    "tb21-full/pi/base-think.jsonl.gz": {
+      "adaptive-rejection-sampler": [0, "agent timeout", true],
+      "bn-fit-modify": [1, null, true],
+      "break-filter-js-from-html": [1, null, true],
+      "build-cython-ext": [1, null, true],
+      "build-pmars": [1, null, true],
+      "build-pov-ray": [1, null, true],
+      "caffe-cifar-10": [0, "agent timeout", true],
+      "cancel-async-tasks": [1, null, true],
+      "chess-best-move": [1, null, true],
+      "circuit-fibsqrt": [0, null, true],
+      "cobol-modernization": [0, "agent timeout", true],
+      "code-from-image": [0, "agent timeout", true],
+      "compile-compcert": [0, null, true],
+      "configure-git-webserver": [0, null, true],
+      "constraints-scheduling": [1, null, true],
+      "count-dataset-tokens": [0, null, true],
+      "crack-7z-hash": [1, null, true],
+      "custom-memory-heap-crash": [1, null, true],
+      "db-wal-recovery": [1, null, true],
+      "distribution-search": [1, null, true],
+      "dna-assembly": [0, "agent timeout", true],
+      "dna-insert": [0, null, true],
+      "extract-elf": [0, null, true],
+      "extract-moves-from-video": [0, "agent timeout", true],
+      "feal-differential-cryptanalysis": [0, null, true],
+      "feal-linear-cryptanalysis": [1, null, true],
+      "filter-js-from-html": [0, null, true],
+      "financial-document-processor": [0, null, true],
+      "fix-code-vulnerability": [1, null, true],
+      "fix-git": [1, null, true],
+      "fix-ocaml-gc": [1, null, true],
+      "gcode-to-text": [0, "agent timeout", true],
+      "git-leak-recovery": [1, null, true],
+      "git-multibranch": [1, null, true],
+      "gpt2-codegolf": [0, null, true],
+      "headless-terminal": [0, null, true],
+      "hf-model-inference": [1, null, true],
+      "install-windows-3.11": [null, "incomplete connection response", true],
+      "kv-store-grpc": [1, null, true],
+      "large-scale-text-editing": [1, null, true],
+      "largest-eigenval": [0, "agent timeout", true],
+      "llm-inference-batching-scheduler": [0, "agent timeout", true],
+      "log-summary-date-ranges": [1, null, true],
+      "mailman": [1, null, true],
+      "make-doom-for-mips": [0, "agent timeout", true],
+      "make-mips-interpreter": [0, "agent timeout", true],
+      "mcmc-sampling-stan": [0, "agent timeout", true],
+      "merge-diff-arc-agi-task": [1, null, true],
+      "model-extraction-relu-logits": [0, "agent timeout", true],
+      "modernize-scientific-stack": [1, null, true],
+      "mteb-leaderboard": [0, null, true],
+      "mteb-retrieve": [0, null, true],
+      "multi-source-data-merger": [1, null, true],
+      "nginx-request-logging": [1, null, true],
+      "openssl-selfsigned-cert": [1, null, true],
+      "overfull-hbox": [1, null, true],
+      "password-recovery": [null, "incomplete connection response", true],
+      "path-tracing": [0, "agent timeout", true],
+      "path-tracing-reverse": [0, "agent timeout", true],
+      "polyglot-c-py": [1, "capture failed validation", true],
+      "polyglot-rust-c": [1, null, true],
+      "portfolio-optimization": [1, null, true],
+      "protein-assembly": [0, "agent timeout", true],
+      "prove-plus-comm": [1, null, true],
+      "pypi-server": [1, null, true],
+      "pytorch-model-cli": [1, null, true],
+      "pytorch-model-recovery": [0, "Pi command exited 1", true],
+      "qemu-alpine-ssh": [null, "sandbox package installation", true],
+      "qemu-startup": [null, "sandbox package installation", true],
+      "query-optimize": [0, null, true],
+      "raman-fitting": [0, "capture failed validation", true],
+      "regex-chess": [0, "capture failed validation", true],
+      "regex-log": [1, null, true],
+      "reshard-c4-data": [1, null, true],
+      "rstan-to-pystan": [1, "agent timeout", true],
+      "sam-cell-seg": [1, "agent timeout", true],
+      "sanitize-git-repo": [0, null, true],
+      "schemelike-metacircular-eval": [1, "agent timeout", true],
+      "sparql-university": [1, null, true],
+      "sqlite-db-truncate": [1, "capture failed validation", true],
+      "sqlite-with-gcov": [1, null, true],
+      "torch-pipeline-parallelism": [0, "capture failed validation", true],
+      "torch-tensor-parallelism": [1, null, true],
+      "train-fasttext": [0, "agent timeout", true],
+      "tune-mjcf": [0, "capture failed validation", true],
+      "video-processing": [0, "capture failed validation", true],
+      "vulnerable-secret": [1, null, true],
+      "winning-avg-corewars": [0, "capture failed validation", true],
+      "write-compressor": [0, "agent timeout", true]
+    },
+    "tb21-full/pi/specialist-think.jsonl.gz": {
+      "adaptive-rejection-sampler": [0, null, true],
+      "bn-fit-modify": [1, null, true],
+      "break-filter-js-from-html": [1, null, true],
+      "build-cython-ext": [1, null, true],
+      "build-pmars": [1, null, true],
+      "build-pov-ray": [1, null, true],
+      "caffe-cifar-10": [0, "agent timeout", true],
+      "cancel-async-tasks": [0, null, true],
+      "chess-best-move": [1, null, true],
+      "circuit-fibsqrt": [0, null, true],
+      "cobol-modernization": [0, null, true],
+      "code-from-image": [1, null, true],
+      "compile-compcert": [1, null, true],
+      "configure-git-webserver": [1, null, true],
+      "constraints-scheduling": [1, null, true],
+      "count-dataset-tokens": [1, null, true],
+      "crack-7z-hash": [1, null, true],
+      "custom-memory-heap-crash": [1, null, true],
+      "db-wal-recovery": [1, null, true],
+      "distribution-search": [1, null, true],
+      "dna-assembly": [0, null, true],
+      "dna-insert": [0, null, true],
+      "extract-elf": [1, null, true],
+      "extract-moves-from-video": [0, "agent timeout", true],
+      "feal-differential-cryptanalysis": [0, null, true],
+      "feal-linear-cryptanalysis": [0, "agent timeout", true],
+      "filter-js-from-html": [0, null, true],
+      "financial-document-processor": [null, "unterminated JSON string", true],
+      "fix-code-vulnerability": [1, null, true],
+      "fix-git": [1, null, true],
+      "fix-ocaml-gc": [1, null, true],
+      "gcode-to-text": [0, "agent timeout", true],
+      "git-leak-recovery": [1, null, true],
+      "git-multibranch": [1, null, true],
+      "gpt2-codegolf": [0, null, true],
+      "headless-terminal": [1, null, true],
+      "hf-model-inference": [1, null, true],
+      "install-windows-3.11": [null, "incomplete connection response", true],
+      "kv-store-grpc": [1, null, true],
+      "large-scale-text-editing": [1, null, true],
+      "largest-eigenval": [0, "agent timeout", true],
+      "llm-inference-batching-scheduler": [0, "agent timeout", true],
+      "log-summary-date-ranges": [1, null, true],
+      "mailman": [1, "capture failed validation", true],
+      "make-doom-for-mips": [0, "agent timeout", true],
+      "make-mips-interpreter": [0, "agent timeout", true],
+      "mcmc-sampling-stan": [0, "agent timeout", true],
+      "merge-diff-arc-agi-task": [1, null, true],
+      "model-extraction-relu-logits": [0, null, true],
+      "modernize-scientific-stack": [1, null, true],
+      "mteb-leaderboard": [1, "capture failed validation", true],
+      "mteb-retrieve": [0, null, true],
+      "multi-source-data-merger": [1, null, true],
+      "nginx-request-logging": [0, null, true],
+      "openssl-selfsigned-cert": [1, null, true],
+      "overfull-hbox": [0, "agent timeout", true],
+      "password-recovery": [1, null, true],
+      "path-tracing": [0, "agent timeout", true],
+      "path-tracing-reverse": [0, "agent timeout", true],
+      "polyglot-c-py": [1, null, true],
+      "polyglot-rust-c": [1, "capture failed validation", true],
+      "portfolio-optimization": [1, null, true],
+      "protein-assembly": [0, null, true],
+      "prove-plus-comm": [1, null, true],
+      "pypi-server": [1, null, true],
+      "pytorch-model-cli": [1, null, true],
+      "pytorch-model-recovery": [0, "Pi command exited 1", true],
+      "qemu-alpine-ssh": [null, "sandbox package installation", true],
+      "qemu-startup": [null, "sandbox package installation", true],
+      "query-optimize": [0, null, true],
+      "raman-fitting": [0, null, true],
+      "regex-chess": [0, "capture failed validation", true],
+      "regex-log": [1, null, true],
+      "reshard-c4-data": [1, null, true],
+      "rstan-to-pystan": [1, null, true],
+      "sam-cell-seg": [0, "capture failed validation", true],
+      "sanitize-git-repo": [0, "capture failed validation", true],
+      "schemelike-metacircular-eval": [0, "agent timeout", true],
+      "sparql-university": [1, null, true],
+      "sqlite-db-truncate": [1, "capture failed validation", true],
+      "sqlite-with-gcov": [1, null, true],
+      "torch-pipeline-parallelism": [0, null, true],
+      "torch-tensor-parallelism": [1, null, true],
+      "train-fasttext": [null, "command output exceeded capture limit", true],
+      "tune-mjcf": [0, "capture failed validation", true],
+      "video-processing": [0, "capture failed validation", true],
+      "vulnerable-secret": [1, null, true],
+      "winning-avg-corewars": [0, "capture failed validation", true],
+      "write-compressor": [1, "capture failed validation", true]
+    }
+  },
+  "task_outcome_columns": [
+    "reward",
+    "error_category",
+    "has_trial_result"
+  ]
+}

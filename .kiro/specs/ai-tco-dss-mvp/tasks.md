@@ -1,13 +1,45 @@
 # Implementation Plan: AI TCO DSS MVP
 
+**Current thesis handoff, 2026-12-06.** Engine 0.1.12 passed the final software verification and the 21-case sensitivity replay. The open work is empirical trace intake, independent performance calibration and company usage and invoice reconciliation. [Current prompt](../../../progress.md#next-session-prompt) · [Validation results](../../../docs/THESIS_VALIDATION_PLAN_2026-12-06.md#december-6-software-results)
+
 **Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
 skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
 (74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
 mypy, catalog/API drift and frontend types/lint/build pass. Proof:
-`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next; empirical U tasks
-remain open. Old checkpoints below remain historical proof.
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 followed this checkpoint.
 
-**Latest post-MVP increment:** phase 3 is implemented (engine/result 0.1.6, scenario schema 2); see docs/REMODELING_PHASE3_2026-11-17.md. Continue phase 4 after verification. Dedicated/fleet calculation gates remain for phases 5-7; no U task or empirical calibration is closed. The small-Qwen4 check ran first with unresolved identity/release. Original Tasks 1-13 and prior proof remain complete.
+**Phase 6 increment:** engine/result 0.1.11 and scenario schema 2
+match pinned local and versioned API service evidence to offered load.
+The offline reconciler derives loaded-service summaries from drained client
+events. See the [trace intake record](../../../docs/REMODELING_PHASE6_TRACES_2026-11-26.md)
+and the [Phase 6 intake prompt](../../../docs/START_NEXT_SESSION_2026-11-26_PHASE6_TRACES.txt).
+Original Tasks 1-13 remain complete. The primary trace comparison,
+empirical calibration, dedicated calculations and verified fleet service remain open.
+The Swiss Safe and Penkin sources are documented case studies. The next
+evidence task is to acquire the matched Spark and commercial API exports.
+[Evidence backlog](../../../docs/UNFINISHED_TASKS.md#next-evidence-work)
+
+**Modeled enterprise fleet delivered:** plan and price identical complete
+replicas in React and FastAPI. The 2,000-seat, 500-request browser case derives
+the seven-replica memory bound and exposes incomplete capacity and price
+evidence. Integration tests also confirm the unchanged 188/189-seat cutoff.
+[Enterprise scope](../../../docs/UNFINISHED_TASKS.md#enterprise-fleet-planning)
+
+**Enterprise recommendations (2026-11-27).** The ranking view in Normal and Expert exposes modeled fleet bounds, applicable budget checks and evidence gaps. Both modes accept the same peak workload.
+[Issues and acceptance](../../../docs/UNFINISHED_TASKS.md#enterprise-recommendations-in-normal-and-expert)
+
+**Company scenario frontend delivered (2026-12-05).** The local file workflow
+validates schema-2 scenarios and applies them in Expert mode. The private
+sensitivity replay verified that employee seats, peak requests and retained
+sessions reach Ranking and the fleet planner independently. Matched company
+usage and billing evidence is still pending.
+[Workflow and evidence](../../../docs/UNFINISHED_TASKS.md#company-frontend-handoff)
+
+**GPU purchase comparison delivered (2026-12-06).** Ranking explains when
+the upfront cap excludes a larger matching purchase. Users can preview the
+higher cap or open the fleet planner for independent replicas. The full
+single-worker Chromium run passed all 105 cases with screenshot updates disabled.
+[Reproduction and verification](../../../docs/UNFINISHED_TASKS.md#ui-bug-triage)
 
 **Post-MVP continuation (2026-11-17):** original Tasks 1-13 remain complete.
 Remodeling Milestone A phases 1-2 are delivered and verified (engine/result 0.1.5).

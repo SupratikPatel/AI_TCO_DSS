@@ -1,0 +1,40 @@
+Resume work in C:\TUM\Thesis\AI_TCO_DSS.
+Read progress.md first, then docs/UNFINISHED_TASKS.md,
+docs/ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md and
+docs/FLEET_COST_STATE_SCOPE_2026-11-17.md.
+Follow CLAUDE.md and the relevant requirements.md, design.md and tasks.md
+under .kiro/specs/ai-tco-dss-mvp.
+
+Start from engine/result 0.1.11 and scenario schema 2. Implement the first
+enterprise fleet planning path end to end in Python/FastAPI and React.
+Use 2,000 employee seats and 500 simultaneous inference requests as the
+acceptance case. Offer fleet planning from the empty recommendation state
+and carry over the scenario. Keep seats, peak requests, fleet-wide retained
+sessions, GPUs per replica, active replicas and spares distinct.
+
+Start with one selected local hardware/model/precision configuration
+repeated as identical complete replicas. Reuse plan_fleet and cost_fleet.
+Show the workload, per-replica assumptions, known resource bounds and missing
+capacity inputs. Label formula results as modeled lower bounds. Reproduce
+seven active four-GPU replicas (28 GPUs) for the prior 83-slot memory-only
+example with zero spares. Derive the count from the supplied configuration.
+
+Show one-time and monthly replica, shared and seat costs with provenance.
+Use active plus spare replicas for purchase, distinguish their monthly
+costs, and count shared costs once. Surface budget exceedances. Leave totals
+unknown when an applicable price is missing. Keep retained-state placement,
+loaded latency, task quality and failover unresolved until supported.
+Keep schema 2 imports and the existing single-deployment path compatible.
+
+Work test-first. Verify the 2,000/500 workflow in the browser, memory bounds,
+spare and cost accounting, unavailable measurements and missing costs, and
+the existing 188/189 single-deployment cutoff under default Agentic Coding.
+Run scoped lint/types, contract drift checks, the full Python suite and
+affected frontend and browser tests. Update the continuity documents.
+
+The Spark/API trace pair remains a separate Phase 6 evidence task.
+Keep U-02 through U-08 open where acceptance evidence is missing.
+No not-started task remains in original MVP Tasks 1-13.
+Preserve the staged index, evidence archives, failed logs and unrelated work.
+Mac purchase options stay M5-only. No commits, pushes, paid inference,
+rentals or weight downloads.

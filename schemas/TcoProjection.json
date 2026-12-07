@@ -1,5 +1,124 @@
 {
   "$defs": {
+    "ApiEndpointIdentity": {
+      "additionalProperties": false,
+      "description": "Identity of a served model on a specific provider route and service tier.",
+      "properties": {
+        "endpoint_id": {
+          "minLength": 1,
+          "title": "Endpoint Id",
+          "type": "string"
+        },
+        "gateway_type": {
+          "$ref": "#/$defs/GatewayType"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "region": {
+          "minLength": 1,
+          "title": "Region",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "route": {
+          "enum": [
+            "global",
+            "eu-pinned"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "service_tier": {
+          "minLength": 1,
+          "title": "Service Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "provider",
+        "endpoint_id",
+        "revision",
+        "region",
+        "route",
+        "service_tier",
+        "gateway_type"
+      ],
+      "title": "ApiEndpointIdentity",
+      "type": "object"
+    },
+    "ArrivalPattern": {
+      "additionalProperties": false,
+      "description": "Declared load descriptors; monthly demand does not imply any arrival process.",
+      "properties": {
+        "burst_requests": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Burst Requests"
+        },
+        "burst_window_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Burst Window Seconds"
+        },
+        "requests_per_second": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requests Per Second"
+        },
+        "trace_reference": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Reference"
+        }
+      },
+      "title": "ArrivalPattern",
+      "type": "object"
+    },
     "BaselineResult": {
       "additionalProperties": false,
       "properties": {
@@ -7,7 +126,14 @@
           "$ref": "#/$defs/Metric"
         },
         "b_monthly": {
-          "$ref": "#/$defs/Metric"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "baseline_a_eligible": {
           "title": "Baseline A Eligible",
@@ -21,17 +147,43 @@
           "type": "array"
         },
         "c_monthly": {
-          "$ref": "#/$defs/Metric"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "compliance_tax_delta_monthly": {
-          "title": "Compliance Tax Delta Monthly",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Compliance Tax Delta Monthly"
         },
         "currency": {
           "const": "USD",
           "default": "USD",
           "title": "Currency",
           "type": "string"
+        },
+        "pricing_issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pricing Issue"
         },
         "reference_model_id": {
           "title": "Reference Model Id",
@@ -50,11 +202,326 @@
       "title": "BaselineResult",
       "type": "object"
     },
+    "BenchmarkConditions": {
+      "additionalProperties": false,
+      "properties": {
+        "accelerator_memory_gb": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accelerator Memory Gb"
+        },
+        "api_endpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApiEndpointIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arrival": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArrivalPattern"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifact_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "artifact_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Revision"
+        },
+        "cache_state": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cache State"
+        },
+        "concurrency": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concurrency"
+        },
+        "kv_precision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PrecisionFormat"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "model_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Revision"
+        },
+        "nodes": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nodes"
+        },
+        "occupied_context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occupied Context Tokens"
+        },
+        "optimized_backend": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Optimized Backend"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "pack_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pack Revision"
+        },
+        "prompt_cache_hit_rate": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Cache Hit Rate"
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protocol"
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantization"
+        },
+        "quantization_pack": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantization Pack"
+        },
+        "residency": {
+          "anyOf": [
+            {
+              "enum": [
+                "resident",
+                "offload"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residency"
+        },
+        "runtime": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runtime"
+        },
+        "runtime_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Runtime Version"
+        },
+        "speculative_config": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speculative Config"
+        },
+        "speculative_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpeculativeMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "system_ram_gb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "System Ram Gb"
+        }
+      },
+      "title": "BenchmarkConditions",
+      "type": "object"
+    },
     "BenchmarkMetric": {
       "enum": [
         "decode_tps",
         "prefill_tps",
         "aggregate_tps",
+        "successful_output_tps",
         "ttft_s",
         "aa_index_v5",
         "terminal_bench",
@@ -62,6 +529,173 @@
       ],
       "title": "BenchmarkMetric",
       "type": "string"
+    },
+    "BenchmarkRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "accessed": {
+          "format": "date",
+          "title": "Accessed",
+          "type": "string"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkConditions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "configured_context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Configured Context Tokens"
+        },
+        "context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Tokens"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "hardware_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hardware Id"
+        },
+        "loaded_service": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadedServiceRun"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "metric": {
+          "$ref": "#/$defs/BenchmarkMetric"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PrecisionFormat"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prompt_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Tokens"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "task_evaluation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskEvaluation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tier": {
+          "$ref": "#/$defs/SourceTier"
+        },
+        "uncertainty_reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainty Reasons",
+          "type": "array"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric",
+        "value",
+        "model_id",
+        "source_id",
+        "tier",
+        "accessed"
+      ],
+      "title": "BenchmarkRecord",
+      "type": "object"
     },
     "CandidateEvaluation": {
       "additionalProperties": false,
@@ -86,6 +720,28 @@
           "title": "Archetype",
           "type": "string"
         },
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sourced_LocalArtifactProfile_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifact_task_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "candidate_id": {
           "title": "Candidate Id",
           "type": "string"
@@ -103,8 +759,15 @@
           "type": "array"
         },
         "cost_60m": {
-          "title": "Cost 60M",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost 60M"
         },
         "eu_compliant": {
           "title": "Eu Compliant",
@@ -163,8 +826,15 @@
           "title": "Model Max Context Tokens"
         },
         "monthly_cost": {
-          "title": "Monthly Cost",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Monthly Cost"
         },
         "nodes": {
           "anyOf": [
@@ -395,6 +1065,213 @@
       "title": "FormulaTrace",
       "type": "object"
     },
+    "GatewayType": {
+      "enum": [
+        "litellm-python",
+        "bifrost-compiled"
+      ],
+      "title": "GatewayType",
+      "type": "string"
+    },
+    "JointMemoryEstimate": {
+      "additionalProperties": false,
+      "description": "Analytical fit of declared state on a single shared memory pool.",
+      "properties": {
+        "active_kv_gb": {
+          "title": "Active Kv Gb",
+          "type": "number"
+        },
+        "active_requests": {
+          "title": "Active Requests",
+          "type": "integer"
+        },
+        "additional_headroom_gb": {
+          "title": "Additional Headroom Gb",
+          "type": "number"
+        },
+        "available_gb": {
+          "title": "Available Gb",
+          "type": "number"
+        },
+        "fits": {
+          "title": "Fits",
+          "type": "boolean"
+        },
+        "origin": {
+          "$ref": "#/$defs/ValueOrigin"
+        },
+        "parked_kv_gb": {
+          "title": "Parked Kv Gb",
+          "type": "number"
+        },
+        "parked_sessions": {
+          "title": "Parked Sessions",
+          "type": "integer"
+        },
+        "required_gb": {
+          "title": "Required Gb",
+          "type": "number"
+        },
+        "retained_active_overlap": {
+          "title": "Retained Active Overlap",
+          "type": "integer"
+        },
+        "runtime_overhead_gb": {
+          "title": "Runtime Overhead Gb",
+          "type": "number"
+        },
+        "system_reserve_gb": {
+          "title": "System Reserve Gb",
+          "type": "number"
+        },
+        "weights_fit": {
+          "title": "Weights Fit",
+          "type": "boolean"
+        },
+        "weights_gb": {
+          "title": "Weights Gb",
+          "type": "number"
+        },
+        "workspace_gb": {
+          "title": "Workspace Gb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "active_requests",
+        "retained_active_overlap",
+        "parked_sessions",
+        "active_kv_gb",
+        "parked_kv_gb",
+        "workspace_gb",
+        "weights_gb",
+        "runtime_overhead_gb",
+        "system_reserve_gb",
+        "additional_headroom_gb",
+        "available_gb",
+        "required_gb",
+        "weights_fit",
+        "fits",
+        "origin"
+      ],
+      "title": "JointMemoryEstimate",
+      "type": "object"
+    },
+    "LoadedServiceRun": {
+      "additionalProperties": false,
+      "description": "One drained run, with client TTFT for successful requests and terminal outcomes.",
+      "properties": {
+        "attempt_count": {
+          "minimum": 1,
+          "title": "Attempt Count",
+          "type": "integer"
+        },
+        "completion_count": {
+          "minimum": 0,
+          "title": "Completion Count",
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "error_count": {
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "median_decode_tps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median Decode Tps"
+        },
+        "p95_ttft_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P95 Ttft S"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "successful_output_tokens": {
+          "minimum": 0,
+          "title": "Successful Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "run_id",
+        "duration_seconds",
+        "successful_output_tokens",
+        "attempt_count",
+        "completion_count",
+        "error_count"
+      ],
+      "title": "LoadedServiceRun",
+      "type": "object"
+    },
+    "LocalArtifactProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "artifact_revision": {
+          "minLength": 1,
+          "title": "Artifact Revision",
+          "type": "string"
+        },
+        "model_revision": {
+          "minLength": 1,
+          "title": "Model Revision",
+          "type": "string"
+        },
+        "pack_revision": {
+          "minLength": 1,
+          "title": "Pack Revision",
+          "type": "string"
+        },
+        "precision": {
+          "$ref": "#/$defs/PrecisionFormat"
+        },
+        "quantization_pack": {
+          "minLength": 1,
+          "title": "Quantization Pack",
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision",
+        "model_revision",
+        "artifact_id",
+        "artifact_revision",
+        "quantization_pack",
+        "pack_revision"
+      ],
+      "title": "LocalArtifactProfile",
+      "type": "object"
+    },
     "Metric": {
       "additionalProperties": false,
       "description": "A computed number with its Value_Origin.",
@@ -427,12 +1304,26 @@
           "type": "number"
         },
         "baseline_b_global_api_cumulative": {
-          "title": "Baseline B Global Api Cumulative",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline B Global Api Cumulative"
         },
         "baseline_c_eu_sovereign_api_cumulative": {
-          "title": "Baseline C Eu Sovereign Api Cumulative",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline C Eu Sovereign Api Cumulative"
         },
         "baseline_d_openrouter_value_cumulative": {
           "anyOf": [
@@ -450,8 +1341,15 @@
           "type": "number"
         },
         "hybrid_split_cumulative": {
-          "title": "Hybrid Split Cumulative",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hybrid Split Cumulative"
         },
         "month": {
           "maximum": 60,
@@ -499,6 +1397,17 @@
               "type": "null"
             }
           ]
+        },
+        "loaded_service": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "prefill_1m_minutes": {
           "anyOf": [
@@ -573,8 +1482,53 @@
     "QualityScore": {
       "additionalProperties": false,
       "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "artifact_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Revision"
+        },
         "benchmark": {
           "$ref": "#/$defs/BenchmarkMetric"
+        },
+        "evaluation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluation Id"
+        },
+        "evidence_scope": {
+          "default": "model_reference",
+          "enum": [
+            "model_reference",
+            "exact_artifact_task"
+          ],
+          "title": "Evidence Scope",
+          "type": "string"
         },
         "fallback_note": {
           "anyOf": [
@@ -690,6 +1644,17 @@
         "is_feasible": {
           "title": "Is Feasible",
           "type": "boolean"
+        },
+        "joint_memory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointMemoryEstimate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "kv_per_token_bytes": {
           "title": "Kv Per Token Bytes",
@@ -842,6 +1807,126 @@
         "traces"
       ],
       "title": "SizingResult",
+      "type": "object"
+    },
+    "SourceTier": {
+      "enum": [
+        "official",
+        "third_party",
+        "community",
+        "formula",
+        "assumption"
+      ],
+      "title": "SourceTier",
+      "type": "string"
+    },
+    "Sourced_LocalArtifactProfile_": {
+      "additionalProperties": false,
+      "properties": {
+        "accessed": {
+          "format": "date",
+          "title": "Accessed",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "tier": {
+          "$ref": "#/$defs/SourceTier"
+        },
+        "value": {
+          "$ref": "#/$defs/LocalArtifactProfile"
+        }
+      },
+      "required": [
+        "value",
+        "source_id",
+        "tier",
+        "accessed"
+      ],
+      "title": "Sourced[LocalArtifactProfile]",
+      "type": "object"
+    },
+    "SpeculativeMode": {
+      "enum": [
+        "none",
+        "apple-mtp-dflash",
+        "built-in-mtp",
+        "external-draft"
+      ],
+      "title": "SpeculativeMode",
+      "type": "string"
+    },
+    "TaskEvaluation": {
+      "additionalProperties": false,
+      "description": "Run-linked task counts for a named evaluation and harness.",
+      "properties": {
+        "attempt_count": {
+          "minimum": 1,
+          "title": "Attempt Count",
+          "type": "integer"
+        },
+        "error_count": {
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "evaluation_id": {
+          "minLength": 1,
+          "title": "Evaluation Id",
+          "type": "string"
+        },
+        "evaluation_version": {
+          "minLength": 1,
+          "title": "Evaluation Version",
+          "type": "string"
+        },
+        "harness": {
+          "minLength": 1,
+          "title": "Harness",
+          "type": "string"
+        },
+        "repetitions": {
+          "minimum": 1,
+          "title": "Repetitions",
+          "type": "integer"
+        },
+        "sample_count": {
+          "minimum": 1,
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "success_count": {
+          "minimum": 0,
+          "title": "Success Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "evaluation_id",
+        "evaluation_version",
+        "harness",
+        "sample_count",
+        "repetitions",
+        "attempt_count",
+        "success_count",
+        "error_count"
+      ],
+      "title": "TaskEvaluation",
       "type": "object"
     },
     "TcoResult": {

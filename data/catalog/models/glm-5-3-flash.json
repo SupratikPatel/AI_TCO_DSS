@@ -16,6 +16,7 @@
   ],
   "token_agreement_rates": [],
   "num_layers": {"value": 45, "source_id": "HF-GLM-5-3-FLASH", "tier": "official", "accessed": "2026-11-07", "note": "11 sparse-attention layers with latent KV (kv_lora_rank 512), 34 linear-attention layers"},
+  "latent_cache_geometry": {"value": {"layers": 11, "rank": 512}, "source_id": "HF-GLM-5-3-FLASH", "tier": "official", "accessed": "2026-11-30", "note": "config.json revision 04c4e9e95c5da8862dced7e5056455116f83a7e0, text_config.linear_attn_config.full_attn_layers and kv_lora_rank. Full-context latent rows only. Indexer, recurrent state and runtime allocations are additional."},
   "max_context_length": {"value": 1048576, "source_id": "HF-GLM-5-3-FLASH", "tier": "official", "accessed": "2026-11-07"},
   "supports_builtin_mtp": true,
   "open_weights_output_price_per_1m": {"value": 0.5, "currency": "USD", "source_id": "OPENROUTER-MODELS", "tier": "third_party", "accessed": "2026-11-07"}

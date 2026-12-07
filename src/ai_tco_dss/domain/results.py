@@ -1,20 +1,32 @@
 """Engine and decision result contracts (design.md § "Result contracts")."""
 
-from typing import Literal
+from typing import TYPE_CHECKING, Literal, Self
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
-from ai_tco_dss.domain.base import Contract, FormulaTrace, IsoDate, Metric, ValueOrigin
-from ai_tco_dss.domain.catalog import SourceEntry
+from ai_tco_dss.domain.base import Contract, FormulaTrace, Metric, Sourced, ValueOrigin
+from ai_tco_dss.domain.catalog import BenchmarkRecord, LocalArtifactProfile
 from ai_tco_dss.domain.enums import (
     BenchmarkMetric,
     CandidateKind,
     Criterion,
     PrecisionFormat,
     RankingMethod,
-    UseCaseId,
 )
-from ai_tco_dss.domain.scenario import CriterionWeights, Scenario
+from ai_tco_dss.domain.scenario import CriterionWeights
+
+if TYPE_CHECKING:
+    from ai_tco_dss.domain.recommendation import Recommendation as Recommendation
+    from ai_tco_dss.domain.recommendation import ScenarioResult as ScenarioResult
+
+
+def __getattr__(name: str) -> type[Contract]:
+    # Preserve the original result imports. Fleet plans themselves depend on engine results.
+    if name in {"Recommendation", "ScenarioResult"}:
+        from ai_tco_dss.domain.recommendation import Recommendation, ScenarioResult
+
+        return Recommendation if name == "Recommendation" else ScenarioResult
+    raise AttributeError(name)
 
 
 class WorkloadResult(Contract):
@@ -28,6 +40,26 @@ class WorkloadResult(Contract):
     tau: float
     monthly_tokens: float
     monthly_output_demand: float
+
+
+class JointMemoryEstimate(Contract):
+    """Analytical fit of declared state on a single shared memory pool."""
+
+    active_requests: int
+    retained_active_overlap: int
+    parked_sessions: int
+    active_kv_gb: float
+    parked_kv_gb: float
+    workspace_gb: float
+    weights_gb: float
+    runtime_overhead_gb: float
+    system_reserve_gb: float
+    additional_headroom_gb: float
+    available_gb: float
+    required_gb: float
+    weights_fit: bool
+    fits: bool
+    origin: ValueOrigin
 
 
 class SizingResult(Contract):
@@ -58,6 +90,7 @@ class SizingResult(Contract):
     thunderbolt_mesh_cables: int = 0
     warnings: tuple[str, ...]
     traces: tuple[FormulaTrace, ...]
+    joint_memory: JointMemoryEstimate | None = None
 
 
 class PerformanceResult(Contract):
@@ -68,6 +101,7 @@ class PerformanceResult(Contract):
     prefill_1m_minutes: Metric | None = None
     warnings: tuple[str, ...]
     traces: tuple[FormulaTrace, ...]
+    loaded_service: BenchmarkRecord | None = None
 
 
 class TcoResult(Contract):
@@ -95,10 +129,10 @@ class MonthlyTcoPoint(Contract):
     on_prem_cumulative: float
     eu_dedicated_rental_cumulative: float
     baseline_a_subscription_cumulative: float
-    baseline_b_global_api_cumulative: float
-    baseline_c_eu_sovereign_api_cumulative: float
+    baseline_b_global_api_cumulative: float | None
+    baseline_c_eu_sovereign_api_cumulative: float | None
     baseline_d_openrouter_value_cumulative: float | None
-    hybrid_split_cumulative: float
+    hybrid_split_cumulative: float | None
 
 
 class TimelineResult(Contract):
@@ -114,11 +148,12 @@ class TimelineResult(Contract):
 class BaselineResult(Contract):
     reference_model_id: str
     a_monthly: Metric
-    b_monthly: Metric
-    c_monthly: Metric
+    b_monthly: Metric | None
+    c_monthly: Metric | None
+    pricing_issue: str | None = None
     baseline_a_eligible: bool
     baseline_a_ineligibility_reasons: tuple[str, ...]
-    compliance_tax_delta_monthly: float
+    compliance_tax_delta_monthly: float | None
     currency: Literal["USD"] = "USD"
 
 
@@ -184,6 +219,20 @@ class QualityScore(Contract):
     benchmark: BenchmarkMetric
     origin: ValueOrigin
     fallback_note: str | None
+    evidence_scope: Literal["model_reference", "exact_artifact_task"] = "model_reference"
+    artifact_id: str | None = None
+    artifact_revision: str | None = None
+    evaluation_id: str | None = None
+
+    @model_validator(mode="after")
+    def _exact_evidence_has_identity(self) -> Self:
+        if self.evidence_scope == "exact_artifact_task" and not all(
+            (self.artifact_id, self.artifact_revision, self.evaluation_id)
+        ):
+            raise ValueError(
+                "exact artifact task quality requires artifact and evaluation identity"
+            )
+        return self
 
 
 class CandidateEvaluation(Contract):
@@ -202,8 +251,8 @@ class CandidateEvaluation(Contract):
     performance: PerformanceResult | None
     tco: TcoResult | None
     capex: float
-    monthly_cost: float
-    cost_60m: float
+    monthly_cost: float | None
+    cost_60m: float | None
     price_origin: ValueOrigin
     quality: QualityScore | None
     risk: float
@@ -218,6 +267,8 @@ class CandidateEvaluation(Contract):
     components: tuple["CandidateEvaluation", ...] = ()
     workload: WorkloadResult | None = None
     requirements: tuple[RequirementEvidence, ...] = ()
+    artifact: Sourced[LocalArtifactProfile] | None = None
+    artifact_task_evidence: BenchmarkRecord | None = None
 
 
 class CandidateSet(Contract):
@@ -248,35 +299,3 @@ class RankingResult(Contract):
     ranked: tuple[RankedCandidate, ...]
     explanation: str | None
     ranking_error: str | None
-
-
-class Recommendation(Contract):
-    use_case: UseCaseId
-    method: RankingMethod
-    weights_normalised: CriterionWeights | None
-    ranked: tuple[RankedCandidate, ...]
-    rejected: tuple[CandidateEvaluation, ...]
-    explanation: str | None
-    ranking_error: str | None
-    warnings: tuple[str, ...]
-    # `ranked` preserves the provisional planning comparison and its literal presets.
-    # Current contracts cannot establish exact artifact, joint state or loaded SLA.
-    evidence_backed_ranked: tuple[RankedCandidate, ...] = ()
-    evidence_status: Literal["insufficient_evidence", "no_known_feasible_option"] = (
-        "insufficient_evidence"
-    )
-
-
-class ScenarioResult(Contract):
-    catalog_fingerprint: str | None = None
-    engine_version: str = "0.1.6"
-    scenario: Scenario
-    recommendation: Recommendation
-    baselines: BaselineResult
-    timeline: TimelineResult | None
-    fx_rate: float
-    fx_source_id: str
-    fx_rate_date: IsoDate
-    fx_is_override: bool
-    sources: tuple[SourceEntry, ...]
-    warnings: tuple[str, ...]

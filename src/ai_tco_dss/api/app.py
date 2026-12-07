@@ -14,6 +14,7 @@ from ai_tco_dss.domain import (
     CriterionWeights,
     DecisionOptions,
     EnterpriseFinancials,
+    MemoryArchitecture,
     Recommendation,
     RecommendRequest,
     Scenario,
@@ -33,6 +34,7 @@ from ai_tco_dss.domain.errors import (
     UnknownIdentifierError,
     WorkloadFileError,
 )
+from ai_tco_dss.domain.fleet import FleetPlanRequest, FleetPlanResult
 from ai_tco_dss.services.audit_export import (
     AuditRequest,
     AuditResult,
@@ -40,6 +42,7 @@ from ai_tco_dss.services.audit_export import (
     candidate_audit,
     csv_zip,
 )
+from ai_tco_dss.services.scenario_service import MODELED_MAC_ID, modeled_memory_hardware
 from ai_tco_dss.services.tco_accounting import TcoResponse, explain_tco
 
 logger = logging.getLogger(__name__)
@@ -55,10 +58,20 @@ class Health(Contract):
     status: str = "ok"
 
 
+class SimulationHardware(Contract):
+    id: str
+    label: str
+    unit: str
+    node_counts: tuple[int, ...]
+    has_mac_tuning: bool
+    memory_only: bool
+
+
 class SimulationOptions(Contract):
     open_model_ids: tuple[str, ...]
     node_counts: tuple[tuple[str, tuple[int, ...]], ...]
     preset_weights: tuple[tuple[str, CriterionWeights], ...]
+    hardware: tuple[SimulationHardware, ...]
 
 
 app = FastAPI(
@@ -135,16 +148,44 @@ def default_scenario() -> Scenario:
 @app.get("/api/v1/options", response_model=SimulationOptions)
 def options() -> SimulationOptions:
     catalog = get_default_repository().catalog()
+    modeled_mac = modeled_memory_hardware(catalog)
+    hardware = (*catalog.hardware, modeled_mac) if modeled_mac else catalog.hardware
     return SimulationOptions(
         open_model_ids=tuple(m.id for m in catalog.models if m.type == "open-weights"),
-        node_counts=tuple((h.id, h.valid_node_counts.value) for h in catalog.hardware),
+        node_counts=tuple((h.id, h.simulation_node_counts) for h in catalog.hardware),
         preset_weights=tuple((p.id, p.weights) for p in catalog.presets),
+        hardware=tuple(
+            SimulationHardware(
+                id=h.id,
+                label=h.name,
+                unit=(
+                    "Macs"
+                    if h.memory_architecture == MemoryArchitecture.APPLE_UNIFIED
+                    else "GPUs"
+                    if h.memory_architecture == MemoryArchitecture.DISCRETE
+                    and not (h.shared_host_device_memory and h.shared_host_device_memory.value)
+                    else "Systems"
+                ),
+                node_counts=h.simulation_node_counts,
+                has_mac_tuning=(
+                    h.memory_architecture == MemoryArchitecture.APPLE_UNIFIED
+                    and h.tuned_max_usable_memory_gb is not None
+                ),
+                memory_only=h.id == MODELED_MAC_ID,
+            )
+            for h in hardware
+        ),
     )
 
 
 @app.post("/api/v1/size", response_model=SizeResult)
 def size(request: SizeRequest) -> SizeResult:
     return services.size(request)
+
+
+@app.post("/api/v1/fleet", response_model=FleetPlanResult)
+def fleet(request: FleetPlanRequest) -> FleetPlanResult:
+    return services.plan_enterprise_fleet(request)
 
 
 @app.post("/api/v1/scenario/validate", response_model=Scenario)

@@ -45,6 +45,65 @@ for (const width of [1280, 1440, 768, 390]) for (const theme of ['light', 'dark'
   });
 }
 
+test('Executive metric icons show temporary explanations and hide the workload details by default', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
+  await expect(page.getByTestId('ranking-result')).toBeVisible();
+
+  for (const [label, explanation] of [
+    ['Provisional modeled candidate', 'configured planning filters'],
+    ['Break-even horizon', 'cumulative cost'],
+    ['Monthly staffing savings', 'monthly personnel cost'],
+    ['Performance estimates', 'Time to first token'],
+    ['Modeled monthly token load', 'estimated monthly output capacity'],
+  ]) {
+    const name = `About ${label}`;
+    const dialog = page.getByRole('dialog', { name });
+    await page.getByRole('button', { name }).hover();
+    await expect(dialog).toContainText(explanation);
+    await page.mouse.move(1, 1);
+    await expect(dialog).toBeHidden();
+  }
+
+  const info = page.getByRole('button', { name: 'Workload and evidence assumptions' });
+  const dialog = page.getByRole('dialog', { name: 'Workload and evidence assumptions' });
+  await expect(page.getByText('Workload assumptions', { exact: true })).toBeHidden();
+  await info.hover();
+  await expect(dialog).toContainText('25 employees');
+  await expect(dialog).toContainText('Deployment, overlap & arrival assumptions');
+  await dialog.hover();
+  await expect(dialog).toBeVisible();
+  await page.mouse.move(1, 1);
+  await expect(dialog).toBeHidden();
+
+  await info.focus();
+  await info.press('Enter');
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(info).toBeFocused();
+});
+
+test.describe('Executive metrics on touch screens', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test('the info icon opens on tap and dismisses outside the popup', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Apply scenario', exact: true }).tap();
+    await expect(page.getByTestId('ranking-result')).toBeVisible();
+    await page.getByRole('button', { name: 'Workload and evidence assumptions' }).tap();
+    const dialog = page.getByRole('dialog', { name: 'Workload and evidence assumptions' });
+    await expect(dialog).toBeVisible();
+    const bounds = (await dialog.boundingBox())!;
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
+    expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(844);
+    await page.touchscreen.tap(1, 1);
+    await expect(dialog).toBeHidden();
+  });
+});
+
 test('Task 11 34.5/6/7 missing, empty, loading and error KPI semantics', async ({ page }) => {
   await page.route('**/api/v1/evaluate', async route => {
     const response = await route.fetch(); const data = await response.json();

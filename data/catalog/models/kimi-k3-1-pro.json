@@ -3,7 +3,7 @@
   "name": "Kimi K3.1 Pro",
   "family": "Kimi",
   "type": "open-weights",
-  "license_type": "MIT",
+  "license_type": "Kimi K3.1-Pro License",
   "architecture": "moe",
   "attention_mechanism": "multi-head-latent",
   "total_parameters_billions": {"value": 2800, "source_id": "HF-KIMI-K3-1-PRO", "tier": "official", "accessed": "2026-11-07"},

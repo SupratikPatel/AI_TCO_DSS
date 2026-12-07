@@ -17,15 +17,16 @@ def comparison():
     return recommend(RecommendRequest(scenario=scenario), repo=get_default_repository())
 
 
-def test_a1_saved_spark_diagnostic_is_preserved_with_workload(comparison):
+def test_saved_spark_formula_respects_declared_peak(comparison):
     top = comparison.ranked[0].evaluation
     assert top.hardware_id == "dgx-spark-128gb" and top.precision == "INT2"
-    assert top.utilization == pytest.approx(0.3710598, rel=1e-5)
+    assert top.utilization == pytest.approx(0.654467675)
     assert top.workload.monthly_output_demand == 82_500_000
     assert top.workload.t_in_hat == 48_000
     assert top.tco.aggregate_tps.origin.origin == "formula"
+    assert top.tco.capacity_tokens_month == pytest.approx(126_056_645.878)
     assert top.tco.output_demand_tokens_month == 82_500_000
-    assert top.tco.capacity_formula_streams == 10
+    assert top.tco.capacity_formula_streams == 5
 
 
 def test_a2_a3_model_quality_does_not_validate_quantized_service(comparison):

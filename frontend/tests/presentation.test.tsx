@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Schema, SizeResult, TcoProjection } from '../src/api/client';
+import type { Schema, TcoProjection } from '../src/api/client';
 import { KpiRibbon } from '../src/components/KpiRibbon';
-import { availableSeries, memoryChart, tcoChart } from '../src/lib/charts';
+import { availableSeries, tcoChart } from '../src/lib/charts';
 import { money } from '../src/lib/format';
 
 afterEach(cleanup);
@@ -53,6 +53,8 @@ describe('12.5, 34.1-7, 43.6 shared executive presentation', () => {
     c.sizing = { max_concurrent_users: 10 } as Schema['SizingResult'];
     render(<KpiRibbon data={data} loading={false} currency="USD" fx={1} onRejected={() => {}} />);
     expect(screen.getByText('37.1%')).toBeTruthy();
+    expect(screen.queryByLabelText('Workload assumptions')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Workload and evidence assumptions' }));
     expect(screen.getByLabelText('Workload assumptions').textContent).toContain('25 employees');
     expect(screen.getByLabelText('Workload assumptions').textContent).toContain('5 peak simultaneous requests');
     expect(screen.getByLabelText('Workload assumptions').textContent).toContain('8 retained agents fleet-wide');
@@ -112,15 +114,5 @@ describe('35.4, 37.1/4, 43.3/6 typed chart semantics', () => {
   it('has a no-data annotation for missing timelines', () => {
     const chart = tcoChart({ ...projection, timeline: null }, 'USD', 1, false);
     expect(chart.data).toEqual([]); expect(chart.layout.annotations?.[0].text).toBe('No data available');
-  });
-  it('shows ordered memory segments, both capacity lines, agreement and eviction hatch', () => {
-    const data = { sizing: { memory_breakdown: [['runtime_overhead', 2], ['weights', 3], ['os_reserved', 4], ['agent_state_parked', 5], ['kv_cache_active', 6]], usable_memory_gb: 12, usable_system_ram_gb: 32, context_eviction_risk: true, token_agreement_rate: .956 }, aa_index_v5: null } as unknown as SizeResult;
-    const chart = memoryChart(data, true);
-    expect(chart.data.map(t => t.name)).toEqual(['weights', 'kv cache active', 'agent state parked', 'os reserved', 'runtime overhead']);
-    expect(chart.data[0]).toHaveProperty('marker.pattern.shape', '/');
-    expect(chart.layout.shapes).toHaveLength(2);
-    expect(chart.layout.xaxis?.range?.[1]).toBeGreaterThan(32);
-    expect(chart.layout.annotations?.map(a => a.text).join(' ')).toContain('AA v5 n/a · agreement 95.6%');
-    expect(chart.layout.annotations?.some(a => a.text === 'EVICTION RISK')).toBe(true);
   });
 });

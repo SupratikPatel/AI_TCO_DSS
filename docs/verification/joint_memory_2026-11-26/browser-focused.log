@@ -1,0 +1,41 @@
+[WebServer] INFO:     Started server process [20988]
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+
+Running 15 tests using 1 worker
+
+(node:21104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/15] frontend\tests\joint-memory.spec.ts:3:1 › Spark joint memory affects admission and shows the shared pool breakdown
+  1) frontend\tests\joint-memory.spec.ts:3:1 › Spark joint memory affects admission and shows the shared pool breakdown 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByLabel('Joint memory estimate')
+    Expected substring: "Exceeds the declared memory budget"
+    Error: strict mode violation: getByLabel('Joint memory estimate') resolved to 2 elements:
+        1) <section class="notice" aria-label="Joint memory estimate">…</section> aka getByTestId('tco-result').getByLabel('Joint memory estimate')
+        2) <section class="notice warning" aria-label="Joint memory estimate">…</section> aka getByRole('region', { name: 'Joint memory estimate' })
+
+    Call log:
+      - Expect "toContainText" getByLabel('Joint memory estimate') with timeout 5000ms
+      - waiting for getByLabel('Joint memory estimate')
+
+
+      24 |   await page.getByRole('button', { name: 'Run memory simulation' }).click();
+      25 |   const summary = page.getByLabel('Joint memory estimate');
+    > 26 |   await expect(summary).toContainText('Exceeds the declared memory budget');
+         |                         ^
+      27 |   await expect(summary).toContainText('138.77 GB required / 115.2 GB available');
+      28 |   await expect(summary).toContainText('KV for 3 parked sessions');
+      29 |
+        at C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\joint-memory.spec.ts:26:25
+
+    Error Context: ..\..\..\Users\supra\AppData\Local\Temp\phase5-browser-h1402pxp\artifacts\joint-memory-Spark-joint-m-aa85b-s-the-shared-pool-breakdown\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────

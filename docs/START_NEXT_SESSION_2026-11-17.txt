@@ -1,5 +1,6 @@
 Resume work in C:\TUM\Thesis\AI_TCO_DSS.
-Read progress.md first, then docs/REMODELING_PHASE3_2026-11-17.md,
+Read progress.md first, then docs/REMODELING_PHASE4_2026-11-17.md,
+docs/REMODELING_PHASE3_2026-11-17.md,
 docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md,
 docs/REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md and docs/UNFINISHED_TASKS.md.
 Read CLAUDE.md, .kiro/specs/ai-tco-dss-mvp/requirements.md,
@@ -9,8 +10,12 @@ Milestone A phases 1-2 are complete; phase 3 workload/deployment semantics is no
 implemented and verified, engine/result 0.1.6, scenario schema 2. Reuse its proof:
 906 Python passes / 13 skips / 3 historical xfails; 34 component tests; browser
 coverage 74 other cases + 12 final no-update visual checks (86 cases total).
-Continue phase 4 exact artifact/task identity in bounded increments. Do not repeat
-completed work or broaden calibration/fleet claims from passing software checks.
+Engine/result 0.1.7 adds explicit local artifact and task protocol matching.
+Scenario schema remains 2. Read the phase 4 continuation for the regression proof,
+current boundary and Surogate 8x RTX 5090 case. Continue only the unfinished phase 4
+work: sourced pack profiles, footprint/runtime/KV and versioned API endpoint
+identity. Reuse archived evidence. The Surogate run is a short-context loaded
+case study for phases 5-6, with the loaded pack revision and task quality unresolved.
 Preserve schema-2 migration: old unversioned imports keep legacy-catalog behavior;
 explicit shared-server prices one selected deployment independently of cost model.
 Dedicated-per-employee and complete-replica-fleet intent round-trips, but calculations
@@ -33,8 +38,9 @@ Reuse plan_fleet/cost_fleet. Mac purchase options remain M5 only.
 No hardware rental, paid inference or model-weight download. No benchmark machine.
 Preserve staging, archives, failed/interrupted logs, unknowns and unrelated files.
 Never commit/push, unstage prior work, rewrite history/evidence or print/test secrets.
-The old 5173/8000 development session was preserved; inspect listeners and restart
-its backend before expecting the new contract. Isolated browser servers use 8011.
+The 2026-11-22 session found no development listeners on 5173/8000. Reinspect before
+starting servers. A newly started backend is needed to serve the updated contract.
+Isolated browser verification uses 8011.
 Update continuity/correction records after implemented changes and affected checks.
 No not-started task remains in original MVP Tasks 1-13; U-02 through U-08 remain open.
 Completed priority in this session (reuse its saved outcome):

@@ -7,6 +7,11 @@
 
 ## 1. The Artificial Analysis v5 Intelligence Staircase (16GB to 1TB+ Rungs)
 
+The 8–16 GB tier is a research candidate for smaller artifact-specific
+deployments. Inkling's published AA v5 score of 20.1 belongs to the publisher
+evaluation. Its transfer to smaller local packs, and a Bonsai AA v5 score,
+remain unknown. See the candidate notes in sections 2 and 3.
+
 Doubling memory does not linearly buy a smarter model. The seed catalog classifies every memory tier into either an **Intelligence Leap Rung** or a **Bits, Context & Concurrency Rung**:
 
 | Memory Rung | Top Model Unlocked | AA v5 Score (Opus 5.5 = `58.4`) | Rung Classification & What It Actually Buys | Key Hardware & OS Trap Notes |
@@ -23,6 +28,11 @@ Doubling memory does not linearly buy a smarter model. The seed catalog classifi
 ---
 
 ## 2. Calibrated 2026 Hardware Seed Catalog
+
+The used RTX 3080 10 GB and RTX 3060 12 GB are hardware leads
+(`rtx-3080-10gb-used` and `rtx-3060-12gb-used`). Their reported Bonsai rates
+are specific to the demo setups. Keep catalog throughput, 128K fit, prices
+and loaded-service capacity pending source and run evidence. [YT-23](06_RESEARCH_SOURCES.md)
 
 | ID | Hardware Name | Deployment Mode | Advertised / Usable Memory | Bandwidth | Prefill Speed (32K / 1M) | Power (Idle/Load) | 2026 Price | Software Clock & Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -57,6 +67,11 @@ Doubling memory does not linearly buy a smarter model. The seed catalog classifi
 ---
 
 ## 3. Calibrated 2026 Model Seed Catalog
+
+| Candidate ID | Publisher evidence | Evidence needed for a production seed |
+|---|---|---|
+| `prismml-bonsai-2.5-27b` | Qwen3.8-27B-derived hybrid attention, Apache 2.0, nominal 262K context, 5.93 GB PTQ1_0 at 1.76 bits/weight. SWE-bench Verified 75.6 in the publisher comparison. [YT-23](06_RESEARCH_SOURCES.md) | Exact evaluated pack and runtime linkage, KV and loaded footprint, task counts, and run records for each device and context. |
+| `inkling-2-mini-26b` | Apache 2.0 looped MoE, up to 1M context, 26.4B total, 3.4B active before looping and 5.4B weight activations/token. Publisher checkpoint about 20 GB. AA v5 20.1 and SWE-bench Pro v2 (Hard) 77.9%. [YT-24](06_RESEARCH_SOURCES.md) | Exact smaller packs, footprint and runtime/KV support, evaluation linkage and measured rates. |
 
 ### 3.1 Dense Open-Weights Models
 - **`Gemma 4 12B`:**

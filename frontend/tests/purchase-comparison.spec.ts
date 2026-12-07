@@ -1,0 +1,55 @@
+import { expect, test } from '@playwright/test';
+
+test('compare a cap-excluded GPU purchase with rentals at the applied workload', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Active users', { exact: true }).fill('200');
+  await page.getByLabel('Peak concurrent requests', { exact: true }).fill('35');
+  await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
+  const ranking = page.getByRole('region', { name: 'Scrollable candidate ranking' });
+  await expect(ranking.locator('tbody tr').nth(1)).toContainText('Nebius');
+  const comparison = page.getByRole('region', { name: 'Larger GPU purchase' });
+  await expect(comparison).toContainText('$100,000.00');
+  await expect(comparison).toContainText('$142,912.00');
+  await expect(comparison).toContainText('$402,640.41');
+  await expect(comparison.getByRole('row', { name: /Modeled request slots/ }).getByRole('cell')).toHaveText(['162', '402']);
+  await expect(comparison.getByRole('row', { name: /Estimated output/ }).getByRole('cell')).toHaveText(['1,267.2', '1,267.2']);
+  const recommendation = page.waitForRequest(r => r.url().endsWith('/recommend'));
+  await comparison.getByRole('button', { name: 'Preview higher cap' }).click();
+  const preview = (await recommendation).postDataJSON().scenario;
+  expect(preview.workload.active_users).toBe(200);
+  expect(preview.workload.peak_concurrent_requests).toBe(35);
+  expect(preview.financials.max_capex_budget_usd).toBe(142912);
+  await expect(comparison).toContainText('8 GPUs would rank 2');
+  await expect(ranking.locator('tbody tr').nth(1)).toContainText('Nebius');
+  await page.getByRole('button', { name: 'EUR', exact: true }).click();
+  await expect(comparison).toContainText('€128,000.00');
+  await comparison.getByRole('button', { name: 'Plan separate replicas' }).click();
+  const fleet = page.getByRole('tabpanel', { name: 'Enterprise fleet' });
+  await expect(fleet.getByLabel('Fleet hardware')).toHaveValue('rtx-pro-6000-96gb');
+  await expect(fleet.getByLabel('Fleet model')).toHaveValue('glm-5-3-flash');
+  await expect(fleet.getByLabel('Fleet precision')).toHaveValue('INT2');
+  await expect(fleet.getByLabel('Fleet GPUs per replica')).toHaveValue('4');
+  await page.getByRole('tab', { name: 'Ranking', exact: true }).click();
+  await page.getByLabel('Peak concurrent requests', { exact: true }).fill('5');
+  await expect(comparison).toHaveCount(0);
+});
+
+test('preview respects applied Expert settings and leaves pending edits alone', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Expert', exact: true }).click();
+  await page.getByLabel('Active users', { exact: true }).fill('200');
+  await page.getByLabel('Peak concurrent requests', { exact: true }).fill('35');
+  await page.getByRole('button', { name: 'TOPSIS', exact: true }).click();
+  const evaluated = page.waitForRequest(r => r.url().endsWith('/evaluate'));
+  await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
+  const applied = (await evaluated).postDataJSON().scenario;
+  await page.getByLabel('Active users', { exact: true }).fill('201');
+  const comparison = page.getByRole('region', { name: 'Larger GPU purchase' });
+  const preview = page.waitForResponse(r => r.url().endsWith('/recommend') && r.ok());
+  await comparison.getByRole('button', { name: 'Preview higher cap' }).click();
+  const response = await preview;
+  expect(response.request().postDataJSON().scenario).toEqual({ ...applied, financials: { ...applied.financials, max_capex_budget_usd: 142912 } });
+  await expect(comparison.getByRole('status')).toContainText('would rank');
+  await expect(page.getByLabel('Active users', { exact: true })).toHaveValue('201');
+  await expect(page.getByLabel('CapEx budget (USD)', { exact: true })).toHaveValue('100000');
+});

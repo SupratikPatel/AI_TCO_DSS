@@ -1,5 +1,64 @@
 {
   "$defs": {
+    "ApiEndpointIdentity": {
+      "additionalProperties": false,
+      "description": "Identity of a served model on a specific provider route and service tier.",
+      "properties": {
+        "endpoint_id": {
+          "minLength": 1,
+          "title": "Endpoint Id",
+          "type": "string"
+        },
+        "gateway_type": {
+          "$ref": "#/$defs/GatewayType"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "region": {
+          "minLength": 1,
+          "title": "Region",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "route": {
+          "enum": [
+            "global",
+            "eu-pinned"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "service_tier": {
+          "minLength": 1,
+          "title": "Service Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "provider",
+        "endpoint_id",
+        "revision",
+        "region",
+        "route",
+        "service_tier",
+        "gateway_type"
+      ],
+      "title": "ApiEndpointIdentity",
+      "type": "object"
+    },
     "ArrivalPattern": {
       "additionalProperties": false,
       "description": "Declared load descriptors; monthly demand does not imply any arrival process.",
@@ -67,7 +126,14 @@
           "$ref": "#/$defs/Metric"
         },
         "b_monthly": {
-          "$ref": "#/$defs/Metric"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "baseline_a_eligible": {
           "title": "Baseline A Eligible",
@@ -81,17 +147,43 @@
           "type": "array"
         },
         "c_monthly": {
-          "$ref": "#/$defs/Metric"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "compliance_tax_delta_monthly": {
-          "title": "Compliance Tax Delta Monthly",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Compliance Tax Delta Monthly"
         },
         "currency": {
           "const": "USD",
           "default": "USD",
           "title": "Currency",
           "type": "string"
+        },
+        "pricing_issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pricing Issue"
         },
         "reference_model_id": {
           "title": "Reference Model Id",
@@ -125,6 +217,54 @@
           ],
           "default": null,
           "title": "Accelerator Memory Gb"
+        },
+        "api_endpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApiEndpointIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arrival": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArrivalPattern"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifact_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "artifact_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Revision"
         },
         "cache_state": {
           "anyOf": [
@@ -189,6 +329,19 @@
           "default": null,
           "title": "Nodes"
         },
+        "occupied_context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occupied Context Tokens"
+        },
         "optimized_backend": {
           "anyOf": [
             {
@@ -213,6 +366,19 @@
           ],
           "default": null,
           "title": "Output Tokens"
+        },
+        "pack_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pack Revision"
         },
         "prompt_cache_hit_rate": {
           "anyOf": [
@@ -253,6 +419,19 @@
           ],
           "default": null,
           "title": "Quantization"
+        },
+        "quantization_pack": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantization Pack"
         },
         "residency": {
           "anyOf": [
@@ -342,6 +521,7 @@
         "decode_tps",
         "prefill_tps",
         "aggregate_tps",
+        "successful_output_tps",
         "ttft_s",
         "aa_index_v5",
         "terminal_bench",
@@ -349,6 +529,173 @@
       ],
       "title": "BenchmarkMetric",
       "type": "string"
+    },
+    "BenchmarkRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "accessed": {
+          "format": "date",
+          "title": "Accessed",
+          "type": "string"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkConditions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "configured_context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Configured Context Tokens"
+        },
+        "context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Tokens"
+        },
+        "engine": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine"
+        },
+        "hardware_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hardware Id"
+        },
+        "loaded_service": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadedServiceRun"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "metric": {
+          "$ref": "#/$defs/BenchmarkMetric"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PrecisionFormat"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "prompt_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Tokens"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "task_evaluation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskEvaluation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tier": {
+          "$ref": "#/$defs/SourceTier"
+        },
+        "uncertainty_reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainty Reasons",
+          "type": "array"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric",
+        "value",
+        "model_id",
+        "source_id",
+        "tier",
+        "accessed"
+      ],
+      "title": "BenchmarkRecord",
+      "type": "object"
     },
     "CandidateEvaluation": {
       "additionalProperties": false,
@@ -373,6 +720,28 @@
           "title": "Archetype",
           "type": "string"
         },
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sourced_LocalArtifactProfile_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifact_task_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "candidate_id": {
           "title": "Candidate Id",
           "type": "string"
@@ -390,8 +759,15 @@
           "type": "array"
         },
         "cost_60m": {
-          "title": "Cost 60M",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost 60M"
         },
         "eu_compliant": {
           "title": "Eu Compliant",
@@ -450,8 +826,15 @@
           "title": "Model Max Context Tokens"
         },
         "monthly_cost": {
-          "title": "Monthly Cost",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Monthly Cost"
         },
         "nodes": {
           "anyOf": [
@@ -714,6 +1097,32 @@
     "DecisionOptions": {
       "additionalProperties": false,
       "properties": {
+        "api_benchmark_conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkConditions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_rtx_pro_6000_gpus": {
+          "anyOf": [
+            {
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Opt-in search limit for modeled sharded RTX PRO 6000 purchases",
+          "title": "Max Rtx Pro 6000 Gpus"
+        },
         "method": {
           "$ref": "#/$defs/RankingMethod",
           "default": "saw"
@@ -804,6 +1213,277 @@
       ],
       "title": "ElectricityTariffTier",
       "type": "string"
+    },
+    "EngineParameters": {
+      "additionalProperties": false,
+      "description": "Engine tunables; defaults live in `ai_tco_dss.settings` (design D-05).",
+      "properties": {
+        "aa_ratio_default": {
+          "exclusiveMinimum": 0.0,
+          "title": "Aa Ratio Default",
+          "type": "number"
+        },
+        "alpha_scaling": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/InterconnectType"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Alpha Scaling",
+          "type": "array"
+        },
+        "batch_streams_cap_per_node": {
+          "minimum": 1,
+          "title": "Batch Streams Cap Per Node",
+          "type": "integer"
+        },
+        "batching_contention": {
+          "minimum": 0.0,
+          "title": "Batching Contention",
+          "type": "number"
+        },
+        "calibration_tolerance_pct": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/BenchmarkMetric"
+              },
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Calibration Tolerance Pct",
+          "type": "array"
+        },
+        "claude_tokenizer_inflation": {
+          "minimum": 1.0,
+          "title": "Claude Tokenizer Inflation",
+          "type": "number"
+        },
+        "context_match_tolerance": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Context Match Tolerance",
+          "type": "number"
+        },
+        "delta_ctx_breakpoints": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Delta Ctx Breakpoints",
+          "type": "array"
+        },
+        "eta_dense": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Eta Dense",
+          "type": "number"
+        },
+        "eta_moe": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "title": "Eta Moe",
+          "type": "number"
+        },
+        "eviction_compute_price_per_1m_usd": {
+          "minimum": 0.0,
+          "title": "Eviction Compute Price Per 1M Usd",
+          "type": "number"
+        },
+        "eviction_events_per_month": {
+          "minimum": 0.0,
+          "title": "Eviction Events Per Month",
+          "type": "number"
+        },
+        "gamma_spec": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/SpeculativeMode"
+              },
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Gamma Spec",
+          "type": "array"
+        },
+        "hours_per_month": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 744.0,
+          "title": "Hours Per Month",
+          "type": "number"
+        },
+        "idle_warning_threshold": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Idle Warning Threshold",
+          "type": "number"
+        },
+        "mcp_prune_ratio": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Mcp Prune Ratio",
+          "type": "number"
+        },
+        "mega_session_slope": {
+          "minimum": 0.0,
+          "title": "Mega Session Slope",
+          "type": "number"
+        },
+        "mla_kv_bytes_per_token": {
+          "exclusiveMinimum": 0.0,
+          "title": "Mla Kv Bytes Per Token",
+          "type": "number"
+        },
+        "phi_format": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/RuntimeFormat"
+              },
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Phi Format",
+          "type": "array"
+        },
+        "risk_api_lockin": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Risk Api Lockin",
+          "type": "number"
+        },
+        "risk_missing_agreement": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Risk Missing Agreement",
+          "type": "number"
+        },
+        "risk_rental_lifecycle": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Risk Rental Lifecycle",
+          "type": "number"
+        },
+        "risk_support_years_cap": {
+          "exclusiveMinimum": 0.0,
+          "title": "Risk Support Years Cap",
+          "type": "number"
+        },
+        "risk_weight_fidelity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Risk Weight Fidelity",
+          "type": "number"
+        },
+        "risk_weight_support": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Risk Weight Support",
+          "type": "number"
+        },
+        "thinking_multipliers": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/ThinkingEffortPreset"
+              },
+              {
+                "minimum": 1.0,
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Thinking Multipliers",
+          "type": "array"
+        },
+        "utilization_threshold": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Utilization Threshold",
+          "type": "number"
+        },
+        "weight_overhead_factor": {
+          "minimum": 1.0,
+          "title": "Weight Overhead Factor",
+          "type": "number"
+        }
+      },
+      "required": [
+        "context_match_tolerance",
+        "eta_dense",
+        "eta_moe",
+        "gamma_spec",
+        "delta_ctx_breakpoints",
+        "alpha_scaling",
+        "weight_overhead_factor",
+        "mla_kv_bytes_per_token",
+        "phi_format",
+        "mcp_prune_ratio",
+        "thinking_multipliers",
+        "claude_tokenizer_inflation",
+        "mega_session_slope",
+        "batch_streams_cap_per_node",
+        "batching_contention",
+        "hours_per_month",
+        "utilization_threshold",
+        "idle_warning_threshold",
+        "risk_weight_support",
+        "risk_weight_fidelity",
+        "risk_support_years_cap",
+        "risk_rental_lifecycle",
+        "risk_api_lockin",
+        "risk_missing_agreement",
+        "aa_ratio_default",
+        "calibration_tolerance_pct",
+        "eviction_events_per_month",
+        "eviction_compute_price_per_1m_usd"
+      ],
+      "title": "EngineParameters",
+      "type": "object"
     },
     "EnterpriseFinancials": {
       "additionalProperties": false,
@@ -990,6 +1670,770 @@
       "title": "FilterFailure",
       "type": "object"
     },
+    "FleetBudgetCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "limit_usd": {
+          "title": "Limit Usd",
+          "type": "number"
+        },
+        "period": {
+          "enum": [
+            "one_time",
+            "60_months"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "exceeded",
+            "within_budget",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "period",
+        "limit_usd",
+        "status"
+      ],
+      "title": "FleetBudgetCheck",
+      "type": "object"
+    },
+    "FleetCostComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "total_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Usd"
+        },
+        "unit_cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "quantity",
+        "unit_cost",
+        "total_usd"
+      ],
+      "title": "FleetCostComponent",
+      "type": "object"
+    },
+    "FleetCostResult": {
+      "additionalProperties": false,
+      "properties": {
+        "components": {
+          "items": {
+            "$ref": "#/$defs/FleetCostComponent"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "cost_60m_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost 60M Usd"
+        },
+        "limitation": {
+          "title": "Limitation",
+          "type": "string"
+        },
+        "monthly_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Monthly Usd"
+        },
+        "one_time_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "One Time Usd"
+        },
+        "unresolved": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "components",
+        "one_time_usd",
+        "monthly_usd",
+        "cost_60m_usd",
+        "unresolved",
+        "limitation"
+      ],
+      "title": "FleetCostResult",
+      "type": "object"
+    },
+    "FleetDeployment": {
+      "additionalProperties": false,
+      "description": "Caller-selected complete replicas for accounting; no placement/SLA verdict.",
+      "properties": {
+        "active_replicas": {
+          "minimum": 0,
+          "title": "Active Replicas",
+          "type": "integer"
+        },
+        "employee_seats": {
+          "minimum": 0,
+          "title": "Employee Seats",
+          "type": "integer"
+        },
+        "gpus_per_replica": {
+          "minimum": 1,
+          "title": "Gpus Per Replica",
+          "type": "integer"
+        },
+        "spare_replicas": {
+          "minimum": 0,
+          "title": "Spare Replicas",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "active_replicas",
+        "spare_replicas",
+        "gpus_per_replica",
+        "employee_seats"
+      ],
+      "title": "FleetDeployment",
+      "type": "object"
+    },
+    "FleetMemoryComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "hardware": {
+          "$ref": "#/$defs/HardwareMemoryAlternative"
+        },
+        "maximum_request_slots": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum Request Slots"
+        },
+        "minimum_replicas_for_peak": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum Replicas For Peak"
+        }
+      },
+      "required": [
+        "hardware",
+        "maximum_request_slots",
+        "minimum_replicas_for_peak"
+      ],
+      "title": "FleetMemoryComparison",
+      "type": "object"
+    },
+    "FleetOption": {
+      "additionalProperties": false,
+      "properties": {
+        "blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blockers",
+          "type": "array"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "hardware_id": {
+          "title": "Hardware Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "nodes": {
+          "title": "Nodes",
+          "type": "integer"
+        },
+        "plan": {
+          "$ref": "#/$defs/FleetPlanResult"
+        },
+        "precision": {
+          "$ref": "#/$defs/PrecisionFormat"
+        },
+        "status": {
+          "enum": [
+            "budget_exceeded",
+            "insufficient_capacity",
+            "provisional"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "label",
+        "hardware_id",
+        "model_id",
+        "nodes",
+        "precision",
+        "plan",
+        "status",
+        "blockers"
+      ],
+      "title": "FleetOption",
+      "type": "object"
+    },
+    "FleetOutputEstimate": {
+      "additionalProperties": false,
+      "description": "Conditional output capacity from the batching formula at a fixed global peak.",
+      "properties": {
+        "evaluated_active_replicas": {
+          "minimum": 1,
+          "title": "Evaluated Active Replicas",
+          "type": "integer"
+        },
+        "fleet_output_tps": {
+          "minimum": 0,
+          "title": "Fleet Output Tps",
+          "type": "number"
+        },
+        "meets_monthly_demand": {
+          "title": "Meets Monthly Demand",
+          "type": "boolean"
+        },
+        "minimum_active_replicas": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum Active Replicas"
+        },
+        "peak_limited_max_output_tps": {
+          "minimum": 0,
+          "title": "Peak Limited Max Output Tps",
+          "type": "number"
+        },
+        "requests_per_replica_ceil": {
+          "minimum": 0,
+          "title": "Requests Per Replica Ceil",
+          "type": "integer"
+        },
+        "requests_per_replica_floor": {
+          "minimum": 0,
+          "title": "Requests Per Replica Floor",
+          "type": "integer"
+        },
+        "single_replica_output_tps": {
+          "minimum": 0,
+          "title": "Single Replica Output Tps",
+          "type": "number"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "minimum_active_replicas",
+        "evaluated_active_replicas",
+        "requests_per_replica_floor",
+        "requests_per_replica_ceil",
+        "single_replica_output_tps",
+        "fleet_output_tps",
+        "peak_limited_max_output_tps",
+        "meets_monthly_demand",
+        "source_ids"
+      ],
+      "title": "FleetOutputEstimate",
+      "type": "object"
+    },
+    "FleetOutputObservation": {
+      "additionalProperties": false,
+      "description": "Monthly output check at a single measured operating point under ideal balance.",
+      "properties": {
+        "active_replicas": {
+          "minimum": 1,
+          "title": "Active Replicas",
+          "type": "integer"
+        },
+        "meets_monthly_demand": {
+          "title": "Meets Monthly Demand",
+          "type": "boolean"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "successful_output_tps_per_replica": {
+          "minimum": 0,
+          "title": "Successful Output Tps Per Replica",
+          "type": "number"
+        }
+      },
+      "required": [
+        "active_replicas",
+        "successful_output_tps_per_replica",
+        "source_id",
+        "run_id",
+        "meets_monthly_demand"
+      ],
+      "title": "FleetOutputObservation",
+      "type": "object"
+    },
+    "FleetPlanResult": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_checks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FleetBudgetCheck"
+          },
+          "title": "Budget Checks",
+          "type": "array"
+        },
+        "catalog_hardware_subtotal_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Hardware Subtotal Usd"
+        },
+        "catalog_hardware_unit_price": {
+          "$ref": "#/$defs/Money"
+        },
+        "cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FleetCostResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "deployment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FleetDeployment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "deployment_gpu_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deployment Gpu Count"
+        },
+        "employee_seats": {
+          "title": "Employee Seats",
+          "type": "integer"
+        },
+        "ideal_peak_requests_per_active_replica": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ideal Peak Requests Per Active Replica"
+        },
+        "known_60_month_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known 60 Month Usd"
+        },
+        "known_monthly_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Monthly Usd"
+        },
+        "known_one_time_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known One Time Usd"
+        },
+        "kv_gb_per_request": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kv Gb Per Request"
+        },
+        "kv_pool_gb": {
+          "title": "Kv Pool Gb",
+          "type": "number"
+        },
+        "memory_comparison": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FleetMemoryComparison"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "modeled_output": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FleetOutputEstimate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "output_at_selected_count": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FleetOutputObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "planning_active_replicas": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Active Replicas"
+        },
+        "replica_issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replica Issue"
+        },
+        "sizing": {
+          "$ref": "#/$defs/FleetSizingResult"
+        },
+        "sizing_input": {
+          "$ref": "#/$defs/FleetSizingInput"
+        },
+        "usable_memory_gb": {
+          "title": "Usable Memory Gb",
+          "type": "number"
+        },
+        "weights_gb": {
+          "title": "Weights Gb",
+          "type": "number"
+        },
+        "workload": {
+          "$ref": "#/$defs/WorkloadResult"
+        }
+      },
+      "required": [
+        "employee_seats",
+        "workload",
+        "sizing_input",
+        "sizing",
+        "ideal_peak_requests_per_active_replica",
+        "usable_memory_gb",
+        "weights_gb",
+        "kv_pool_gb",
+        "kv_gb_per_request",
+        "replica_issue",
+        "catalog_hardware_unit_price"
+      ],
+      "title": "FleetPlanResult",
+      "type": "object"
+    },
+    "FleetSizingInput": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "$ref": "#/$defs/ReplicaCapacity"
+        },
+        "peak_concurrent_requests": {
+          "minimum": 0,
+          "title": "Peak Concurrent Requests",
+          "type": "integer"
+        },
+        "required_output_tps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required Output Tps"
+        },
+        "retained_sessions": {
+          "minimum": 0,
+          "title": "Retained Sessions",
+          "type": "integer"
+        },
+        "spare_replicas": {
+          "minimum": 0,
+          "title": "Spare Replicas",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "capacity",
+        "peak_concurrent_requests",
+        "retained_sessions",
+        "spare_replicas"
+      ],
+      "title": "FleetSizingInput",
+      "type": "object"
+    },
+    "FleetSizingResult": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity_basis": {
+          "title": "Capacity Basis",
+          "type": "string"
+        },
+        "impossible": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Impossible",
+          "type": "array"
+        },
+        "limitation": {
+          "title": "Limitation",
+          "type": "string"
+        },
+        "minimum_active_replicas_lower_bound": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum Active Replicas Lower Bound"
+        },
+        "replicas_for_output": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replicas For Output"
+        },
+        "replicas_for_peak": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replicas For Peak"
+        },
+        "replicas_for_retention": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replicas For Retention"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "total_gpus_lower_bound": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Gpus Lower Bound"
+        },
+        "total_replicas_lower_bound": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Replicas Lower Bound"
+        },
+        "unresolved": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "required": [
+        "replicas_for_peak",
+        "replicas_for_retention",
+        "replicas_for_output",
+        "minimum_active_replicas_lower_bound",
+        "total_replicas_lower_bound",
+        "total_gpus_lower_bound",
+        "unresolved",
+        "impossible",
+        "capacity_basis",
+        "source_ids",
+        "limitation"
+      ],
+      "title": "FleetSizingResult",
+      "type": "object"
+    },
     "FormulaTrace": {
       "additionalProperties": false,
       "description": "Symbolic and substituted formula for the audit drawer (Req 36.1).",
@@ -1033,6 +2477,40 @@
       "title": "GatewayType",
       "type": "string"
     },
+    "HardwareMemoryAlternative": {
+      "additionalProperties": false,
+      "description": "An evidenced memory configuration for a physical upper-bound comparison.",
+      "properties": {
+        "advertised_memory_gb": {
+          "$ref": "#/$defs/Sourced_float_"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "product_url": {
+          "pattern": "^https://",
+          "title": "Product Url",
+          "type": "string"
+        },
+        "purchase_market": {
+          "title": "Purchase Market",
+          "type": "string"
+        },
+        "purchase_offer": {
+          "$ref": "#/$defs/Money"
+        }
+      },
+      "required": [
+        "name",
+        "advertised_memory_gb",
+        "purchase_offer",
+        "purchase_market",
+        "product_url"
+      ],
+      "title": "HardwareMemoryAlternative",
+      "type": "object"
+    },
     "HarnessType": {
       "enum": [
         "claude-code",
@@ -1043,6 +2521,259 @@
       ],
       "title": "HarnessType",
       "type": "string"
+    },
+    "InterconnectType": {
+      "enum": [
+        "NVLink",
+        "RoCE-200Gbps",
+        "PCIe-Gen5",
+        "PCIe-Gen4",
+        "PCIe-Gen3",
+        "Thunderbolt-5-RDMA",
+        "DGX-Ring-Cable",
+        "WiFi-7-Virtual-GPU",
+        "Unified-Single"
+      ],
+      "title": "InterconnectType",
+      "type": "string"
+    },
+    "JointMemoryEstimate": {
+      "additionalProperties": false,
+      "description": "Analytical fit of declared state on a single shared memory pool.",
+      "properties": {
+        "active_kv_gb": {
+          "title": "Active Kv Gb",
+          "type": "number"
+        },
+        "active_requests": {
+          "title": "Active Requests",
+          "type": "integer"
+        },
+        "additional_headroom_gb": {
+          "title": "Additional Headroom Gb",
+          "type": "number"
+        },
+        "available_gb": {
+          "title": "Available Gb",
+          "type": "number"
+        },
+        "fits": {
+          "title": "Fits",
+          "type": "boolean"
+        },
+        "origin": {
+          "$ref": "#/$defs/ValueOrigin"
+        },
+        "parked_kv_gb": {
+          "title": "Parked Kv Gb",
+          "type": "number"
+        },
+        "parked_sessions": {
+          "title": "Parked Sessions",
+          "type": "integer"
+        },
+        "required_gb": {
+          "title": "Required Gb",
+          "type": "number"
+        },
+        "retained_active_overlap": {
+          "title": "Retained Active Overlap",
+          "type": "integer"
+        },
+        "runtime_overhead_gb": {
+          "title": "Runtime Overhead Gb",
+          "type": "number"
+        },
+        "system_reserve_gb": {
+          "title": "System Reserve Gb",
+          "type": "number"
+        },
+        "weights_fit": {
+          "title": "Weights Fit",
+          "type": "boolean"
+        },
+        "weights_gb": {
+          "title": "Weights Gb",
+          "type": "number"
+        },
+        "workspace_gb": {
+          "title": "Workspace Gb",
+          "type": "number"
+        }
+      },
+      "required": [
+        "active_requests",
+        "retained_active_overlap",
+        "parked_sessions",
+        "active_kv_gb",
+        "parked_kv_gb",
+        "workspace_gb",
+        "weights_gb",
+        "runtime_overhead_gb",
+        "system_reserve_gb",
+        "additional_headroom_gb",
+        "available_gb",
+        "required_gb",
+        "weights_fit",
+        "fits",
+        "origin"
+      ],
+      "title": "JointMemoryEstimate",
+      "type": "object"
+    },
+    "JointMemoryPolicy": {
+      "additionalProperties": false,
+      "description": "Declared peak occupancy and state placement for a single shared memory pool.",
+      "properties": {
+        "active_context_tokens": {
+          "description": "Occupied tokens per active request",
+          "minimum": 1,
+          "title": "Active Context Tokens",
+          "type": "integer"
+        },
+        "additional_headroom_gb": {
+          "minimum": 0,
+          "title": "Additional Headroom Gb",
+          "type": "number"
+        },
+        "retained_context_tokens": {
+          "description": "Resident KV tokens per parked session",
+          "minimum": 0,
+          "title": "Retained Context Tokens",
+          "type": "integer"
+        },
+        "workspace_placement": {
+          "enum": [
+            "shared-pool",
+            "external"
+          ],
+          "title": "Workspace Placement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "active_context_tokens",
+        "retained_context_tokens",
+        "workspace_placement",
+        "additional_headroom_gb"
+      ],
+      "title": "JointMemoryPolicy",
+      "type": "object"
+    },
+    "LoadedServiceRun": {
+      "additionalProperties": false,
+      "description": "One drained run, with client TTFT for successful requests and terminal outcomes.",
+      "properties": {
+        "attempt_count": {
+          "minimum": 1,
+          "title": "Attempt Count",
+          "type": "integer"
+        },
+        "completion_count": {
+          "minimum": 0,
+          "title": "Completion Count",
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "error_count": {
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "median_decode_tps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median Decode Tps"
+        },
+        "p95_ttft_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P95 Ttft S"
+        },
+        "run_id": {
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "successful_output_tokens": {
+          "minimum": 0,
+          "title": "Successful Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "run_id",
+        "duration_seconds",
+        "successful_output_tokens",
+        "attempt_count",
+        "completion_count",
+        "error_count"
+      ],
+      "title": "LoadedServiceRun",
+      "type": "object"
+    },
+    "LocalArtifactProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "artifact_revision": {
+          "minLength": 1,
+          "title": "Artifact Revision",
+          "type": "string"
+        },
+        "model_revision": {
+          "minLength": 1,
+          "title": "Model Revision",
+          "type": "string"
+        },
+        "pack_revision": {
+          "minLength": 1,
+          "title": "Pack Revision",
+          "type": "string"
+        },
+        "precision": {
+          "$ref": "#/$defs/PrecisionFormat"
+        },
+        "quantization_pack": {
+          "minLength": 1,
+          "title": "Quantization Pack",
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision",
+        "model_revision",
+        "artifact_id",
+        "artifact_revision",
+        "quantization_pack",
+        "pack_revision"
+      ],
+      "title": "LocalArtifactProfile",
+      "type": "object"
     },
     "Metric": {
       "additionalProperties": false,
@@ -1068,6 +2799,83 @@
       "title": "Metric",
       "type": "object"
     },
+    "Money": {
+      "additionalProperties": false,
+      "description": "A non-negative monetary amount; EUR amounts are converted to USD by the repository.",
+      "properties": {
+        "accessed": {
+          "format": "date",
+          "title": "Accessed",
+          "type": "string"
+        },
+        "currency": {
+          "enum": [
+            "EUR",
+            "USD"
+          ],
+          "title": "Currency",
+          "type": "string"
+        },
+        "fx_source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fx Source Id"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "original_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Value"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "tier": {
+          "$ref": "#/$defs/SourceTier"
+        },
+        "value": {
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "source_id",
+        "tier",
+        "accessed",
+        "currency"
+      ],
+      "title": "Money",
+      "type": "object"
+    },
     "MonthlyTcoPoint": {
       "additionalProperties": false,
       "properties": {
@@ -1076,12 +2884,26 @@
           "type": "number"
         },
         "baseline_b_global_api_cumulative": {
-          "title": "Baseline B Global Api Cumulative",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline B Global Api Cumulative"
         },
         "baseline_c_eu_sovereign_api_cumulative": {
-          "title": "Baseline C Eu Sovereign Api Cumulative",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline C Eu Sovereign Api Cumulative"
         },
         "baseline_d_openrouter_value_cumulative": {
           "anyOf": [
@@ -1099,8 +2921,15 @@
           "type": "number"
         },
         "hybrid_split_cumulative": {
-          "title": "Hybrid Split Cumulative",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hybrid Split Cumulative"
         },
         "month": {
           "maximum": 60,
@@ -1148,6 +2977,17 @@
               "type": "null"
             }
           ]
+        },
+        "loaded_service": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "prefill_1m_minutes": {
           "anyOf": [
@@ -1232,8 +3072,53 @@
     "QualityScore": {
       "additionalProperties": false,
       "properties": {
+        "artifact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "artifact_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Revision"
+        },
         "benchmark": {
           "$ref": "#/$defs/BenchmarkMetric"
+        },
+        "evaluation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluation Id"
+        },
+        "evidence_scope": {
+          "default": "model_reference",
+          "enum": [
+            "model_reference",
+            "exact_artifact_task"
+          ],
+          "title": "Evidence Scope",
+          "type": "string"
         },
         "fallback_note": {
           "anyOf": [
@@ -1386,6 +3271,27 @@
           ],
           "title": "Explanation"
         },
+        "fleet_blockers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Fleet Blockers",
+          "type": "array"
+        },
+        "fleet_evaluated": {
+          "default": false,
+          "title": "Fleet Evaluated",
+          "type": "boolean"
+        },
+        "fleet_options": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/FleetOption"
+          },
+          "title": "Fleet Options",
+          "type": "array"
+        },
         "method": {
           "$ref": "#/$defs/RankingMethod"
         },
@@ -1446,6 +3352,76 @@
         "warnings"
       ],
       "title": "Recommendation",
+      "type": "object"
+    },
+    "ReplicaCapacity": {
+      "additionalProperties": false,
+      "description": "Caller-established resource ceilings of one complete, workload-matched replica.\n\nRequest slots mean simultaneous resident inference requests, not employee seats,\nworkflow/session trees or a configured scheduler limit. Output TPS excludes input\ntokens and covers the complete replica, not each GPU or individual stream.\nThe caller must establish these meanings; this contract cannot verify a source.",
+      "properties": {
+        "aggregate_output_tps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aggregate Output Tps"
+        },
+        "capacity_basis": {
+          "minLength": 1,
+          "title": "Capacity Basis",
+          "type": "string"
+        },
+        "gpus_per_replica": {
+          "minimum": 1,
+          "title": "Gpus Per Replica",
+          "type": "integer"
+        },
+        "request_slots": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Slots"
+        },
+        "retained_session_slots": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retained Session Slots"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gpus_per_replica",
+        "capacity_basis",
+        "source_ids"
+      ],
+      "title": "ReplicaCapacity",
       "type": "object"
     },
     "RequirementEvidence": {
@@ -1603,6 +3579,17 @@
           "title": "Gpu Memory Utilization",
           "type": "number"
         },
+        "joint_memory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointMemoryPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "kv_precision": {
           "$ref": "#/$defs/PrecisionFormat",
           "default": "FP16"
@@ -1700,6 +3687,17 @@
         "is_feasible": {
           "title": "Is Feasible",
           "type": "boolean"
+        },
+        "joint_memory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointMemoryEstimate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "kv_per_token_bytes": {
           "title": "Kv Per Token Bytes",
@@ -1920,6 +3918,89 @@
       "title": "SourceTier",
       "type": "string"
     },
+    "Sourced_LocalArtifactProfile_": {
+      "additionalProperties": false,
+      "properties": {
+        "accessed": {
+          "format": "date",
+          "title": "Accessed",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "tier": {
+          "$ref": "#/$defs/SourceTier"
+        },
+        "value": {
+          "$ref": "#/$defs/LocalArtifactProfile"
+        }
+      },
+      "required": [
+        "value",
+        "source_id",
+        "tier",
+        "accessed"
+      ],
+      "title": "Sourced[LocalArtifactProfile]",
+      "type": "object"
+    },
+    "Sourced_float_": {
+      "additionalProperties": false,
+      "properties": {
+        "accessed": {
+          "format": "date",
+          "title": "Accessed",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "tier": {
+          "$ref": "#/$defs/SourceTier"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "source_id",
+        "tier",
+        "accessed"
+      ],
+      "title": "Sourced[float]",
+      "type": "object"
+    },
     "SpeculativeMode": {
       "enum": [
         "none",
@@ -1929,6 +4010,64 @@
       ],
       "title": "SpeculativeMode",
       "type": "string"
+    },
+    "TaskEvaluation": {
+      "additionalProperties": false,
+      "description": "Run-linked task counts for a named evaluation and harness.",
+      "properties": {
+        "attempt_count": {
+          "minimum": 1,
+          "title": "Attempt Count",
+          "type": "integer"
+        },
+        "error_count": {
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "evaluation_id": {
+          "minLength": 1,
+          "title": "Evaluation Id",
+          "type": "string"
+        },
+        "evaluation_version": {
+          "minLength": 1,
+          "title": "Evaluation Version",
+          "type": "string"
+        },
+        "harness": {
+          "minLength": 1,
+          "title": "Harness",
+          "type": "string"
+        },
+        "repetitions": {
+          "minimum": 1,
+          "title": "Repetitions",
+          "type": "integer"
+        },
+        "sample_count": {
+          "minimum": 1,
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "success_count": {
+          "minimum": 0,
+          "title": "Success Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "evaluation_id",
+        "evaluation_version",
+        "harness",
+        "sample_count",
+        "repetitions",
+        "attempt_count",
+        "success_count",
+        "error_count"
+      ],
+      "title": "TaskEvaluation",
+      "type": "object"
     },
     "TcoResult": {
       "additionalProperties": false,
@@ -2575,8 +4714,19 @@
       "default": null,
       "title": "Catalog Fingerprint"
     },
+    "engine_parameters": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EngineParameters"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
     "engine_version": {
-      "default": "0.1.6",
+      "default": "0.1.13",
       "title": "Engine Version",
       "type": "string"
     },

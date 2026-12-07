@@ -11,7 +11,11 @@ from ai_tco_dss.domain import (
     HardwareSpec,
     SizingOptions,
 )
-from ai_tco_dss.domain.benchmark_conditions import BenchmarkConditions
+from ai_tco_dss.domain.benchmark_conditions import (
+    ARTIFACT_ID_FIELDS,
+    PACK_ID_FIELDS,
+    BenchmarkConditions,
+)
 from ai_tco_dss.domain.errors import ConfigurationError
 
 PERFORMANCE_METRICS = frozenset(
@@ -20,7 +24,20 @@ PERFORMANCE_METRICS = frozenset(
         BenchmarkMetric.PREFILL_TPS,
         BenchmarkMetric.TTFT_S,
         BenchmarkMetric.AGGREGATE_TPS,
+        BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS,
     )
+)
+API_LOAD_FIELDS = (
+    "api_endpoint",
+    "runtime",
+    "runtime_version",
+    "prompt_cache_hit_rate",
+    "concurrency",
+    "protocol",
+    "cache_state",
+    "output_tokens",
+    "occupied_context_tokens",
+    "arrival",
 )
 
 
@@ -30,7 +47,14 @@ def matching_fields(metric: BenchmarkMetric, conditions: BenchmarkConditions) ->
     optimized_backend is the application's formula multiplier, not a runtime identifier.
     Actual kernel settings must be captured in the runtime/protocol identity.
     """
-    omitted = {"optimized_backend"}
+    if metric == BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS and conditions.api_endpoint is not None:
+        return API_LOAD_FIELDS
+    omitted = {"optimized_backend", "api_endpoint"}
+    if metric != BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS:
+        omitted.update(("arrival", "occupied_context_tokens"))
+        for pair in (ARTIFACT_ID_FIELDS, PACK_ID_FIELDS):
+            if all(getattr(conditions, name) is None for name in pair):
+                omitted.update(pair)
     if metric in (BenchmarkMetric.PREFILL_TPS, BenchmarkMetric.TTFT_S):
         omitted.add("output_tokens")
     if conditions.speculative_mode == "none":
@@ -82,7 +106,12 @@ def evidence_gaps(record: BenchmarkRecord) -> tuple[str, ...]:
         and record.prompt_tokens > record.configured_context_tokens
     ):
         gaps.append("actual prompt_tokens exceeds configured_context_tokens")
-    if record.precision is None:
+    api_load = (
+        record.metric == BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS
+        and record.conditions is not None
+        and record.conditions.api_endpoint is not None
+    )
+    if record.precision is None and not api_load:
         gaps.append("precision missing")
     if record.conditions is None:
         gaps.append("execution conditions missing")
@@ -110,9 +139,17 @@ def _matches(record: BenchmarkRecord, query: BenchmarkQuery) -> bool:
         if any(
             getattr(query.conditions, name) is None
             or getattr(record.conditions, name) != getattr(query.conditions, name)
-            for name in matching_fields(query.metric, record.conditions)
+            for name in set(matching_fields(query.metric, record.conditions))
+            | set(matching_fields(query.metric, query.conditions))
         ):
             return False
+    if query.metric == BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS:
+        return (
+            record.loaded_service is not None
+            and query.configured_context_tokens is not None
+            and record.configured_context_tokens == query.configured_context_tokens
+            and record.prompt_tokens == query.target_context
+        )
     target = query.target_context
     if target is None:
         return True

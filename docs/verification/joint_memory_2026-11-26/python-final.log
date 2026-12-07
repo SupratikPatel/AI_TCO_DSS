@@ -1,0 +1,105 @@
+.sssssssssssssxxx....................................................... [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+.......................................F................................ [ 38%]
+........................................................................ [ 45%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+......................................................F.FF.............. [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 83%]
+........................................................................ [ 91%]
+........................................................................ [ 98%]
+...........                                                              [100%]
+================================== FAILURES ===================================
+____________ test_req_7_7_every_spec_04_deviation_has_a_ledger_row ____________
+
+    def test_req_7_7_every_spec_04_deviation_has_a_ledger_row() -> None:
+        rows = _ledger_deviation_rows()
+        for row in rows:
+            assert len(row) == 6, row
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row[5]), row
+            assert row[4], row
+        recorded = set()
+        for row in rows:
+            recorded.add((row[0], row[1]))
+            for spec_name, domain_names in SPEC_TO_DOMAIN.items():
+                if row[0] == spec_name:
+                    recorded.update((d, row[1]) for d in domain_names)
+        missing = sorted(_required_deviations() - recorded)
+>       assert missing == []
+E       AssertionError: assert [('HardwareSp...oint_memory')] == []
+E         
+E         Left contains 3 more items, first extra item: ('HardwareSpec', 'shared_host_device_memory')
+E         Use -v to get more diff
+
+tests\unit\test_contracts.py:461: AssertionError
+_ test_req_1_10_content_equals_original_after_replacements[01_WORKLOAD_AND_PHYSICS_ENGINE.md] _
+
+new_name = '01_WORKLOAD_AND_PHYSICS_ENGINE.md'
+
+    @pytest.mark.parametrize("new_name", sorted(RELOCATIONS.values()))
+    def test_req_1_10_content_equals_original_after_replacements(new_name: str) -> None:
+        actual = _normalise((SPECS / new_name).read_text(encoding="utf-8"))
+        if new_name in EVIDENCE_AMENDMENTS:
+>           assert sha256(actual.encode("utf-8")).hexdigest() == EVIDENCE_AMENDMENTS[new_name]
+E           AssertionError: assert '83384676e084...345ef66edaf13' == '1756705e3a74...e6b29257ac361'
+E             
+E             - 1756705e3a7464e302c7506ee4e73a0daa3303189a9ab614f06e6b29257ac361
+E             + 83384676e08459e4e44b932cf2c6d7d422cff504a64e121b2e8345ef66edaf13
+
+tests\unit\test_repository_layout.py:177: AssertionError
+_ test_req_1_10_content_equals_original_after_replacements[03_CALIBRATED_2026_SEED_DATA.md] _
+
+new_name = '03_CALIBRATED_2026_SEED_DATA.md'
+
+    @pytest.mark.parametrize("new_name", sorted(RELOCATIONS.values()))
+    def test_req_1_10_content_equals_original_after_replacements(new_name: str) -> None:
+        actual = _normalise((SPECS / new_name).read_text(encoding="utf-8"))
+        if new_name in EVIDENCE_AMENDMENTS:
+>           assert sha256(actual.encode("utf-8")).hexdigest() == EVIDENCE_AMENDMENTS[new_name]
+E           AssertionError: assert '59713fe4f722...5430cdc83582b' == 'e79ccb0851f4...f9eefd48d911d'
+E             
+E             - e79ccb0851f480062abd9f2b5986c5b18c8c76d2d5eb5b394d9f9eefd48d911d
+E             + 59713fe4f7221003a0a9d2f2b357767faafefb9eec7147158c75430cdc83582b
+
+tests\unit\test_repository_layout.py:177: AssertionError
+_ test_req_1_10_content_equals_original_after_replacements[04_PYDANTIC_SCHEMAS_AND_CONTRACTS.md] _
+
+new_name = '04_PYDANTIC_SCHEMAS_AND_CONTRACTS.md'
+
+    @pytest.mark.parametrize("new_name", sorted(RELOCATIONS.values()))
+    def test_req_1_10_content_equals_original_after_replacements(new_name: str) -> None:
+        actual = _normalise((SPECS / new_name).read_text(encoding="utf-8"))
+        if new_name in EVIDENCE_AMENDMENTS:
+>           assert sha256(actual.encode("utf-8")).hexdigest() == EVIDENCE_AMENDMENTS[new_name]
+E           AssertionError: assert '3bb8a0779104...606466eec706b' == '26551b1e6a23...f97124cb37d5e'
+E             
+E             - 26551b1e6a23bb86929a8c77202379b4f9ccb97e03dc294b61df97124cb37d5e
+E             + 3bb8a07791043012bde0658358d2bcad561f63c18c958ff3a16606466eec706b
+
+tests\unit\test_repository_layout.py:177: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\TUM\Thesis\AI_TCO_DSS\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 10 durations =============================
+104.74s call     tests/property/test_service_determinism.py::test_req_38_5_recommend_determinism
+51.32s call     tests/property/test_ui_props.py::test_property_55_timeline_styles_and_threshold
+46.77s call     tests/property/test_baseline_props.py::test_req_25_26_properties_32_to_36
+14.36s call     tests/unit/test_audit_export.py::test_export_roundtrip_property
+13.58s call     tests/integration/test_concurrency_performance.py::test_req_38_5_43_8_concurrent_api_clients_match_service
+13.03s call     tests/unit/test_topsis.py::test_req_12_4_8_30_2_43_5_api_parity_and_fx_isolation
+11.28s call     tests/integration/test_concurrency_performance.py::test_req_39_4_5_6_ten_concurrent_scenarios_equal_sequential
+7.71s call     tests/property/test_catalog_props.py::test_property_3_validator_reports_every_injected_fault
+4.95s call     tests/property/test_contract_props.py::test_property_1_contract_json_round_trip[PerformanceInput]
+4.08s call     tests/property/test_contract_props.py::test_property_1_contract_json_round_trip[FilteredCandidates]
+=========================== short test summary info ===========================
+FAILED tests/unit/test_contracts.py::test_req_7_7_every_spec_04_deviation_has_a_ledger_row
+FAILED tests/unit/test_repository_layout.py::test_req_1_10_content_equals_original_after_replacements[01_WORKLOAD_AND_PHYSICS_ENGINE.md]
+FAILED tests/unit/test_repository_layout.py::test_req_1_10_content_equals_original_after_replacements[03_CALIBRATED_2026_SEED_DATA.md]
+FAILED tests/unit/test_repository_layout.py::test_req_1_10_content_equals_original_after_replacements[04_PYDANTIC_SCHEMAS_AND_CONTRACTS.md]
+4 failed, 927 passed, 13 skipped, 3 xfailed, 1 warning in 465.89s (0:07:45)

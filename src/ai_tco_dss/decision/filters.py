@@ -10,9 +10,28 @@ from ai_tco_dss.domain import (
     FilteredCandidates,
     FilterFailure,
     FilterInput,
+    WorkloadProfile,
 )
-from ai_tco_dss.domain.base import ValueOrigin
+from ai_tco_dss.domain.base import Metric, ValueOrigin
 from ai_tco_dss.domain.results import RequirementEvidence
+
+
+def _ttft_for_requirement(c: CandidateEvaluation, profile: WorkloadProfile) -> Metric | None:
+    perf = c.performance
+    if perf is None:
+        return None
+    if profile.ttft_statistic == "unspecified":
+        return perf.ttft_s
+    record = perf.loaded_service
+    if profile.ttft_statistic == "p95" and record and record.loaded_service:
+        p95 = record.loaded_service.p95_ttft_s
+        if p95 is not None:
+            return Metric(
+                value=p95,
+                unit="s",
+                origin=ValueOrigin(origin="measured", source_ids=(record.source_id,)),
+            )
+    return None
 
 
 def _failures(c: CandidateEvaluation, inp: FilterInput) -> tuple[FilterFailure, ...]:
@@ -29,6 +48,8 @@ def _failures(c: CandidateEvaluation, inp: FilterInput) -> tuple[FilterFailure, 
         failures: dict[str, list[tuple[str, FilterFailure]]] = {}
         for part in c.components:
             for failure in _failures(part, inp):
+                if failure.name == "tco_budget":
+                    continue  # The hybrid budget applies to the combined routed workload.
                 failures.setdefault(failure.name, []).append((part.candidate_id, failure))
         component_failures = tuple(
             FilterFailure(
@@ -40,11 +61,12 @@ def _failures(c: CandidateEvaluation, inp: FilterInput) -> tuple[FilterFailure, 
             for name, group in failures.items()
         )
         budget = inp.scenario.financials.max_tco_budget_usd
-        if budget is not None and c.cost_60m > budget:
+        if budget is not None and (c.cost_60m is None or c.cost_60m > budget):
             component_failures += (
                 FilterFailure(
                     name="tco_budget",
-                    measured=str(c.cost_60m),
+                    measured=str(c.cost_60m) if c.cost_60m is not None else "not available",
+                    status="unknown" if c.cost_60m is None else "unmet",
                     threshold=f"<= {budget:g} USD over 60 months",
                 ),
             )
@@ -88,10 +110,6 @@ def _failures(c: CandidateEvaluation, inp: FilterInput) -> tuple[FilterFailure, 
             "EU-pinned endpoint required",
         )
     tps = perf.effective_tps.value if perf and perf.effective_tps else None
-    ttft = perf.ttft_s.value if perf and perf.ttft_s else None
-    if profile.ttft_statistic != "unspecified":
-        # Current scalar records/formulas carry no matched latency-percentile identity.
-        ttft = None
     if profile.min_acceptable_tps is not None:
         check(
             "min_tps",
@@ -100,6 +118,8 @@ def _failures(c: CandidateEvaluation, inp: FilterInput) -> tuple[FilterFailure, 
             f">= {profile.min_acceptable_tps:g} tok/s",
         )
     if profile.max_acceptable_ttft_seconds is not None:
+        ttft_metric = _ttft_for_requirement(c, profile)
+        ttft = ttft_metric.value if ttft_metric else None
         check(
             "max_ttft",
             ttft is not None and ttft <= profile.max_acceptable_ttft_seconds,
@@ -115,6 +135,14 @@ def _failures(c: CandidateEvaluation, inp: FilterInput) -> tuple[FilterFailure, 
             f"{slots} resident request slots" if slots is not None else None,
             f">= {profile.peak_concurrent_requests} simultaneous requests at target context",
         )
+        if sizing and sizing.joint_memory:
+            joint = sizing.joint_memory
+            check(
+                "joint_memory",
+                joint.fits,
+                f"{joint.required_gb:.2f} GB modeled in a single shared pool",
+                f"<= {joint.available_gb:.2f} GB available",
+            )
         check(
             "users_served",
             c.utilization is not None and c.utilization <= 1.0,
@@ -151,7 +179,7 @@ def _failures(c: CandidateEvaluation, inp: FilterInput) -> tuple[FilterFailure, 
     if fin.max_tco_budget_usd is not None:
         check(
             "tco_budget",
-            c.cost_60m <= fin.max_tco_budget_usd,
+            c.cost_60m is not None and c.cost_60m <= fin.max_tco_budget_usd,
             c.cost_60m,
             f"<= {fin.max_tco_budget_usd:g} USD over 60 months",
         )
@@ -171,12 +199,7 @@ def _requirements(
     failures: tuple[FilterFailure, ...],
     evidence: Callable[..., RequirementEvidence],
 ) -> tuple[RequirementEvidence, ...]:
-    """Report model checks separately from evidence the current contracts cannot supply.
-
-    Measured single metrics, even when selected by the resolver, do not establish
-    joint residency, exact-artifact task success or loaded latency/error percentiles.
-    No current catalog row is promoted to service validation here.
-    """
+    """Report conditional planning checks and evidence for each applicable requirement."""
     if c.kind == CandidateKind.HYBRID and c.components:
         return tuple(
             e.model_copy(update={"detail": f"{part.candidate_id}: {e.detail}"})
@@ -185,6 +208,7 @@ def _requirements(
         ) + tuple(
             evidence(name=f.name, status=f.status, detail=f"{f.measured}; {f.threshold}")
             for f in failures
+            if f.name != "joint_memory"
         )
     profile, fin = inp.scenario.workload, inp.scenario.financials
     analytical = ValueOrigin(
@@ -214,10 +238,10 @@ def _requirements(
             if c.performance and c.performance.effective_tps
             else None
         )
+    ttft_metric = None
     if profile.max_acceptable_ttft_seconds is not None:
-        origins["max_ttft"] = (
-            c.performance.ttft_s.origin if c.performance and c.performance.ttft_s else None
-        )
+        ttft_metric = _ttft_for_requirement(c, profile)
+        origins["max_ttft"] = ttft_metric.origin if ttft_metric else None
     if inp.scenario.sizing.target_context_length > 128000:
         origins["requested_context"] = None
     if fin.max_tco_budget_usd is not None:
@@ -227,6 +251,8 @@ def _requirements(
     by_name = {f.name: f for f in failures}
     checks = []
     for name in dict.fromkeys((*origins, *by_name)):
+        if name == "joint_memory":
+            continue  # Report the planning and evidence statuses together below.
         failure = by_name.get(name)
         detail = (
             f"{failure.measured}; required {failure.threshold}"
@@ -236,6 +262,14 @@ def _requirements(
         )
         if name == "quality_floor":
             detail += " Uses model-level reference/proxy quality, not exact-artifact task evidence."
+        observed_p95 = (
+            ttft_metric if name == "max_ttft" and profile.ttft_statistic == "p95" else None
+        )
+        if observed_p95 is not None:
+            detail = (
+                f"Matched run p95 TTFT for successful requests: {observed_p95.value:g} s; "
+                f"required <= {profile.max_acceptable_ttft_seconds:g} s."
+            )
         origin = origins.get(name)
         planning_status = failure.status if failure else "met"
         estimated = (origin is not None and origin.origin == "formula") or name == "quality_floor"
@@ -243,36 +277,82 @@ def _requirements(
             evidence(
                 name=name,
                 status="unknown" if estimated else planning_status,
-                planning_status=planning_status,
+                planning_status=None if observed_p95 is not None else planning_status,
                 origin=origin,
                 detail=detail,
             )
+        )
+    task_record = c.artifact_task_evidence
+    task = task_record.task_evaluation if task_record else None
+    task_origin = c.quality.origin if c.quality else None
+    task_detail = (
+        "Only model-level reference/proxy quality is available; "
+        "exact artifact/endpoint task quality and evaluation identity "
+        "are not established for this workload."
+    )
+    if task_record is not None and task is not None:
+        task_origin = ValueOrigin(origin="measured", source_ids=(task_record.source_id,))
+        task_detail = (
+            f"Matched {task.evaluation_id} {task.evaluation_version} ({task.harness}): "
+            f"{task.success_count}/{task.attempt_count} successes, "
+            f"{task.error_count} errors. Task success for this workload remains unknown."
+        )
+    run_record = c.performance.loaded_service if c.performance else None
+    run = run_record.loaded_service if run_record else None
+    loaded_origin = None
+    loaded_detail = (
+        "Matched offered-load latency percentiles, successful throughput and errors "
+        "are not established. Individual measured/formula metrics are not a loaded SLA."
+    )
+    if run_record is not None and run is not None:
+        loaded_origin = ValueOrigin(origin="measured", source_ids=(run_record.source_id,))
+        p95 = f"{run.p95_ttft_s:g} s" if run.p95_ttft_s is not None else "unavailable"
+        loaded_detail = (
+            f"Run {run.run_id} achieved {run_record.value:g} successful output tok/s. "
+            f"p95 TTFT for successful requests: {p95}. "
+            f"{run.attempt_count} attempts and {run.completion_count} successful completions. "
+            f"Error count {run.error_count}. Overall service requirements remain unknown."
         )
     checks.extend(
         (
             evidence(
                 name="task_quality",
                 status="unknown",
-                origin=c.quality.origin if c.quality else None,
-                detail="Only model-level reference/proxy quality is available; "
-                "exact artifact/endpoint "
-                "task quality and evaluation identity are not established for this workload.",
+                origin=task_origin,
+                detail=task_detail,
             ),
             evidence(
                 name="loaded_service",
                 status="unknown",
-                detail="Matched offered-load latency percentiles, successful throughput and errors "
-                "are not established. Individual measured/formula metrics are not a loaded SLA.",
+                origin=loaded_origin,
+                detail=loaded_detail,
             ),
         )
     )
     if c.kind != CandidateKind.API:
+        joint = c.sizing.joint_memory if c.sizing else None
+        detail = (
+            "Joint active/retained-state placement is not established. Memory-only "
+            "request slots are analytical estimates, not supported developer counts."
+        )
+        if joint:
+            detail = (
+                f"{joint.required_gb:.2f} / {joint.available_gb:.2f} GB modeled in one shared "
+                f"pool for {joint.active_requests} active requests and {joint.parked_sessions} "
+                "parked sessions. Physical residency is unverified."
+            )
+        elif inp.scenario.sizing.joint_memory is not None:
+            detail = (
+                "Joint memory estimate requires an eligible single-device shared pool and "
+                "a declared active/retained overlap."
+            )
         checks.append(
             evidence(
                 name="joint_memory",
                 status="unknown",
-                detail="Joint active/retained-state placement is not established. Memory-only "
-                "request slots are analytical estimates, not supported developer counts.",
+                planning_status=("met" if joint.fits else "unmet") if joint else None,
+                origin=joint.origin if joint else None,
+                detail=detail,
             )
         )
     return tuple(checks)

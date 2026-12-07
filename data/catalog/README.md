@@ -4,6 +4,20 @@ Each hardware item is one file `data/catalog/hardware/<id>.json`, and each model
 
 **Provenance.** Every number needs a Provenance_Record. Wrap it as `{"value": …, "source_id": …, "tier": …, "accessed": "YYYY-MM-DD"}` (a *Sourced* value). Money also needs `"currency": "EUR"` or `"USD"`; the repository converts EUR to USD with `data/reference/fx.json`. `source_id` must exist in `data/sources.json`, `tier` must equal that source's tier, and values from YT-01 to YT-22 need `"note": "single-source"`.
 
+The source registry also holds research references used by the generated
+thesis bibliography. Benchmark and rental rows require evidence for their
+own fields. Swiss Safe reports active-batch rates and Penkin models resident
+agent-hour cost from a dated price index. The evidence matrix records the
+inputs still needed for loaded-service or rental rows.
+[Evidence matrix](../../docs/BENCHMARK_EVIDENCE_MATRIX.md#swiss-safe-and-penkin-evidence-2026-11-26)
+
+For hosted prices with a prompt threshold, `api_prices.long_prompt.above_input_tokens`
+is a sourced cutoff. The long-prompt rates apply above the cutoff and the base
+rates apply at or below it. Use sourced values for input, cached input and
+output under `api_prices.long_prompt.rates`. If a known band lacks applicable
+rates, set `rates` to `null` so costs in that band stay unknown. Keep endpoint
+applicability attributable to its source. [GPT catalog entry](models/gpt-6-1.json) · [Gemini catalog entry](models/gemini-3-1-pro.json)
+
 ## Hardware item
 
 ```json
@@ -42,11 +56,14 @@ Each hardware item is one file `data/catalog/hardware/<id>.json`, and each model
 | `vendor` | required | — | Manufacturer |
 | `deployment_mode` | required | — | One of `per-seat-workstation`, `centralized-server`, `disaggregated-pd`, `tiered-offload-appliance`, `heterogeneous-routed`, `wireless-egpu-appliance`, `cloud-rental` |
 | `memory_architecture` | required | — | `apple-unified`, `amd-unified` or `discrete`; selects the usable-memory rule |
+| `shared_host_device_memory` | optional | bool | Sourced physical shared-pool fact. Used by the optional single-device joint check with declared placement. Spark retains its legacy usable-memory rule. |
 | `interconnect` | required | — | Node interconnect, e.g. `NVLink`, `PCIe-Gen5`, `Thunderbolt-5-RDMA`, `Unified-Single`; sets α_scaling |
 | `supported_native_precisions` | required | — | List of precisions the hardware runs natively (`FP16`, `BF16`, `FP8`, `INT8`, `INT4`, `INT3`, `INT2`) |
-| `valid_node_counts` | required | nodes | Sourced list of allowed node counts, subset of {1, 2, 4, 8} |
+| `valid_node_counts` | required | nodes | Sourced catalog topology counts, a subset of {1, 2, 4, 8}, used by default in recommendations |
+| `modeled_node_counts` | optional | nodes | Sourced exact counts for modeled sharding. RTX PRO 6000 uses one through eight in simulators and the opt-in ranking search. |
 | `gpus_per_unit` | required | GPUs | Sourced GPU count per unit (NVIDIA NIM licences are per GPU) |
 | `advertised_memory_gb` | required | GB | Sourced advertised memory per node (VRAM or unified memory) |
+| `memory_alternative` | optional | — | Larger-memory configuration for a physical memory comparison. Includes sourced advertised memory, a dated purchase offer, its market, and the product URL. |
 | `os_reserved_memory_ratio` | optional | fraction | Sourced share of unified memory the OS keeps, in [0, 1); unified memory only |
 | `tuned_max_usable_memory_gb` | optional | GB | Sourced usable memory after the macOS wired-memory override |
 | `linux_max_usable_memory_gb` | optional | GB | Sourced usable memory under the Linux AMD override |
@@ -80,6 +97,7 @@ Each hardware item is one file `data/catalog/hardware/<id>.json`, and each model
     {"precision": "INT4", "value": {"value": 16.7, "source_id": "SPEC-03", "tier": "assumption", "accessed": "2026-11-07"}}
   ],
   "token_agreement_rates": [],
+  "local_artifacts": [],
   "num_layers": {"value": 64, "source_id": "SPEC-03", "tier": "assumption", "accessed": "2026-11-07"},
   "active_kv_layer_ratio": {"value": 0.25, "source_id": "YT-16", "tier": "community", "accessed": "2026-11-07", "note": "single-source"},
   "num_kv_heads": {"value": 4, "source_id": "ASSUMPTION-MVP", "tier": "assumption", "accessed": "2026-11-07"},
@@ -102,8 +120,10 @@ Each hardware item is one file `data/catalog/hardware/<id>.json`, and each model
 | `active_parameters_billions` | optional | billion parameters | Sourced parameters read per token (equals total for dense models) |
 | `calibrated_weights_gb` | optional | GB | List of `{"precision", "value"}` with measured weight footprints per precision |
 | `token_agreement_rates` | optional | fraction | List of `{"precision", "value"}` with token agreement against full precision |
+| `local_artifacts` | optional | — | Open weights only. Sourced profiles name the precision, model revision, artifact ID and revision, and quantization pack and revision. The default is an empty list. |
 | `num_layers` | optional | layers | Sourced transformer layer count (needed for the KV formula) |
 | `active_kv_layer_ratio` | optional | fraction | Sourced share of layers with a growing KV cache (1.0 if absent) |
+| `latent_cache_geometry` | optional | — | Sourced count of sparse attention layers and latent row rank. This describes the latent component of a resident cache, excluding indexer and recurrent state. |
 | `num_kv_heads` | optional | heads | Sourced KV head count (needed for the KV formula) |
 | `head_dim` | optional | dimensions | Sourced head dimension (needed for the KV formula) |
 | `max_context_length` | required | tokens | Sourced maximum context length |

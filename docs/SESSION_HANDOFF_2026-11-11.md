@@ -1,9 +1,9 @@
 # Current restart handoff ? 2026-11-11
 
-**Week-break forward checkpoint, 2026-11-12:** the current restart handoff is
-[SESSION_HANDOFF_2026-11-12.md](SESSION_HANDOFF_2026-11-12.md). Read it on return.
-This file preserves the earlier engine/evidence history; its embedded old prompts
-do not supersede the current prompt in progress.md. No commit or push.
+**Historical handoff:** the November 12 checkpoint continued this work. Read
+`progress.md` for the current restart. The modeled fleet view and separate fleet
+API were delivered on November 26. [November 12 checkpoint](SESSION_HANDOFF_2026-11-12.md)
+· [Fleet workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 **Latest enterprise report / implementation checkpoint, 2026-11-12:** read
 [the new review](ENTERPRISE_REPORT_REVIEW_2026-11-12.md) and

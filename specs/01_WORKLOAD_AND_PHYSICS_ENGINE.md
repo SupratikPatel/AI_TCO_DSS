@@ -39,6 +39,12 @@ Ingests historical proxy logs (CSV/JSON from LiteLLM or Bifrost routing layers) 
 4. **128K Minimum Agentic Context Floor:**
    - Flag any local hardware/model pairing whose maximum usable context window falls below `128,000` tokens (`meets_128k_agentic_context_floor = False`), as multi-file coding agents rapidly exhaust smaller windows.
 
+Use matched task traces, including failed attempts and retries, to estimate
+thinking and harness effects. Inkling loop-depth experiments motivate tracking
+reasoning tokens per task. Neither the reported Inkling token savings nor the
+reported Antigravity quota and speed deltas establish a transferable multiplier.
+[YT-23 and YT-24](06_RESEARCH_SOURCES.md)
+
 ### 1.3 Multi-Agent State Retention vs. The Conversational Eviction Tax
 In multi-agent engineering workflows, developers run fleets of concurrent agents (e.g., 8–16 simultaneous autonomous coding loops). Memory management bifurcates into two distinct physical domains:
 1. **The VRAM vs. System RAM Functional Split:**
@@ -68,6 +74,14 @@ Hardware must not be evaluated by raw TFLOPS. Every hardware-model pairing must 
 **Stage 1 (Usable Memory, Attention KV & Offload) $\rightarrow$ Stage 2 (MoE Bandwidth & Prefill Compute) $\rightarrow$ Stage 3 (Quantization Fidelity & Lifecycle Clocks) $\rightarrow$ Stage 4 (Multi-Node Topology & Disaggregation)**.
 
 ### Stage 1: Memory Architecture, OS Split Traps, Attention Formats & 3-Tier Offload
+
+**Artifact-specific fit, 2026-11-26.** Treat the 128K context floor as a
+workload check against the selected pack and runtime. A vendor context limit
+or a pack's file size alone cannot establish fit at 128K. Bonsai's small
+PTQ1_0 file makes the 8–16 GB tier worth testing. Account for runtime overhead,
+KV representation and occupied context, plus vision and MTP components where
+enabled. The 16 GB Qwen 3.8 3-bit example below applies to that pack.
+See [YT-23 and YT-24](06_RESEARCH_SOURCES.md#yt-23-qwen-4-27b-hungerg-is-insane--bonsai-25-shrinks-qwen-38-to-6gb).
 
 #### 1. Usable Memory Ceiling ($M_{\text{usable}}$) & Operating System Allocation Traps
 Advertised RAM/VRAM is never 100% available for model weights and KV cache:
@@ -130,6 +144,14 @@ For systems where $M_{\text{weights}} > M_{\text{VRAM}}$, the engine models 3-ti
   - *Kimi K3.1 Pro Bandwidth Wall ($P_{\text{total}} = 2.8\text{T}, P_{\text{active}} = 104\text{B}$):* Reads ~52 GB per token at 4-bit. A `273 GB/s` DGX Spark is physically capped at ~5.2 TPS ceiling, and an **8× DGX Spark cluster ($55,600)** achieves **2.2 TPS** in practice ($14\times$ slower than Moonshot's **31 TPS** API). Naive SSD streaming without RAM expert caching drops to **9.4 seconds/token (0.11 TPS)** (47 minutes for a 300-word reply).
 
 #### 2. Decode Token Generation Speed ($\text{TPS}_{\text{decode}}$)
+
+For a looped MoE such as Inkling 2 Mini, count shared weights once for storage
+and track repeated layer applications separately for per-token compute. The
+publisher reports 26.4B stored parameters, 3.4B active before repeated passes
+and 5.4B weight activations per token. Actual bandwidth traffic and KV
+allocation depend on the implementation and require runtime-specific evidence.
+[YT-24](06_RESEARCH_SOURCES.md)
+
 $$\text{TPS}_{\text{decode}} = \frac{\text{Memory Bandwidth (GB/s)}}{M_{\text{active\_weights}}\text{ (GB)}} \times \eta_{\text{engine}} \times \gamma_{\text{spec}} \times \delta_{\text{ctx}} \times \alpha_{\text{scaling}}$$
 - $\eta_{\text{engine}}$: Software memory bus ceiling efficiency (`0.65–0.75` for dense models on `MLX`/`vLLM`; `0.35–0.50` for sparse MoE routing).
 - $\gamma_{\text{spec}}$: Speculative Decoding / Multi-Token Prediction (MTP) multiplier:
@@ -171,6 +193,12 @@ Prefill processes input + scaffolding tokens in parallel and is **GPU compute-bo
 ### Stage 3: Quantization Fidelity, 6-Layer Harnesses & Hardware Lifecycle Clocks
 
 #### 1. Empirical Quantization Token-Agreement Fidelity (`token_agreement_rate`)
+
+Apply the guardrail to the evaluated artifact and metric. The token-agreement
+rows below describe specific quantizations. Bonsai 2.5's ternary pack has
+separate end-task evidence from the publisher, including near-FP16 mean tool-use
+scores on the named suite. That comparison cannot establish a universal low-bit
+threshold or task success for another pack or harness. [YT-23](06_RESEARCH_SOURCES.md)
 Evaluates quantization compression using Unsloth empirical token-agreement benchmarks against full precision:
 - **4-Bit (`DeepSeek V4.1 Flash`, 298GB):** **98.5% agreement** (~1 word variation per 67 tokens). Full agentic reliability.
 - **3-Bit (`DeepSeek V4.1 Flash`, 233.5GB):** **95.1% agreement** (~1 word variation per 20 tokens).

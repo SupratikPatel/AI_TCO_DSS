@@ -91,6 +91,14 @@ def test_req_10_5_valid_node_counts() -> None:
         assert sorted(item["valid_node_counts"]["value"]) == expected, hardware_id
 
 
+def test_256_gb_mac_studio_uses_the_dated_german_store_offer() -> None:
+    price = _json("catalog/hardware/mac-studio-m5-ultra-256gb.json")["street_price"]
+    assert price["value"] == 12_429
+    assert price["currency"] == "EUR"
+    assert price["source_id"] == "APPLE-DE-M5-ULTRA-256-1TB"
+    _assert_provenance(price, _registry())
+
+
 def test_data_root_loads_without_errors() -> None:
     report = loading.load_catalog(DATA, mvp=True)
     assert report.errors == [], report.errors
@@ -145,6 +153,18 @@ def test_req_10_7_license_types_non_empty_and_known() -> None:
         assert license_type in allowed, (model_id, license_type)
     for model_id in API_MODELS:
         assert _model(model_id)["license_type"] == LicenseType.COMMERCIAL_PROPRIETARY.value
+
+
+@pytest.mark.parametrize(
+    ("model_id", "license_type"),
+    [
+        ("kimi-k3-1-pro", "Kimi K3.1-Pro License"),
+        ("qwen-3-8-flash-next", "Qwen Community License 1.0"),
+    ],
+)
+def test_req_10_7_custom_licenses_use_the_publisher_names(model_id: str, license_type: str) -> None:
+    assert _model(model_id)["license_type"] == license_type
+    assert LicenseType(license_type).value == license_type
 
 
 def test_req_10_8_quality_scores_in_range_registered_and_never_zero() -> None:

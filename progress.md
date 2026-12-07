@@ -2,20 +2,281 @@
 
 ## Current Status
 
+**Memory fit chart, 2026-12-07.** Restored one large stacked memory bar
+with a GB scale and dashed usable limit. Retained state, offloaded weights
+and reserved memory remain visible in their own rows when applicable.
+Reviewed desktop light and mobile dark on the React dev server.
+[Memory fit verification](docs/UNFINISHED_TASKS.md#verification)
+
+**Shared M5 and RTX procurement evidence, 2026-12-07.** Recomputed the
+512 GB TensorFold study's completion counts and client p95s under its short
+and roughly 8K loads. Verified a separate oMLX warm-prefix observation and
+recorded the retained-state, exact INT2 operating point and failover
+measurements still needed. Added an itemized server and network quote scope
+for the RTX purchase and fleet cases.
+[M5 evidence](docs/BENCHMARK_EVIDENCE_MATRIX.md#u-07-m5-ultra-shared-serving-and-retained-state) · [RTX quote scope](docs/BENCHMARK_EVIDENCE_MATRIX.md#u-08-complete-rtx-server-and-network-quote)
+
+Evidence verification reproduced the strict calibration CSV. Pandoc rendered
+the manuscript with MathML and citeproc, including both new citations.
+Checked 73 local file and section links and verified the starting SHA-256
+hashes of the staged index and both dated thesis sensitivity archives.
+
+**Company and hosted cache intake, 2026-12-07.** Confirmed the repository
+ignores proposed private intake paths. The original Power BI material and
+modeled output-volume scenario remain the available inputs. The LiteLLM
+administrator, finance and company data owner can supply the usage export,
+matched invoices and written publication scope, respectively.
+[Inputs and next actions](docs/BENCHMARK_EVIDENCE_MATRIX.md#company-usage-invoice-and-hosted-cache-intake)
+
+**Calibration and exact-pack follow-up, 2026-12-07.** Recomputed the
+independent short Spark prefill and decode samples and reproduced the strict
+CSV with 0/12 decode and 0/1 prefill rows eligible. The MacStories-linked
+revision still returns 404. Reconciled two low-bit Strata runs on the same
+50 coding tasks and documented their distinct task, tool and offload
+measurements. The Mac artifact result and matched hosted coverage remain
+open. [Calibration decisions](docs/BENCHMARK_EVIDENCE_MATRIX.md#u-02-and-u-03-benchmark-recovery-and-strict-calibration) · [Offload, task and hosted findings](docs/BENCHMARK_EVIDENCE_MATRIX.md#u-04-offload-u-05-task-quality-and-tools-and-u-06-hosted-coverage)
+
+**Matched trace follow-up, 2026-12-07.** Screened the local archives first,
+then separate Spark concurrency and hosted endpoint-monitoring leads. Neither
+arm supplied an eligible run. The Spark operator and Google Cloud EU endpoint
+operator each need to supply a manifest, original harness attempt totals and
+drained events for the shared cold-burst protocol.
+[Eligibility and collection inputs](docs/BENCHMARK_EVIDENCE_MATRIX.md#matched-spark-and-google-cloud-eu-trace-intake)
+
+**Contributions, Memory fit and GPU count search, 2026-12-07.** Engine 0.1.13 separates active, reserved and retained memory budgets and reports context, single-request and peak checks independently. The contributions table aligns numeric columns in SAW and TOPSIS. Memory fit includes the modeled 512 GB M5 Ultra. The RTX PRO 6000 selectors accept exact counts from one to eight, and Ranking can search each count up to a selected ceiling. The 200-seat replay finds a two-GPU option at about $261K over five years and excludes six GPUs under the default upfront cap. [Reproduction and acceptance](docs/UNFINISHED_TASKS.md#december-7-contributions-and-memory-fit-follow-up)
+
+Verification passed with 1,078 Python tests, 13 evidence skips and three historical expected failures. All 111 Chromium tests passed with snapshot updates disabled. The 33 frontend component tests, three launcher tests, build, frontend lint and types, scoped Ruff, strict mypy, catalog and API drift checks passed. The staged index and both dated sensitivity archives matched their original hashes. [Verification details](docs/UNFINISHED_TASKS.md#verification)
+
+**Step 6 evidence intake, 2026-12-07.** Screened the local archives and new public Spark and hosted API leads. The public runs used different request shapes, load protocols or measurement boundaries. Zero primary Spark or API runs qualified for reconciliation. The strict offline report reproduced zero comparable decode observations out of 12 and zero prefill observations out of one. The company baseline still awaits the same-period LiteLLM export, provider invoice lines and publication permission. [Eligibility decisions](docs/THESIS_VALIDATION_PLAN_2026-12-06.md#december-7-evidence-intake) · [Thesis results](thesis/manuscript.md#51-verification) · [Company intake](docs/UNFINISHED_TASKS.md#company-data-intake)
+
+**Landing page, 2026-12-07.** The five executive metric icons open short explanations. The info icon on the provisional candidate card holds the evidence warning and applied workload, deployment, overlap and arrival assumptions. Hovering away dismisses the popups. Keyboard activation and touch taps also open them. The React and TypeScript frontend uses `npm run dev`. The user-level Streamlit skill was removed and the repo instructions point to the active launcher.
+
+The KPI ribbon loads after a scenario is applied. The production startup JavaScript measured 492,309 gzipped bytes against the 512,000-byte budget. Reviewed the popups in Vite at 1,440 and 390 CSS pixels. All 107 Chromium cases passed on the final build with snapshot updates disabled after refreshing 55 affected references. All 34 component tests, three launcher tests, frontend type and lint checks and OpenAPI drift passed.
+
+The final Python run passed with 1,064 passes, 13 evidence skips and three historical expected failures. The first run's warm recommendation median was 657 ms while frontend checks were active. The rerun passed the 500 ms check before Chromium started. The staged index and both dated sensitivity archives matched their original hashes.
+
+**Thesis software corrections, 2026-12-06.** Engine 0.1.12 includes the resale credit in hybrid budget checks, ranking and projection. Saved results carry the effective engine parameters used for audit. Hosted API estimates select the applicable prompt tier or report unknown cost when evidence is missing. The 21-case replay preserved the admitted alternatives, raw ranked criteria and the SAW and TOPSIS rankings. All cases still lack an evidence-backed recommendation. [December 6 sensitivity archive](docs/evidence/thesis_sensitivity_2026-12-06.json.gz) · [Validation plan](docs/THESIS_VALIDATION_PLAN_2026-12-06.md)
+
+Final verification recorded 1,064 Python passes, 13 evidence skips and three historical expected failures. All 105 Chromium cases passed in a single run after refreshing the eight audit images for the workstation formula. The 34 component tests, three launcher tests, production build, frontend lint and types, OpenAPI drift, catalog validation and strict mypy passed. The five-sample isolated warm recommendation median was 276 ms. A concurrent verification run recorded 507 ms against the 500 ms target. Ruff checks and formatting pass for source, scripts and tests. Repository-wide Ruff still reports 41 lint findings in the three archived November 12 derivation scripts for enterprise routing, the 512 GB Mac and the v1.1 user report.
+
+**Workstation output capacity, 2026-12-06.** The TCO engine now bounds per-seat workstation output by the team-wide peak and models an even spread of requests across purchased machines. The 25-seat, one-request Mac Studio case fell from 2,505.79 to 100.23 tok/s. At 40 calls per seat per day it fails monthly output capacity. At 20 calls it still fits. Across the 21 archived thesis scenarios, admissions and ranks matched the archive. Some rejected candidates gained a monthly capacity failure, and three cases reordered existing fleet options. [Peak capacity policy](docs/PEAK_CAPACITY_POLICY.md#legacy-workstation-monthly-output-correction) · [Thesis validation plan](docs/THESIS_VALIDATION_PLAN_2026-12-06.md)
+
+Step 1 verification passed with 1,054 Python passes, 13 skips and three expected failures using a fresh `--basetemp`. All 74 focused TCO tests and all 33 handoff checks passed. The isolated 500 ms warm recommendation test passed before and after the change. Scoped Ruff, formatting and mypy checks passed. The staged index and the December 5 archive retained their original hashes.
+
+**Review baseline, before the December 6 corrections.** The 21 saved cases reproduced exactly on the reviewed checkout. The review identified the workstation output, hybrid resale, saved settings and long-prompt pricing defects addressed in 0.1.12. Two review runs exceeded the 500 ms warm recommendation target. [Validation results](docs/THESIS_VALIDATION_PLAN_2026-12-06.md#december-6-software-results)
+
+**GPU purchase comparison, 2026-12-06.** Ranking shows the upfront price, five-year cost, usable memory, modeled request slots and estimated output rate for a larger matching GPU purchase excluded solely by the CapEx cap. Its preview reruns the applied workload with only that cap raised. A second action opens the fleet planner for independent replicas. At 200 seats and 35 peak requests, the eight-card GLM INT2 configuration ranks second at a $142,912 cap. [Ranking workflow](docs/UNFINISHED_TASKS.md#ui-bug-triage)
+
+All 105 Chromium tests passed with the configured single worker and screenshot updates disabled. The 34 frontend component tests, production build, type checks and lint passed. The Python suite reported 1,051 passes, 13 skips and three expected failures. The staged-index checksum matched the starting value.
+
+**Local scenario loading, 2026-12-05.** **Load local scenario** validates the selected JSON and applies the returned scenario in Expert mode. Ranking and the fleet planner show modeled employee seats independently of peak requests and retained sessions. Switching to Normal asks for confirmation before replacing the imported assumptions with defaults. The [company frontend handoff](docs/UNFINISHED_TASKS.md#company-frontend-handoff) describes the workflow.
+
+The local browser reproduced both seat controls and the private output-volume sensitivity, including the modeled monthly output, three cost equivalents and the applied fleet request. Public fixtures use synthetic inputs. The company-wide LiteLLM export, matched invoices and publication permission are still pending.
+
+Verification on 2026-12-06 passed with 1,051 Python tests, 13 skips and three expected failures. All 103 Chromium cases passed with snapshot updates disabled. The 34 frontend component tests, three launcher tests, frontend build, lint, type checks, OpenAPI type check and catalog validation passed. The staged-index checksum matched the starting value.
+
+**Company billing follow-up, 2026-12-05.** Confirmed the November reporting year, corrected the private spend reference and reconciled updated tier and model views. The private baseline records the provider billing and individual key-cap setup, the model-cost gap and refreshed break-even thresholds. The LiteLLM workload export, invoice details and publication permission are pending. See C-106.
+
+**Backlog continuation, 2026-12-05.** Completed the 21-case [thesis sensitivity study](thesis/manuscript.md#53-scenario-sensitivity) with both SAW and TOPSIS. Preserved the [case inputs, rankings and evidence status](docs/evidence/thesis_sensitivity_2026-12-05.json.gz). Added the Swiss Safe and Penkin examples to the manuscript and reviewed narrower public Spark, Mac and cache observations. Strict calibration screened all 13 existing observations and found zero comparable rows. [Public evidence follow-up](docs/BENCHMARK_EVIDENCE_MATRIX.md#public-evidence-follow-up-2026-12-05)
+
+Corrected the Kimi K3.1-Pro and Qwen3.8 Flash Next license labels. Apple's German offer for the exact 256 GB Mac Studio is EUR 12,429. At the catalog exchange rate the eight-Mac hardware subtotal is USD 111,015.83, above the default purchase cap. The private company comparison uses the refreshed catalog price. See C-104 and C-105. Full Python verification passed with 1,051 passes, 13 skips and three expected failures. Chromium covered 99 passes in the full replay and one passing targeted replay after updating two desktop screenshots. Catalog validation, API type drift and manuscript rendering passed. The [pending tasks](docs/UNFINISHED_TASKS.md) record the remaining measurement, billing and supplier inputs.
+
+**Company and manuscript review, 2026-12-05.** Recomputed the private Power BI reconciliation and verified the saved schema-2 scenario through validation, sizing and evaluation. Updated the manuscript's company evaluation protocol and recorded the remaining work in the [thesis paper TODOs](docs/UNFINISHED_TASKS.md#thesis-paper-todos). Reproduced the draft's Spark memory and enterprise fleet results and verified 19 rendered bibliography entries and 34 repository links. The independent Python run passed with 1,047 passes, 13 skips and three expected failures. The later private follow-up confirmed the reporting year. The matching invoice, LiteLLM export and thesis publication permission remain open.
+
+**Company baseline, 2026-12-05.** The private reconciliation and provisional November spend reference are in `reports/company_dss_baseline_2026-12-05.txt`. The separate `reports/company_dss_scenario_2026-12-05.json` is a schema-2 output-volume sensitivity. The local validate, size and evaluate endpoints accepted it. See C-103 and the [company data intake](docs/UNFINISHED_TASKS.md#company-data-intake). The matching spend scope, LiteLLM workload and publication permission are pending.
+
+The private baseline also records conditional deployment costs and break-even thresholds against avoidable spend. The DSS returned no evidence-backed recommendation for the provisional scenario.
+
+Verification covered the reconciliation arithmetic, scenario endpoints and staged-index checksum. The full Python suite passed with 1,047 passes, 13 skips and three expected failures.
+
+**Thesis evidence, 2026-12-05.** Reviewed the supplied posts on Qwen3.8-27B NVFP4 QAD, GLM-5.3-Flash Flare cold start and Requesty prompt-cache reads. Checked exact checkpoint file sizes and provider documentation, regenerated the thesis bibliography and recorded C-101/C-102. The [manuscript draft](thesis/manuscript.md) incorporates the three cases. [Evidence review](docs/BENCHMARK_EVIDENCE_MATRIX.md#quantized-checkpoints-cold-start-and-prompt-cache-expiry-2026-12-05)
+
+Verification covered 1,047 Python passes, 13 skips and three expected failures. Bibliography and citation checks, schema export and catalog validation passed.
+
+**Ranking and fleet triage, 2026-12-05.** Aligned numeric headings with their values in SAW and TOPSIS and exposed the applied context, cache and monthly output assumptions in the selected candidate evidence. Reproduced the 500-seat Agentic Coding cutoff at 83/84 peak requests. Ranking now shows modeled fleets when a single purchased deployment fails even if a rental remains in the table. The 84-request comparison includes one eight-GPU Blackwell or two four-GPU replicas at $142,912 in hardware, and two Hetzner GEX430 packages at $490,230.59 in catalog rent and setup over 60 months. Full fleet prices and loaded serving remain unresolved. [UI bug triage](docs/UNFINISHED_TASKS.md#ui-bug-triage)
+
+Verification passed with 1,047 Python tests, 13 skips and three expected failures, 100 Chromium cases and 34 frontend component tests. The fleet checks include Normal and Expert parity, stale responses, the 1/7/8 Mac cases, the 512 GB comparison and the 188/189-seat cutoff. Catalog validation, mypy, scoped Ruff, frontend lint, types, build and generated API checks passed. Scenario schema 2 and the starting staged-index hash were verified.
+
+**Fleet capacity correction, 2026-12-05.** The GLM 5.3 Flash FP16 latent cache component uses 1.441792 GB per full 128,000-token request. On the 256 GB Mac Studio, the modeled 95.38 GB cache pool gives an upper bound of 66 such contexts per replica. Ranking and the planner now distribute the declared peak across replicas, check monthly output, and price the count being evaluated. At 2,000 seats and 500 simultaneous requests, eight 256 GB Macs are the first fleet to meet both modeled constraints. The original hardware estimate was $84,845.07 using the seed price, since replaced by C-105. The 512 GB option has a sourced memory comparison and still needs matching serving evidence. [Fleet calculation](docs/UNFINISHED_TASKS.md#mac-studio-fleet-calculation)
+
+Verification covered 1,045 passing Python cases across the full run and its documentation recheck, with 13 skips and three expected failures. Chromium covered 95 passing cases across the full replay and an isolated audit retry. All 34 component tests, three launcher tests, source lint, mypy, catalog validation and schema checks passed. The audit and self-managed screenshots were refreshed after reviewing the formula label and GLM capacity changes.
+
+**Enterprise recommendations, 2026-11-27.** Ranking in Normal and Expert evaluates complete local replicas against the applied workload. The peak is editable in both modes and defaults to five. For the 2,000-seat, 500-request reference case, seven active four-GPU replicas are the memory lower bound. The $500,192 hardware estimate exceeds the $100,000 one-time budget. Monthly output sizing requires matched successful throughput at the proposed replica load. The current catalog leaves that bound unresolved. [Workflow and acceptance](docs/UNFINISHED_TASKS.md#enterprise-recommendations-in-normal-and-expert)
+
+The full Python run passed with 1,025 passes, 13 evidence skips and three historical expected failures. Frontend verification covered 34 component tests and all 94 Chromium cases, including the two 2,000-seat workflows, mode switches, delayed responses, spare counts and the 188/189-seat cutoff. Visual checks covered both themes and mobile and desktop widths. Schema exports, generated API types, strict mypy, source lint and catalog validation passed.
+
+The replay with snapshot updates disabled passed 93 cases on its first run. The remaining mobile accounting screenshot passed with all nine accounting cases after its test waited for scenario evaluation before scrolling. The accounting baselines were preserved. Repository-wide Ruff includes pre-existing findings in archived evidence scripts.
+
+**Modeled enterprise fleet planning, 2026-11-26:** the React view carries the
+applied scenario from an empty recommendation into `POST /api/v1/fleet`.
+For 2,000 employee seats, 500 peak requests and eight retained sessions,
+Qwen3.8 Flash Next INT2 on four RTX PRO 6000 GPUs gives 83 modeled request
+slots per replica. The memory bound is seven active replicas and 28 GPUs
+with zero spares. Ideal balance rounds up to 72 peak requests per replica.
+The cost form prices an explicit active count and spares. A catalog hardware
+estimate can flag a budget exceedance while complete totals remain unknown.
+Retained-state placement, loaded service, task quality and failover still
+need evidence. Agentic Coding retains the 188/189-seat cutoff. See the
+[fleet workflow and limits](docs/UNFINISHED_TASKS.md#enterprise-fleet-planning).
+
+Verification passed with 1,010 Python tests, 13 evidence skips and three
+historical expected failures. All 34 frontend component tests passed. Browser
+coverage includes 87 passes in the full run and two passing rechecks on the
+final build after the mobile layout fix. No snapshots were updated. Strict
+mypy, scoped Ruff, catalog validation, frontend lint, types and build, and
+OpenAPI drift checks passed. The staged index and evidence archive hashes
+matched their starting values.
+
+**Enterprise capacity reproduction, 2026-11-26:** engine 0.1.11 admits one
+default Agentic Coding candidate at 188 seats and none at 189. The default
+peak stays at five requests. The last candidate crosses its modeled monthly
+token limit. Before the fleet panel was added, a standalone calculation gave
+a memory-only bound of seven four-GPU replicas for 2,000 seats and 500 peak
+requests. Loaded capacity remained unresolved.
+[Reproduction and scope](docs/ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md#current-188-seat-cutoff-and-2000-seat-fleet-case)
+
+**Thesis evidence, 2026-11-26:** ingested the Swiss Safe two-GPU DeepSeek case
+and Penkin's resident-agent rental sensitivity in the thesis references. The
+pinned Swiss Safe cards clarify active generation throughput and the revised
+quality count. Silicon Data's dated rates reproduce all five server rents.
+See [thesis evaluation notes](thesis/thesis_notes.md#case-studies-for-the-evaluation-design)
+and C-098/C-099. The [evidence matrix](docs/BENCHMARK_EVIDENCE_MATRIX.md#swiss-safe-and-penkin-evidence-2026-11-26)
+records the scope and remaining run facts. The Phase 6 trace pair is still open.
+
+**Phase 6 trace intake, 2026-11-26:** the offline JSONL reconciler derives
+successful output throughput, client p95 TTFT and attempt outcomes from a
+drained run. Synthetic Spark and API traces verify the denominator, timing
+cohort, retry and timeout accounting. Google documents the Sonnet 5.5 EU
+multi-region route. Eligible paired primary traces are still missing.
+See the [trace format and evidence review](docs/REMODELING_PHASE6_TRACES_2026-11-26.md)
+and the [intake restart](docs/START_NEXT_SESSION_2026-11-26_PHASE6_TRACES.txt).
+The full Python suite passed with 1,003 passes, 13 skips and three historical
+expected failures. Ruff, strict mypy and catalog validation passed. The staged
+index and all 265 archived evidence files matched their starting checksums.
+
+**Phase 6 versioned API evidence, 2026-11-26:** engine/result 0.1.11 and
+scenario schema 2 match a commercial endpoint to its declared revision,
+provider, region, service tier, route, gateway and offered load. A matched
+run supplies successful throughput, client p95 and terminal counts.
+Public sources establish API endpoint leads and narrower Spark observations.
+The paired same-run traces remain missing. See C-097, the
+[API record](docs/REMODELING_PHASE6_API_2026-11-26.md) and the
+[trace restart](docs/START_NEXT_SESSION_2026-11-26_PHASE6_TRACES.txt).
+Python verification across passing groups totals 977 passes, 13 evidence
+skips and three historical expected failures. The 500 ms timing check passed
+in isolation after an initial 539 ms median. All 34 frontend component tests
+and the catalog and type checks passed. The staged index checksum matched.
+
+**Phase 6 loaded service, 2026-11-26:** engine/result 0.1.10 matches an exact
+single-node artifact and runtime to a declared offered load. Scenario schema
+remains 2. The matched run tracks successful output throughput, per-request
+decode, p95 TTFT and terminal outcomes separately. A matched p95 can answer the
+declared latency threshold. Overall loaded service remains unknown. Synthetic
+regressions reuse the five-request Spark case. The primary run facts are still
+missing. See C-096, the [Phase 6 record](docs/REMODELING_PHASE6_2026-11-26.md)
+and the [evidence restart](docs/START_NEXT_SESSION_2026-11-26_PHASE6_EVIDENCE.txt).
+Full Python verification reports 959 passes, 13 evidence skips and three
+historical expected failures. All 34 frontend component tests, catalog
+validation, OpenAPI type drift, frontend type checking, strict mypy and scoped
+Ruff checks passed. The staged index matched its original SHA-256.
+
+**Phase 5 single-device joint memory, 2026-11-26:** engine/result 0.1.9 and
+scenario schema 2 add an opt-in planning check for one DGX Spark. It counts
+peak-active and parked KV and workspaces once per distinct session in one pool.
+The saved 25-seat case models 106.77 GB of 115.2 GB with overlap five and
+external workspaces, or 138.77 GB with those workspaces in the pool. The latter
+excludes the Spark INT2 candidate under the declared assumptions. Joint
+residency and loaded-service evidence remain unknown. See C-095 and the
+[Phase 5 record](docs/REMODELING_PHASE5_2026-11-26.md).
+Clean verification covers 931 Python passes, 13 evidence skips, 3 historical
+expected failures, 34 component passes and all 87 browser cases without snapshot
+updates. Resume with the [Phase 6 prompt](docs/START_NEXT_SESSION_2026-11-26_PHASE6.txt).
+
+**Phase 4 Pi evidence pass, 2026-11-26:** reconciled 560 task rows from eight
+published Pi runs. The paired thinking-off results are 20/51 to 33/51 on
+SWE-bench Pro hard-51 and 34/86 to 48/86 on Terminal-Bench 2.1. The four-way
+Terminal-Bench comparison uses 83 tasks. The publisher confirms BF16 vLLM
+serving and attributes the earlier SWE-bench scores to a tunnel outage and
+subsequent reruns. Trials with version metadata identify Pi 1.5.2. A serving
+manifest linking the published runs to exact input revisions and the deployed
+merge remains the catalog blocker. See C-094 and the
+[run audit](docs/REMODELING_PHASE4_2026-11-17.md#pi-adapter-run-evidence-2026-11-26).
+
+**Analytical batching correction, 2026-11-26:** engine/result 0.1.8 uses
+the minimum of declared peak requests, resident memory slots and the existing
+batch cap across nodes. Scenario schema remains 2. The saved 25-seat Spark INT2
+case uses five streams and reports 65.4% modeled monthly token load, with
+198.953 aggregate TPS and 126,056,646 modeled monthly capacity tokens. Its eight
+retained sessions, 82.5M demand and deployment costs are unchanged. Matched
+measurements still take precedence. The default recommendation now admits
+26 candidates instead of 35 because nine fall below its modeled users-served
+threshold. See C-091 and the [batching checkpoint](docs/START_NEXT_SESSION_2026-11-26.txt).
+
+The browser verification covers all 86 cases across the initial run and
+no-update rechecks of the affected cases, including the eight Spark layouts.
+All 34 frontend component tests pass. Scoped Ruff and formatting, mypy,
+catalog validation, OpenAPI type drift, and frontend types, lint and build pass.
+The refreshed live snapshots retain the previous versions in the staged index.
+Python coverage totals 920 passes across the full run and two targeted reruns,
+with 13 evidence skips and 3 historical xfails. The full run measured a 538 ms
+median during browser verification and had collected the earlier evidence
+digest before the final source update. Both affected tests passed in the
+isolated rerun with the original 500 ms threshold and final evidence digest.
+
+**Video evidence, 2026-11-26:** YT-23 and YT-24 are recorded in specs 01, 03,
+04 and 06 with pinned publisher cards and separate demo leads. C-092/C-093
+record the scope of the published comparisons and corrections to the proposed
+memory rung. The new seed entries and schema values are research candidates.
+
+**Evidence and thesis references, 2026-11-26:** reviewed the Qwen3.8-27B Pi
+adapter and Taalas HC1 posts against primary sources. The Pi adapter is a lead
+for a pinned, harness-specific Phase 4 case. HC1 illustrates a fixed-model
+deployment class for future evaluation. The earlier Surogate case and both
+new leads are cited in `thesis/literature.bib` and `thesis/thesis_notes.md`.
+The generated catalog bibliography is sourced from `data/sources.json`.
+The three internal bibliography links resolve, and 78 thesis, continuity and
+contract checks pass, including the previously failing bibliography check.
+See the [phase 4 evidence review](docs/REMODELING_PHASE4_2026-11-17.md)
+and C-089/C-090.
+
+**Phase 4 continuation, 2026-11-22:** engine/result 0.1.7 attaches task
+observations when a selected local catalog artifact and a declared task evaluation
+match exactly. Fixed the first increment's regression for legacy performance
+observations with omitted artifact fields. Current planning and task verdicts
+retain their evidence boundaries. The 8× RTX 5090 LinkedIn post matches the
+archived Surogate case and is relevant to joint memory and loaded service.
+Verification across Python groups: 917 passes, 13 evidence skips, 3 historical
+xfails and one unrelated, pre-existing bibliography validation failure. Five
+browser behavior checks pass against a fresh backend.
+See [the phase 4 record](docs/REMODELING_PHASE4_2026-11-17.md) and C-088.
+
+**Phase 4 bounded increment, 2026-11-17:** benchmark conditions can now carry
+distinct artifact and pack revisions; task evaluation records retain evaluation
+version, harness, sample/repetition counts and success/error counts. Validation
+requires run-linked task evidence to name an exact artifact revision, and model-level
+reference quality resolution skips these artifact task records. Existing catalog
+rows remain unchanged because none has run-linked artifact identity/count evidence.
+No exact-artifact verdict, new catalog observation or ranking/calibration policy was
+added. Focused affected verification: 70 tests, strict mypy, API type drift, catalog
+validation, and scoped lint/format pass. See
+[the phase 4 record](docs/REMODELING_PHASE4_2026-11-17.md) and C-087. Phase 4
+continues with sourced artifact profiles and exact-match quality resolution.
+
 **Phase 3 continuation, 2026-11-17:** researched the intended small Qwen4 first;
 its exact identity/release is still unresolved, so no catalog specifications were
 invented. Implemented explicit workload/deployment semantics, scenario schema 2
 and engine/result 0.1.6. Legacy imports preserve prior behavior; shared-server
 ownership is independent of enterprise/self-managed costs. Retained overlap,
 occupied prompt, token quantiles, arrival descriptors and TTFT statistic are explicit.
-Dedicated/fleet calculations stay gated pending later integration; scalar timing
+Dedicated and fleet calculations were gated at this checkpoint. Scalar timing
 cannot satisfy a percentile target. See
 [the phase 3 record](docs/REMODELING_PHASE3_2026-11-17.md) for scope, proof and limits.
 Full Python native exit 0: 906 passed / 13 evidence skips / 3 historical xfails.
 Static/type/build checks and 34 component tests pass. All 86 browser cases are
 covered: 74 unchanged cases from the full run plus 12 final no-update visual
 checks after reviewed baseline/hover corrections. Proof is in
-`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next.
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 continues; see the bounded
+artifact/task-evidence contract increment below.
 Preserve all earlier Milestone A/evidence proof,
 staging, logs and unknowns. No paid inference, rentals, weights, commit or push.
 
@@ -406,6 +667,7 @@ Task 4 summary: Task 4 replaced the seed subset with the curated MVP catalog: 9 
 ## Decisions Log
 | Date | Decision | Rationale | Affects |
 |---|---|---|---|
+| 2026-11-26 | C-095: make the first joint-memory check opt-in for one declared shared pool | The saved Spark workload leaves session overlap and placement unspecified. Declared placements can produce different admission outcomes. | Phase 5, engine/result 0.1.9 |
 | 2026-11-11 | C-060: require simultaneous resident peak capacity | Author chose simultaneous capacity; monthly utilization and average hybrid routing do not establish peak slots. Rentals prefer a precision that covers the full peak. Loaded latency still needs measurements. | U-05, Req 28.1/2/5/7; engine 0.1.4 |
 | 2026-11-06 | D-01: catalog numbers use `Sourced[T]` (value, source_id, tier, accessed, note); money uses `Money` | One provenance mechanism for JSON, contracts, validator and audit drawer (design.md "Key Design Decisions") | 8.3, 8.5, 12.3 |
 | 2026-11-06 | D-02: a JSON number is covered if it or an ancestor object carries source_id + tier + accessed | Record-level provenance for benchmarks, fx.json, popularity and workload files | 8.3, 8.5, 14.1 |
@@ -514,6 +776,27 @@ Task 4 summary: Task 4 replaced the seed subset with the curated MVP catalog: 9 
 
 ## Changelog
 
+2026-12-06: released the workstation capacity, hybrid resale, saved engine
+settings and long-prompt API pricing corrections in engine 0.1.12. Replayed
+all 21 thesis cases and recorded the final software verification.
+See C-107 through C-109 and the [December 6 archive](docs/evidence/thesis_sensitivity_2026-12-06.json.gz).
+
+2026-11-26: added offline reconciliation of one run per JSONL trace and tested
+both synthetic arms of the 25-seat operating point. The primary trace pair
+and catalog admission are pending.
+
+2026-11-26: added versioned commercial endpoint matching and global/EU route
+isolation. Regenerated contracts and recorded the remaining request-trace gaps
+under C-097.
+
+2026-11-26: added exact offered-load selection, same-run throughput, p95 and
+outcome reporting, percentile filtering and regenerated contracts. Recorded
+the Spark evidence gaps and synthetic verification under C-096.
+
+2026-11-26: added the single-device joint-memory policy, its sourced Spark
+hardware flag, conditional recommendation filter, Expert and simulator views,
+and refreshed the public contracts. See the Phase 5 record and Phase 6 restart.
+
 2026-11-17: C-086 / phase 3 adds schema-2 migration and explicit workload/deployment
 semantics, guarded topology intentions, occupied prompt matching and percentile
 unknown handling, Expert controls and disclosures. Research priority completed
@@ -585,7 +868,7 @@ handoff for verification and the exact remaining dependencies.
 | CSV export delivers one ZIP with two CSV files instead of two downloads | C-012 |
 | Recruiting delays are stored as whole months rounded up (8 / 7 / 3 / 4) instead of the spec 03 decimals | C-016 |
 | Custom open-weights licenses of Qwen 3.8 Flash Next and Kimi K3.1 Pro are stored as `MIT` (no fitting `LicenseType` member) | C-015, C-017 |
-| DGX Spark is sized as `discrete` memory (115.2 GB usable instead of ~118 GB) | C-024 |
+| DGX Spark retains the legacy `discrete` usable-memory rule (115.2 GB). The optional joint check records one coherent CPU/GPU pool. | C-024, C-095 |
 | Gemma 4 12B, gpt-oss-120b and Gemini 3.1 Pro have no quality score and fail every Quality_Floor | C-025 |
 | Start page shows 6 rentals instead of the 2 of the Task 4 demo (extra EU providers added at the user's request) | C-031 |
 | Most hardware street prices stay spec 03 assumptions (not web-verified) | C-032 |
@@ -597,64 +880,38 @@ handoff for verification and the exact remaining dependencies.
 | The TCO_Engine derives the target context from the sizing result; the eviction wait time ignores β_backend | C-039 |
 | Baseline C does not list the gateway-fee source id | C-040 |
 
-| Hybrid and on-premise timelines share the resale adjustment to preserve the 100% local boundary | C-041 |
+| Hybrid ranking, budget checks and timelines use the local resale credit when enabled | C-041, C-108 |
 | Hybrid filtering requires explicit component facts and reduced local demand; rental host RAM is a server total | C-042, C-043 |
 | Low utilization is a caution rather than an API-cost verdict; actual matched-horizon costs determine the comparison | C-044 |
 
 ## Next Step
 
-No not-started task remains in original MVP Tasks 1-13; U-02 through U-08 remain open.
-
-Continue phase 4 artifact/task identity. Bounded phase 3 verification is complete.
-Read docs/REMODELING_PHASE3_2026-11-17.md; phase 3 contracts/controls are delivered,
-while joint overlap placement, loaded-service capacity and dedicated/fleet integration
-remain phases 5-7. Do not repeat completed Milestone A or fleet primitives.
-The small-Qwen4 identity check ran first; reuse its saved unresolved result unless
-the author supplies a new exact official model link. No catalog entry was added.
-Preserve old imports, measured-first matching, simultaneous resident peaks, staging,
-all archives/failed logs and unknowns. No paid inference, rentals, weights, commit/push.
+The December 7 contributions and Memory fit follow-up is complete. Step 6
+remains open. Start by obtaining the same-run Spark and Google Cloud EU
+operator bundles for the five-cold-submission protocol. The latest evidence
+matrix records the independent calibration, company data, fleet and quote
+inputs that can be acquired in parallel.
+[UI verification](docs/UNFINISHED_TASKS.md#december-7-contributions-and-memory-fit-follow-up) · [Latest evidence intake](docs/THESIS_VALIDATION_PLAN_2026-12-06.md#december-7-continuation)
 
 ## Next Session Prompt
+
 ```text
-Resume work in C:\TUM\Thesis\AI_TCO_DSS.
-Read progress.md first, then docs/REMODELING_PHASE3_2026-11-17.md,
-docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md,
-docs/REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md and docs/UNFINISHED_TASKS.md.
-Read CLAUDE.md, .kiro/specs/ai-tco-dss-mvp/requirements.md,
-.kiro/specs/ai-tco-dss-mvp/design.md and .kiro/specs/ai-tco-dss-mvp/tasks.md,
-then docs/REMODELING_PLAN_2026-11-17.md.
-Milestone A phases 1-2 are complete; phase 3 workload/deployment semantics is now
-implemented and verified, engine/result 0.1.6, scenario schema 2. Reuse its proof:
-906 Python passes / 13 skips / 3 historical xfails; 34 component tests; browser
-coverage 74 other cases + 12 final no-update visual checks (86 cases total).
-Continue phase 4 exact artifact/task identity in bounded increments. Do not repeat
-completed work or broaden calibration/fleet claims from passing software checks.
-Preserve schema-2 migration: old unversioned imports keep legacy-catalog behavior;
-explicit shared-server prices one selected deployment independently of cost model.
-Dedicated-per-employee and complete-replica-fleet intent round-trips, but calculations
-must remain blocked until workload allocation/joint state/cost integration exists.
-Retained sessions remain fleet-wide; nullable overlap is declared, not deduplicated.
-Occupied effective prompt is distinct from monthly means and target context capacity.
-Token quantiles and arrival descriptors are descriptive, not a queueing/service model.
-Current scalar timing cannot satisfy p50/p95/p99 targets. Keep these checks unknown.
-The small-Qwen4 priority was checked first; read
-docs/QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md. Exact small identity/revision/release
-remains unresolved; the primary Nov 16 announcement still calls smaller open weights
-forthcoming. Reuse that bounded check unless a new official model link is supplied.
-No model was added and no Max score/specification was transferred to a small artifact.
-The saved 25-seat Spark INT2 case still has five peak requests, eight retained agents,
-37.1% monthly modeled token load and ten formula streams. Phase 6 batching correction,
-phase 5 joint memory, quality and loaded SLA remain pending. Ranking is provisional.
-Preserve measured-first matching and simultaneous resident peak policy.
-No minimum-precision policy, guessed quality multiplier or fixed users/machine rule.
-Reuse plan_fleet/cost_fleet. Mac purchase options remain M5 only.
-No hardware rental, paid inference or model-weight download. No benchmark machine.
-Preserve staging, archives, failed/interrupted logs, unknowns and unrelated files.
-Never commit/push, unstage prior work, rewrite history/evidence or print/test secrets.
-The old 5173/8000 development session was preserved; inspect listeners and restart
-its backend before expecting the new contract. Isolated browser servers use 8011.
-Update continuity/correction records after implemented changes and affected checks.
-No not-started task remains in original MVP Tasks 1-13; U-02 through U-08 remain open.
-Completed priority in this session (reuse its saved outcome):
-Research the intended small Qwen4 model first, then continue implementation.
+Resume in C:\TUM\Thesis\AI_TCO_DSS. Read progress.md first, then CLAUDE.md and
+the relevant requirements.md, design.md and tasks.md under .kiro/specs/ai-tco-dss-mvp.
+No not-started task remains in original MVP Tasks 1-13. Use the React/TypeScript app
+with npm run dev.
+
+For UI continuity, see the December 7 contributions and Memory fit follow-up
+in docs/UNFINISHED_TASKS.md. It records the screenshot controls and the 200-seat,
+35-peak RTX GPU count search. Reuse those controls when the related behavior changes.
+
+Step 6 remains open for new evidence. When matched Spark or API traces arrive,
+use the existing trace protocol and Step 6 in docs/THESIS_VALIDATION_PLAN_2026-12-06.md.
+The latest evidence matrix records who can supply the two trace bundles,
+resident calibration samples, exact-pack quality and tool results, private
+LiteLLM and invoice exports, M5 retained-state and failover evidence, and
+complete RTX quotes. Use the same-period company inputs for the cache cost
+sensitivity and obtain publication permission for company figures. Keep inputs
+in ignored storage and preserve the staged index and both dated sensitivity
+archives.
 ```

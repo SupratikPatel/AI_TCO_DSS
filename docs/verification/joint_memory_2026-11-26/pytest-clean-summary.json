@@ -1,0 +1,43 @@
+{
+  "exit_code": 0,
+  "totals": {
+    "passed": 931,
+    "failed": 0,
+    "skipped": 13,
+    "xfailed": 3,
+    "error": 0
+  },
+  "groups": {
+    "timing": {
+      "exit_code": 0,
+      "result": "1 passed, 1 warning in 3.83s",
+      "counts": {
+        "passed": 1
+      }
+    },
+    "calibration-integration": {
+      "exit_code": 0,
+      "result": "30 passed, 13 skipped, 1 deselected, 3 xfailed, 1 warning in 78.22s (0:01:18)",
+      "counts": {
+        "passed": 30,
+        "skipped": 13,
+        "deselected": 1,
+        "xfailed": 3
+      }
+    },
+    "unit": {
+      "exit_code": 0,
+      "result": "770 passed, 1 warning in 91.67s (0:01:31)",
+      "counts": {
+        "passed": 770
+      }
+    },
+    "property": {
+      "exit_code": 0,
+      "result": "130 passed in 306.40s (0:05:06)",
+      "counts": {
+        "passed": 130
+      }
+    }
+  }
+}

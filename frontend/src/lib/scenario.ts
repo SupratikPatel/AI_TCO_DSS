@@ -1,12 +1,27 @@
 import type { Schema, Scenario } from '../api/client';
 
 export const validUsers = (users: number) => Number.isInteger(users) && users >= 1 && users <= 100000;
+export const validPeak = (peak: number) => Number.isSafeInteger(peak) && peak >= 1;
 
 // Normal mode always starts from Python defaults. Preset weights are resolved in Python.
 export function normalScenario(defaults: Scenario, draft: Scenario): Scenario {
-  return { ...defaults, workload: { ...defaults.workload, active_users: draft.workload.active_users },
+  return { ...defaults, workload: { ...defaults.workload, active_users: draft.workload.active_users, peak_concurrent_requests: draft.workload.peak_concurrent_requests },
     financials: { ...defaults.financials, cost_model: draft.financials.cost_model ?? 'enterprise' },
-    decision: { ...defaults.decision, use_case: draft.decision.use_case, preset: draft.decision.preset, weights: null, method: 'saw' } };
+    decision: { ...defaults.decision, use_case: draft.decision.use_case, preset: draft.decision.preset, max_rtx_pro_6000_gpus: draft.decision.max_rtx_pro_6000_gpus, weights: null, method: 'saw' } };
+}
+
+export function restoredSettings(draft: Scenario, presetDefaults: Scenario): string[] {
+  const restored: string[] = [];
+  for (const group of ['workload', 'sizing', 'financials', 'decision', 'deployment'] as const) {
+    const current = draft[group] ?? {};
+    for (const [name, value] of Object.entries(presetDefaults[group] ?? {})) {
+      if (JSON.stringify(Reflect.get(current, name)) === JSON.stringify(value)) continue;
+      const setting = name.replaceAll('_', ' ');
+      const display = value == null ? 'unset' : typeof value === 'object' ? 'preset defaults' : String(value);
+      restored.push(`${setting} → ${display}`);
+    }
+  }
+  return restored;
 }
 
 export function expertScenario(scenario: Scenario, presets: Schema['SimulationOptions']['preset_weights']): Scenario {

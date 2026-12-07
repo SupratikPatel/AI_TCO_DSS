@@ -85,6 +85,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/fleet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Fleet */
+        post: operations["fleet_api_v1_fleet_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -245,6 +262,30 @@ export interface components {
             /** Value */
             value: number;
         };
+        /**
+         * ApiEndpointIdentity
+         * @description Identity of a served model on a specific provider route and service tier.
+         */
+        ApiEndpointIdentity: {
+            /** Endpoint Id */
+            endpoint_id: string;
+            gateway_type: components["schemas"]["GatewayType"];
+            /** Model Id */
+            model_id: string;
+            /** Provider */
+            provider: string;
+            /** Region */
+            region: string;
+            /** Revision */
+            revision: string;
+            /**
+             * Route
+             * @enum {string}
+             */
+            route: "global" | "eu-pinned";
+            /** Service Tier */
+            service_tier: string;
+        };
         /** ApiError */
         ApiError: {
             /** Code */
@@ -336,20 +377,22 @@ export interface components {
         /** BaselineResult */
         BaselineResult: {
             a_monthly: components["schemas"]["Metric"];
-            b_monthly: components["schemas"]["Metric"];
+            b_monthly: components["schemas"]["Metric"] | null;
             /** Baseline A Eligible */
             baseline_a_eligible: boolean;
             /** Baseline A Ineligibility Reasons */
             baseline_a_ineligibility_reasons: string[];
-            c_monthly: components["schemas"]["Metric"];
+            c_monthly: components["schemas"]["Metric"] | null;
             /** Compliance Tax Delta Monthly */
-            compliance_tax_delta_monthly: number;
+            compliance_tax_delta_monthly: number | null;
             /**
              * Currency
              * @default USD
              * @constant
              */
             currency: "USD";
+            /** Pricing Issue */
+            pricing_issue?: string | null;
             /** Reference Model Id */
             reference_model_id: string;
         };
@@ -357,6 +400,12 @@ export interface components {
         BenchmarkConditions: {
             /** Accelerator Memory Gb */
             accelerator_memory_gb?: number | null;
+            api_endpoint?: components["schemas"]["ApiEndpointIdentity"] | null;
+            arrival?: components["schemas"]["ArrivalPattern"] | null;
+            /** Artifact Id */
+            artifact_id?: string | null;
+            /** Artifact Revision */
+            artifact_revision?: string | null;
             /** Cache State */
             cache_state?: string | null;
             /** Concurrency */
@@ -366,16 +415,22 @@ export interface components {
             model_revision?: string | null;
             /** Nodes */
             nodes?: number | null;
+            /** Occupied Context Tokens */
+            occupied_context_tokens?: number | null;
             /** Optimized Backend */
             optimized_backend?: boolean | null;
             /** Output Tokens */
             output_tokens?: number | null;
+            /** Pack Revision */
+            pack_revision?: string | null;
             /** Prompt Cache Hit Rate */
             prompt_cache_hit_rate?: number | null;
             /** Protocol */
             protocol?: string | null;
             /** Quantization */
             quantization?: string | null;
+            /** Quantization Pack */
+            quantization_pack?: string | null;
             /** Residency */
             residency?: ("resident" | "offload") | null;
             /** Runtime */
@@ -392,7 +447,44 @@ export interface components {
          * BenchmarkMetric
          * @enum {string}
          */
-        BenchmarkMetric: "decode_tps" | "prefill_tps" | "aggregate_tps" | "ttft_s" | "aa_index_v5" | "terminal_bench" | "swe_bench";
+        BenchmarkMetric: "decode_tps" | "prefill_tps" | "aggregate_tps" | "successful_output_tps" | "ttft_s" | "aa_index_v5" | "terminal_bench" | "swe_bench";
+        /** BenchmarkRecord */
+        BenchmarkRecord: {
+            /**
+             * Accessed
+             * Format: date
+             */
+            accessed: string;
+            conditions?: components["schemas"]["BenchmarkConditions"] | null;
+            /** Configured Context Tokens */
+            configured_context_tokens?: number | null;
+            /** Context Tokens */
+            context_tokens?: number | null;
+            /** Engine */
+            engine?: string | null;
+            /** Hardware Id */
+            hardware_id?: string | null;
+            loaded_service?: components["schemas"]["LoadedServiceRun"] | null;
+            metric: components["schemas"]["BenchmarkMetric"];
+            /** Model Id */
+            model_id: string;
+            /** Note */
+            note?: string | null;
+            precision?: components["schemas"]["PrecisionFormat"] | null;
+            /** Prompt Tokens */
+            prompt_tokens?: number | null;
+            /** Source Id */
+            source_id: string;
+            task_evaluation?: components["schemas"]["TaskEvaluation"] | null;
+            tier: components["schemas"]["SourceTier"];
+            /**
+             * Uncertainty Reasons
+             * @default []
+             */
+            uncertainty_reasons: string[];
+            /** Value */
+            value: number;
+        };
         /** CandidateEvaluation */
         "CandidateEvaluation-Input": {
             /**
@@ -404,6 +496,8 @@ export interface components {
             api_model_id: string | null;
             /** Archetype */
             archetype: string;
+            artifact?: components["schemas"]["Sourced_LocalArtifactProfile_"] | null;
+            artifact_task_evidence?: components["schemas"]["BenchmarkRecord"] | null;
             /** Candidate Id */
             candidate_id: string;
             /** Capex */
@@ -414,7 +508,7 @@ export interface components {
              */
             components: components["schemas"]["CandidateEvaluation-Input"][];
             /** Cost 60M */
-            cost_60m: number;
+            cost_60m: number | null;
             /** Eu Compliant */
             eu_compliant: boolean;
             /** Failures */
@@ -431,7 +525,7 @@ export interface components {
             /** Model Max Context Tokens */
             model_max_context_tokens?: number | null;
             /** Monthly Cost */
-            monthly_cost: number;
+            monthly_cost: number | null;
             /** Nodes */
             nodes: number | null;
             /** Notes */
@@ -468,6 +562,8 @@ export interface components {
             api_model_id: string | null;
             /** Archetype */
             archetype: string;
+            artifact?: components["schemas"]["Sourced_LocalArtifactProfile_"] | null;
+            artifact_task_evidence?: components["schemas"]["BenchmarkRecord"] | null;
             /** Candidate Id */
             candidate_id: string;
             /** Capex */
@@ -478,7 +574,7 @@ export interface components {
              */
             components: components["schemas"]["CandidateEvaluation-Output"][];
             /** Cost 60M */
-            cost_60m: number;
+            cost_60m: number | null;
             /** Eu Compliant */
             eu_compliant: boolean;
             /** Failures */
@@ -495,7 +591,7 @@ export interface components {
             /** Model Max Context Tokens */
             model_max_context_tokens?: number | null;
             /** Monthly Cost */
-            monthly_cost: number;
+            monthly_cost: number | null;
             /** Nodes */
             nodes: number | null;
             /** Notes */
@@ -595,6 +691,12 @@ export interface components {
         };
         /** DecisionOptions */
         DecisionOptions: {
+            api_benchmark_conditions?: components["schemas"]["BenchmarkConditions"] | null;
+            /**
+             * Max Rtx Pro 6000 Gpus
+             * @description Opt-in search limit for modeled sharded RTX PRO 6000 purchases
+             */
+            max_rtx_pro_6000_gpus?: number | null;
             /** @default saw */
             method: components["schemas"]["RankingMethod"];
             /** @default best-fit */
@@ -634,6 +736,86 @@ export interface components {
          * @enum {string}
          */
         ElectricityTariffTier: "de-industrial-bdew" | "de-office" | "eu-nordic";
+        /**
+         * EngineParameters
+         * @description Engine tunables; defaults live in `ai_tco_dss.settings` (design D-05).
+         */
+        EngineParameters: {
+            /** Aa Ratio Default */
+            aa_ratio_default: number;
+            /** Alpha Scaling */
+            alpha_scaling: [
+                components["schemas"]["InterconnectType"],
+                number
+            ][];
+            /** Batch Streams Cap Per Node */
+            batch_streams_cap_per_node: number;
+            /** Batching Contention */
+            batching_contention: number;
+            /** Calibration Tolerance Pct */
+            calibration_tolerance_pct: [
+                components["schemas"]["BenchmarkMetric"],
+                number
+            ][];
+            /** Claude Tokenizer Inflation */
+            claude_tokenizer_inflation: number;
+            /** Context Match Tolerance */
+            context_match_tolerance: number;
+            /** Delta Ctx Breakpoints */
+            delta_ctx_breakpoints: [
+                number,
+                number
+            ][];
+            /** Eta Dense */
+            eta_dense: number;
+            /** Eta Moe */
+            eta_moe: number;
+            /** Eviction Compute Price Per 1M Usd */
+            eviction_compute_price_per_1m_usd: number;
+            /** Eviction Events Per Month */
+            eviction_events_per_month: number;
+            /** Gamma Spec */
+            gamma_spec: [
+                components["schemas"]["SpeculativeMode"],
+                number
+            ][];
+            /** Hours Per Month */
+            hours_per_month: number;
+            /** Idle Warning Threshold */
+            idle_warning_threshold: number;
+            /** Mcp Prune Ratio */
+            mcp_prune_ratio: number;
+            /** Mega Session Slope */
+            mega_session_slope: number;
+            /** Mla Kv Bytes Per Token */
+            mla_kv_bytes_per_token: number;
+            /** Phi Format */
+            phi_format: [
+                components["schemas"]["RuntimeFormat"],
+                number
+            ][];
+            /** Risk Api Lockin */
+            risk_api_lockin: number;
+            /** Risk Missing Agreement */
+            risk_missing_agreement: number;
+            /** Risk Rental Lifecycle */
+            risk_rental_lifecycle: number;
+            /** Risk Support Years Cap */
+            risk_support_years_cap: number;
+            /** Risk Weight Fidelity */
+            risk_weight_fidelity: number;
+            /** Risk Weight Support */
+            risk_weight_support: number;
+            /** Thinking Multipliers */
+            thinking_multipliers: [
+                components["schemas"]["ThinkingEffortPreset"],
+                number
+            ][];
+            /** Utilization Threshold */
+            utilization_threshold: number;
+            /** Weight Overhead Factor */
+            weight_overhead_factor: number;
+        };
         /** EnterpriseFinancials */
         EnterpriseFinancials: {
             /**
@@ -752,6 +934,237 @@ export interface components {
             /** Threshold */
             threshold: string;
         };
+        /** FleetBudgetCheck */
+        FleetBudgetCheck: {
+            /** Limit Usd */
+            limit_usd: number;
+            /**
+             * Period
+             * @enum {string}
+             */
+            period: "one_time" | "60_months";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "exceeded" | "within_budget" | "unknown";
+        };
+        /** FleetCostComponent */
+        FleetCostComponent: {
+            /** Name */
+            name: string;
+            /** Quantity */
+            quantity: number;
+            /** Total Usd */
+            total_usd: number | null;
+            unit_cost: components["schemas"]["Money"] | null;
+        };
+        /** FleetCostResult */
+        FleetCostResult: {
+            /** Components */
+            components: components["schemas"]["FleetCostComponent"][];
+            /** Cost 60M Usd */
+            cost_60m_usd: number | null;
+            /** Limitation */
+            limitation: string;
+            /** Monthly Usd */
+            monthly_usd: number | null;
+            /** One Time Usd */
+            one_time_usd: number | null;
+            /** Unresolved */
+            unresolved: string[];
+        };
+        /**
+         * FleetDeployment
+         * @description Caller-selected complete replicas for accounting; no placement/SLA verdict.
+         */
+        FleetDeployment: {
+            /** Active Replicas */
+            active_replicas: number;
+            /** Employee Seats */
+            employee_seats: number;
+            /** Gpus Per Replica */
+            gpus_per_replica: number;
+            /** Spare Replicas */
+            spare_replicas: number;
+        };
+        /** FleetMemoryComparison */
+        FleetMemoryComparison: {
+            hardware: components["schemas"]["HardwareMemoryAlternative"];
+            /** Maximum Request Slots */
+            maximum_request_slots: number | null;
+            /** Minimum Replicas For Peak */
+            minimum_replicas_for_peak: number | null;
+        };
+        /** FleetOption */
+        FleetOption: {
+            /** Blockers */
+            blockers: string[];
+            /** Candidate Id */
+            candidate_id: string;
+            /** Hardware Id */
+            hardware_id: string;
+            /** Label */
+            label: string;
+            /** Model Id */
+            model_id: string;
+            /** Nodes */
+            nodes: number;
+            plan: components["schemas"]["FleetPlanResult"];
+            precision: components["schemas"]["PrecisionFormat"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "budget_exceeded" | "insufficient_capacity" | "provisional";
+        };
+        /**
+         * FleetOutputEstimate
+         * @description Conditional output capacity from the batching formula at a fixed global peak.
+         */
+        FleetOutputEstimate: {
+            /** Evaluated Active Replicas */
+            evaluated_active_replicas: number;
+            /** Fleet Output Tps */
+            fleet_output_tps: number;
+            /** Meets Monthly Demand */
+            meets_monthly_demand: boolean;
+            /** Minimum Active Replicas */
+            minimum_active_replicas: number | null;
+            /** Peak Limited Max Output Tps */
+            peak_limited_max_output_tps: number;
+            /** Requests Per Replica Ceil */
+            requests_per_replica_ceil: number;
+            /** Requests Per Replica Floor */
+            requests_per_replica_floor: number;
+            /** Single Replica Output Tps */
+            single_replica_output_tps: number;
+            /** Source Ids */
+            source_ids: string[];
+        };
+        /**
+         * FleetOutputObservation
+         * @description Monthly output check at a single measured operating point under ideal balance.
+         */
+        FleetOutputObservation: {
+            /** Active Replicas */
+            active_replicas: number;
+            /** Meets Monthly Demand */
+            meets_monthly_demand: boolean;
+            /** Run Id */
+            run_id: string;
+            /** Source Id */
+            source_id: string;
+            /** Successful Output Tps Per Replica */
+            successful_output_tps_per_replica: number;
+        };
+        /** FleetPlanRequest */
+        FleetPlanRequest: {
+            /** Active Replicas */
+            active_replicas?: number | null;
+            /** Hardware Id */
+            hardware_id: string;
+            /** Model Id */
+            model_id: string;
+            /**
+             * Nodes
+             * @default 1
+             */
+            nodes: number;
+            precision: components["schemas"]["PrecisionFormat"];
+            /** Prices */
+            prices?: {
+                [key: string]: components["schemas"]["Money"];
+            };
+            scenario: components["schemas"]["Scenario"];
+            /**
+             * Spare Replicas
+             * @default 0
+             */
+            spare_replicas: number;
+        };
+        /** FleetPlanResult */
+        FleetPlanResult: {
+            /**
+             * Budget Checks
+             * @default []
+             */
+            budget_checks: components["schemas"]["FleetBudgetCheck"][];
+            /** Catalog Hardware Subtotal Usd */
+            catalog_hardware_subtotal_usd?: number | null;
+            catalog_hardware_unit_price: components["schemas"]["Money"];
+            cost?: components["schemas"]["FleetCostResult"] | null;
+            deployment?: components["schemas"]["FleetDeployment"] | null;
+            /** Deployment Gpu Count */
+            deployment_gpu_count?: number | null;
+            /** Employee Seats */
+            employee_seats: number;
+            /** Ideal Peak Requests Per Active Replica */
+            ideal_peak_requests_per_active_replica: number | null;
+            /** Known 60 Month Usd */
+            known_60_month_usd?: number | null;
+            /** Known Monthly Usd */
+            known_monthly_usd?: number | null;
+            /** Known One Time Usd */
+            known_one_time_usd?: number | null;
+            /** Kv Gb Per Request */
+            kv_gb_per_request: number | null;
+            /** Kv Pool Gb */
+            kv_pool_gb: number;
+            memory_comparison?: components["schemas"]["FleetMemoryComparison"] | null;
+            modeled_output?: components["schemas"]["FleetOutputEstimate"] | null;
+            output_at_selected_count?: components["schemas"]["FleetOutputObservation"] | null;
+            /** Planning Active Replicas */
+            planning_active_replicas?: number | null;
+            /** Replica Issue */
+            replica_issue: string | null;
+            sizing: components["schemas"]["FleetSizingResult"];
+            sizing_input: components["schemas"]["FleetSizingInput"];
+            /** Usable Memory Gb */
+            usable_memory_gb: number;
+            /** Weights Gb */
+            weights_gb: number;
+            workload: components["schemas"]["WorkloadResult"];
+        };
+        /** @enum {string} */
+        FleetPriceKey: "replica_purchase" | "shared_setup" | "active_replica_monthly" | "spare_replica_monthly" | "shared_monthly" | "employee_monthly";
+        /** FleetSizingInput */
+        FleetSizingInput: {
+            capacity: components["schemas"]["ReplicaCapacity"];
+            /** Peak Concurrent Requests */
+            peak_concurrent_requests: number;
+            /** Required Output Tps */
+            required_output_tps?: number | null;
+            /** Retained Sessions */
+            retained_sessions: number;
+            /** Spare Replicas */
+            spare_replicas: number;
+        };
+        /** FleetSizingResult */
+        FleetSizingResult: {
+            /** Capacity Basis */
+            capacity_basis: string;
+            /** Impossible */
+            impossible: string[];
+            /** Limitation */
+            limitation: string;
+            /** Minimum Active Replicas Lower Bound */
+            minimum_active_replicas_lower_bound: number | null;
+            /** Replicas For Output */
+            replicas_for_output: number | null;
+            /** Replicas For Peak */
+            replicas_for_peak: number | null;
+            /** Replicas For Retention */
+            replicas_for_retention: number | null;
+            /** Source Ids */
+            source_ids: string[];
+            /** Total Gpus Lower Bound */
+            total_gpus_lower_bound: number | null;
+            /** Total Replicas Lower Bound */
+            total_replicas_lower_bound: number | null;
+            /** Unresolved */
+            unresolved: string[];
+        };
         /**
          * FormulaTrace
          * @description Symbolic and substituted formula for the audit drawer (Req 36.1).
@@ -788,6 +1201,20 @@ export interface components {
          */
         GatewayType: "litellm-python" | "bifrost-compiled";
         /**
+         * HardwareMemoryAlternative
+         * @description An evidenced memory configuration for a physical upper-bound comparison.
+         */
+        HardwareMemoryAlternative: {
+            advertised_memory_gb: components["schemas"]["Sourced_float_"];
+            /** Name */
+            name: string;
+            /** Product Url */
+            product_url: string;
+            /** Purchase Market */
+            purchase_market: string;
+            purchase_offer: components["schemas"]["Money"];
+        };
+        /**
          * HarnessType
          * @enum {string}
          */
@@ -801,6 +1228,141 @@ export interface components {
             status: string;
         };
         /**
+         * InterconnectType
+         * @enum {string}
+         */
+        InterconnectType: "NVLink" | "RoCE-200Gbps" | "PCIe-Gen5" | "PCIe-Gen4" | "PCIe-Gen3" | "Thunderbolt-5-RDMA" | "DGX-Ring-Cable" | "WiFi-7-Virtual-GPU" | "Unified-Single";
+        /**
+         * JointMemoryEstimate
+         * @description Analytical fit of declared state on a single shared memory pool.
+         */
+        JointMemoryEstimate: {
+            /** Active Kv Gb */
+            active_kv_gb: number;
+            /** Active Requests */
+            active_requests: number;
+            /** Additional Headroom Gb */
+            additional_headroom_gb: number;
+            /** Available Gb */
+            available_gb: number;
+            /** Fits */
+            fits: boolean;
+            origin: components["schemas"]["ValueOrigin"];
+            /** Parked Kv Gb */
+            parked_kv_gb: number;
+            /** Parked Sessions */
+            parked_sessions: number;
+            /** Required Gb */
+            required_gb: number;
+            /** Retained Active Overlap */
+            retained_active_overlap: number;
+            /** Runtime Overhead Gb */
+            runtime_overhead_gb: number;
+            /** System Reserve Gb */
+            system_reserve_gb: number;
+            /** Weights Fit */
+            weights_fit: boolean;
+            /** Weights Gb */
+            weights_gb: number;
+            /** Workspace Gb */
+            workspace_gb: number;
+        };
+        /**
+         * JointMemoryPolicy
+         * @description Declared peak occupancy and state placement for a single shared memory pool.
+         */
+        JointMemoryPolicy: {
+            /**
+             * Active Context Tokens
+             * @description Occupied tokens per active request
+             */
+            active_context_tokens: number;
+            /** Additional Headroom Gb */
+            additional_headroom_gb: number;
+            /**
+             * Retained Context Tokens
+             * @description Resident KV tokens per parked session
+             */
+            retained_context_tokens: number;
+            /**
+             * Workspace Placement
+             * @enum {string}
+             */
+            workspace_placement: "shared-pool" | "external";
+        };
+        /**
+         * LoadedServiceRun
+         * @description One drained run, with client TTFT for successful requests and terminal outcomes.
+         */
+        LoadedServiceRun: {
+            /** Attempt Count */
+            attempt_count: number;
+            /** Completion Count */
+            completion_count: number;
+            /** Duration Seconds */
+            duration_seconds: number;
+            /** Error Count */
+            error_count: number;
+            /** Median Decode Tps */
+            median_decode_tps?: number | null;
+            /** P95 Ttft S */
+            p95_ttft_s?: number | null;
+            /** Run Id */
+            run_id: string;
+            /** Successful Output Tokens */
+            successful_output_tokens: number;
+        };
+        /** LocalArtifactProfile */
+        LocalArtifactProfile: {
+            /** Artifact Id */
+            artifact_id: string;
+            /** Artifact Revision */
+            artifact_revision: string;
+            /** Model Revision */
+            model_revision: string;
+            /** Pack Revision */
+            pack_revision: string;
+            precision: components["schemas"]["PrecisionFormat"];
+            /** Quantization Pack */
+            quantization_pack: string;
+        };
+        /** MemoryFit */
+        MemoryFit: {
+            /** Declared Peak Requests */
+            declared_peak_requests: number;
+            /** Device Weights Gb */
+            device_weights_gb: number;
+            /** Host Ram Budget Gb */
+            host_ram_budget_gb: number | null;
+            /** Memory Only Hardware */
+            memory_only_hardware: boolean;
+            /**
+             * Memory Pool
+             * @enum {string}
+             */
+            memory_pool: "vram" | "unified";
+            /** Model Context Limit Tokens */
+            model_context_limit_tokens: number;
+            /** Offloaded Weights Gb */
+            offloaded_weights_gb: number;
+            /** Peak Requests Fit */
+            peak_requests_fit: boolean;
+            /** Plotted Active Requests */
+            plotted_active_requests: number;
+            /** Retained Sessions */
+            retained_sessions: number;
+            /** Single Request Fits */
+            single_request_fits: boolean;
+            /** Unmet Peak Requests */
+            unmet_peak_requests: number;
+            /** Usable Memory Basis */
+            usable_memory_basis: string;
+            /** Weight Offload Budget Gb */
+            weight_offload_budget_gb: number | null;
+            /** Within Model Context */
+            within_model_context: boolean;
+        };
+        /**
          * Metric
          * @description A computed number with its Value_Origin.
          */
@@ -811,20 +1373,47 @@ export interface components {
             /** Value */
             value: number;
         };
+        /**
+         * Money
+         * @description A non-negative monetary amount; EUR amounts are converted to USD by the repository.
+         */
+        Money: {
+            /**
+             * Accessed
+             * Format: date
+             */
+            accessed: string;
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "EUR" | "USD";
+            /** Fx Source Id */
+            fx_source_id?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Original Value */
+            original_value?: number | null;
+            /** Source Id */
+            source_id: string;
+            tier: components["schemas"]["SourceTier"];
+            /** Value */
+            value: number;
+        };
         /** MonthlyTcoPoint */
         MonthlyTcoPoint: {
             /** Baseline A Subscription Cumulative */
             baseline_a_subscription_cumulative: number;
             /** Baseline B Global Api Cumulative */
-            baseline_b_global_api_cumulative: number;
+            baseline_b_global_api_cumulative: number | null;
             /** Baseline C Eu Sovereign Api Cumulative */
-            baseline_c_eu_sovereign_api_cumulative: number;
+            baseline_c_eu_sovereign_api_cumulative: number | null;
             /** Baseline D Openrouter Value Cumulative */
             baseline_d_openrouter_value_cumulative: number | null;
             /** Eu Dedicated Rental Cumulative */
             eu_dedicated_rental_cumulative: number;
             /** Hybrid Split Cumulative */
-            hybrid_split_cumulative: number;
+            hybrid_split_cumulative: number | null;
             /** Month */
             month: number;
             /** On Prem Cumulative */
@@ -834,6 +1423,7 @@ export interface components {
         PerformanceResult: {
             decode_tps: components["schemas"]["Metric"] | null;
             effective_tps: components["schemas"]["Metric"] | null;
+            loaded_service?: components["schemas"]["BenchmarkRecord"] | null;
             prefill_1m_minutes?: components["schemas"]["Metric"] | null;
             prefill_tps: components["schemas"]["Metric"] | null;
             /** Traces */
@@ -854,7 +1444,19 @@ export interface components {
         PresetId: "cheapest" | "best-fit" | "most-capable" | "popular";
         /** QualityScore */
         QualityScore: {
+            /** Artifact Id */
+            artifact_id?: string | null;
+            /** Artifact Revision */
+            artifact_revision?: string | null;
             benchmark: components["schemas"]["BenchmarkMetric"];
+            /** Evaluation Id */
+            evaluation_id?: string | null;
+            /**
+             * Evidence Scope
+             * @default model_reference
+             * @enum {string}
+             */
+            evidence_scope: "model_reference" | "exact_artifact_task";
             /** Fallback Note */
             fallback_note: string | null;
             origin: components["schemas"]["ValueOrigin"];
@@ -925,6 +1527,21 @@ export interface components {
             evidence_status: "insufficient_evidence" | "no_known_feasible_option";
             /** Explanation */
             explanation: string | null;
+            /**
+             * Fleet Blockers
+             * @default []
+             */
+            fleet_blockers: string[];
+            /**
+             * Fleet Evaluated
+             * @default false
+             */
+            fleet_evaluated: boolean;
+            /**
+             * Fleet Options
+             * @default []
+             */
+            fleet_options: components["schemas"]["FleetOption"][];
             method: components["schemas"]["RankingMethod"];
             /** Ranked */
             ranked: components["schemas"]["RankedCandidate-Input"][];
@@ -952,6 +1569,21 @@ export interface components {
             evidence_status: "insufficient_evidence" | "no_known_feasible_option";
             /** Explanation */
             explanation: string | null;
+            /**
+             * Fleet Blockers
+             * @default []
+             */
+            fleet_blockers: string[];
+            /**
+             * Fleet Evaluated
+             * @default false
+             */
+            fleet_evaluated: boolean;
+            /**
+             * Fleet Options
+             * @default []
+             */
+            fleet_options: components["schemas"]["FleetOption"][];
             method: components["schemas"]["RankingMethod"];
             /** Ranked */
             ranked: components["schemas"]["RankedCandidate-Output"][];
@@ -963,6 +1595,29 @@ export interface components {
             /** Warnings */
             warnings: string[];
             weights_normalised: components["schemas"]["CriterionWeights"] | null;
+        };
+        /**
+         * ReplicaCapacity
+         * @description Caller-established resource ceilings of one complete, workload-matched replica.
+         *
+         *     Request slots mean simultaneous resident inference requests, not employee seats,
+         *     workflow/session trees or a configured scheduler limit. Output TPS excludes input
+         *     tokens and covers the complete replica, not each GPU or individual stream.
+         *     The caller must establish these meanings; this contract cannot verify a source.
+         */
+        ReplicaCapacity: {
+            /** Aggregate Output Tps */
+            aggregate_output_tps?: number | null;
+            /** Capacity Basis */
+            capacity_basis: string;
+            /** Gpus Per Replica */
+            gpus_per_replica: number;
+            /** Request Slots */
+            request_slots?: number | null;
+            /** Retained Session Slots */
+            retained_session_slots?: number | null;
+            /** Source Ids */
+            source_ids: string[];
         };
         /**
          * RequirementEvidence
@@ -1017,9 +1672,10 @@ export interface components {
             baselines: components["schemas"]["BaselineResult"];
             /** Catalog Fingerprint */
             catalog_fingerprint?: string | null;
+            engine_parameters?: components["schemas"]["EngineParameters"] | null;
             /**
              * Engine Version
-             * @default 0.1.6
+             * @default 0.1.13
              */
             engine_version: string;
             /** Fx Is Override */
@@ -1046,9 +1702,10 @@ export interface components {
             baselines: components["schemas"]["BaselineResult"];
             /** Catalog Fingerprint */
             catalog_fingerprint?: string | null;
+            engine_parameters?: components["schemas"]["EngineParameters"] | null;
             /**
              * Engine Version
-             * @default 0.1.6
+             * @default 0.1.13
              */
             engine_version: string;
             /** Fx Is Override */
@@ -1070,8 +1727,25 @@ export interface components {
             /** Warnings */
             warnings: string[];
         };
+        /** SimulationHardware */
+        SimulationHardware: {
+            /** Has Mac Tuning */
+            has_mac_tuning: boolean;
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Memory Only */
+            memory_only: boolean;
+            /** Node Counts */
+            node_counts: number[];
+            /** Unit */
+            unit: string;
+        };
         /** SimulationOptions */
         SimulationOptions: {
+            /** Hardware */
+            hardware: components["schemas"]["SimulationHardware"][];
             /** Node Counts */
             node_counts: [
                 string,
@@ -1102,6 +1776,7 @@ export interface components {
         /** SizeResult */
         SizeResult: {
             aa_index_v5: components["schemas"]["QualityScore"] | null;
+            memory_fit: components["schemas"]["MemoryFit"];
             performance: components["schemas"]["PerformanceResult"] | null;
             sizing: components["schemas"]["SizingResult"];
             workload: components["schemas"]["WorkloadResult"];
@@ -1124,6 +1799,7 @@ export interface components {
              * @default 0.9
              */
             gpu_memory_utilization: number;
+            joint_memory?: components["schemas"]["JointMemoryPolicy"] | null;
             /** @default FP16 */
             kv_precision: components["schemas"]["PrecisionFormat"];
             /**
@@ -1177,6 +1853,7 @@ export interface components {
             hardware_id: string;
             /** Is Feasible */
             is_feasible: boolean;
+            joint_memory?: components["schemas"]["JointMemoryEstimate"] | null;
             /** Kv Per Token Bytes */
             kv_per_token_bytes: number;
             /** Kv Pool Gb */
@@ -1249,11 +1926,62 @@ export interface components {
          * @enum {string}
          */
         SourceTier: "official" | "third_party" | "community" | "formula" | "assumption";
+        /** Sourced[LocalArtifactProfile] */
+        Sourced_LocalArtifactProfile_: {
+            /**
+             * Accessed
+             * Format: date
+             */
+            accessed: string;
+            /** Note */
+            note?: string | null;
+            /** Source Id */
+            source_id: string;
+            tier: components["schemas"]["SourceTier"];
+            value: components["schemas"]["LocalArtifactProfile"];
+        };
+        /** Sourced[float] */
+        Sourced_float_: {
+            /**
+             * Accessed
+             * Format: date
+             */
+            accessed: string;
+            /** Note */
+            note?: string | null;
+            /** Source Id */
+            source_id: string;
+            tier: components["schemas"]["SourceTier"];
+            /** Value */
+            value: number;
+        };
         /**
          * SpeculativeMode
          * @enum {string}
          */
         SpeculativeMode: "none" | "apple-mtp-dflash" | "built-in-mtp" | "external-draft";
+        /**
+         * TaskEvaluation
+         * @description Run-linked task counts for a named evaluation and harness.
+         */
+        TaskEvaluation: {
+            /** Attempt Count */
+            attempt_count: number;
+            /** Error Count */
+            error_count: number;
+            /** Evaluation Id */
+            evaluation_id: string;
+            /** Evaluation Version */
+            evaluation_version: string;
+            /** Harness */
+            harness: string;
+            /** Repetitions */
+            repetitions: number;
+            /** Sample Count */
+            sample_count: number;
+            /** Success Count */
+            success_count: number;
+        };
         /** TcoAccounting */
         TcoAccounting: {
             /** Break Even Month */
@@ -1263,6 +1991,8 @@ export interface components {
             fx: components["schemas"]["FxInfo"];
             /** Includes Resale */
             includes_resale: boolean;
+            /** Pricing Issue */
+            pricing_issue?: string | null;
             /** Rows */
             rows: components["schemas"]["AccountingRow"][];
             /** Utilization Text */
@@ -1792,6 +2522,66 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    fleet_api_v1_fleet_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FleetPlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FleetPlanResult"];
+                };
             };
             /** @description Not Found */
             404: {

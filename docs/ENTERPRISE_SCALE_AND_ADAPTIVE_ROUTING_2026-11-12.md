@@ -5,6 +5,55 @@ under every preset. This investigation reproduces that boundary with saved scena
 examines the two supplied posts and identifies the additional evidence needed.
 No production code/data, user defaults, coefficients or capacity policy changed.
 
+## Current 188-seat cutoff and 2,000-seat fleet case
+
+The 2026-11-26 reproduction uses engine/result 0.1.11, scenario schema 2 and
+the current Agentic Coding, Enterprise, Best Fit defaults. The Users input is
+employee seats. Normal mode keeps the default of five peak simultaneous
+requests. In Expert mode, set **Active users** to 2,000 and, if 500 means
+simultaneous in-flight model requests, set **Peak concurrent requests** to
+500. If 500 means employees logged in or working at once, estimate the peak
+in-flight request count from observed arrivals and service times. Retained
+sessions have a separate input.
+
+| Seats | Peak requests | Provisional recommendations | Four RTX PRO 6000 GPUs, Qwen3.8 Flash Next INT2 |
+|---:|---:|---:|---|
+| 188 | 5 | 1 | Passes monthly token capacity at 99.97% modeled load |
+| 189 | 5 | 0 | Exceeds monthly token capacity at 100.50% modeled load |
+| 2,000 | 5 | 0 | Exceeds monthly token capacity at 1,063.51% modeled load |
+| 2,000 | 500 | 0 | Exceeds the 83 modeled resident request slots and monthly token capacity |
+
+Each seat adds `40 × 22 × 3,750 = 3.3M` modeled output tokens a month. At the
+five-request load the last candidate has about 620.59M output tokens/month
+of formula capacity, equivalent to 188.06 seats. At 2,000 seats, demand is
+1.76M monthly requests and 6.6B modeled output tokens over 176 active hours,
+an average of 10,417 output tokens/s during those hours. Peak throughput and
+client p95 still depend on the arrival shape and measured service behavior.
+In 0.1.11 the formula caps its batching input at the declared peak, resident
+slots and batch cap. The 1,010-seat result in the historical section below
+uses the older saturation formula.
+
+The standalone fleet planner gives a memory-only bound of seven complete
+four-GPU replicas (28 GPUs) for this candidate and 500 requests, since
+`ceil(500 / 83) = 7`. As a separate formula check, rerunning the candidate
+with 286 seats and 72 peak requests, rounded up from an ideal seven-way split,
+passes its per-deployment filters with 29.51% modeled monthly token load.
+This is an illustration with software estimates and zero spares. Placement
+of retained state, balancing, failover, load latency and artifact task quality
+remain unresolved. The recommendation view evaluates catalog deployments and
+fixed rental packages. Commercial API timing remains unknown under the saved
+defaults.
+
+After this reproduction, the app added **Enterprise fleet**. Open it from the
+empty recommendation and choose the four-GPU Qwen INT2 replica to reproduce
+the memory bound. The cost form prices declared active and spare counts and
+shows which prices are missing. At the default FX rate, the seven-replica
+catalog hardware subtotal is $500,192 against a $100,000 one-time budget.
+Complete purchase, monthly and 60-month totals depend on the declared prices.
+A service recommendation still needs measured
+per-replica throughput, client p95 and successful outcomes at the operating
+load. [Enterprise fleet planning](UNFINISHED_TASKS.md#enterprise-fleet-planning)
+
 ## The 1050-user result is reproduced
 
 Both frontend validation and the domain permit **1 to 100000 active users**:

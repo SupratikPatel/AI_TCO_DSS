@@ -1,0 +1,29 @@
+Resume work in C:\TUM\Thesis\AI_TCO_DSS.
+Read progress.md first, then docs/REMODELING_PHASE6_TRACES_2026-11-26.md,
+docs/REMODELING_PHASE6_2026-11-26.md, docs/REMODELING_PHASE6_API_2026-11-26.md
+and docs/UNFINISHED_TASKS.md.
+Follow CLAUDE.md and relevant requirements.md, design.md and tasks.md under
+.kiro/specs/ai-tco-dss-mvp.
+
+Start from engine/result 0.1.11 and scenario schema 2. The offline JSONL
+reconciler is implemented and verified on synthetic Spark and API runs. The
+primary trace pair remains open. When eligible traces become available, use
+the saved 25-seat shape and existing local and versioned API matchers. First
+seek existing exports or operator access for one pinned Spark 4-bit pack and
+Google's EU multi-region Sonnet 5.5 route. The trace record lists the run facts
+needed for each arm.
+Verify the actual prompt, output budget, occupied context, cache protocol and
+offered load in each run. Preserve the raw events and conversion mapping.
+Cross-check harness attempt counts, then run the offline CLI separately on each
+export to derive successful output TPS, p95 TTFT and terminal outcomes.
+
+Catalog admission requires verifiable same-run revisions, provenance and run
+facts. If traces are still unavailable, report the missing inputs and continue
+the thesis evidence work described in docs/UNFINISHED_TASKS.md. Swiss Safe's
+active-phase rates and Penkin's rental estimates support separate case studies.
+Keep the rest of U-02 through U-08 open, including Pi serving-manifest linkage.
+No not-started task remains in original MVP Tasks 1-13.
+
+Preserve the staged index, evidence archives, failed logs and unrelated work.
+Mac purchase options stay M5-only. No commits, pushes, paid inference, rentals
+or weight downloads. Verify the affected behavior and update the continuity docs.

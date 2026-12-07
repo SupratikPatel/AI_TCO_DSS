@@ -77,21 +77,23 @@ def tco_cost_rows(projection: TcoProjection) -> dict[str, list[str]]:
     rows.append(
         (
             "Baseline B (global API) / month",
-            usd(baselines.b_monthly.value),
-            origin_label(baselines.b_monthly.origin),
+            usd(baselines.b_monthly.value) if baselines.b_monthly else "Unknown",
+            _metric_origin(baselines.b_monthly),
         )
     )
     rows.append(
         (
             "Baseline C (EU-pinned API) / month",
-            usd(baselines.c_monthly.value),
-            origin_label(baselines.c_monthly.origin),
+            usd(baselines.c_monthly.value) if baselines.c_monthly else "Unknown",
+            _metric_origin(baselines.c_monthly),
         )
     )
     rows.append(
         (
             "Compliance tax delta (C - A) / month",
-            usd(baselines.compliance_tax_delta_monthly),
+            usd(baselines.compliance_tax_delta_monthly)
+            if baselines.compliance_tax_delta_monthly is not None
+            else "Unknown",
             "formula",
         )
     )

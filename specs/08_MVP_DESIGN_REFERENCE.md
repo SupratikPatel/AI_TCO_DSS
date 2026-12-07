@@ -8,6 +8,10 @@ and hashed. See [the implementation record](../docs/REMODELING_MILESTONE_A_2026-
 and [current checkpoint](../docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md).
 Do not restore unqualified recommendation badges or the old Danger Zone wording.
 
+The 2026-11-26 enterprise fleet panel uses the existing Stitch shell, pairing
+controls and cost table styles. Its verification covers 1280, 1440, 768 and 390
+CSS pixels, with a scrollable cost table on mobile. [Fleet verification](../progress.md#current-status)
+
 
 Decision date: 2026-11-07. The author rejected the Streamlit approximation. Implement
 these references in a dedicated React/TypeScript frontend with full CSS/layout

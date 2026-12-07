@@ -79,6 +79,24 @@ def test_disabled_speculation_has_no_required_drafter_configuration():
     assert "conditions.speculative_config missing" in evidence_gaps(enabled)
 
 
+def test_pinned_performance_observation_matches_only_the_same_artifact():
+    record = complete_record()
+    legacy = record.conditions
+    pinned = legacy.model_copy(
+        update={"artifact_id": "test-pack", "artifact_revision": "revision-1"}
+    )
+    observed = record.model_copy(update={"conditions": pinned})
+    query = _query((record, observed), conditions=pinned)
+    assert select_benchmark(query) == observed
+    assert select_benchmark(query.model_copy(update={"conditions": legacy})) == record
+    wrong = pinned.model_copy(update={"artifact_revision": "revision-2"})
+    assert select_benchmark(query.model_copy(update={"conditions": wrong})) is None
+    incomplete = observed.model_copy(
+        update={"conditions": pinned.model_copy(update={"artifact_revision": None})}
+    )
+    assert "conditions.artifact_revision missing" in evidence_gaps(incomplete)
+
+
 @pytest.mark.parametrize(
     "metric",
     [

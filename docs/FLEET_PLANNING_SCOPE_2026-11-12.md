@@ -1,5 +1,9 @@
 # Fleet planning: bounded implementation scope
 
+The 2026-11-26 app integration uses the primitive described here to show an
+independent configured-context memory bound. Joint placement and measured
+fleet service remain unverified. [Current fleet workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
+
 Scope decided 2026-11-12 from the new enterprise report and primary-source audit.
 This extends U-07 with a pure, opt-in planning primitive, not a new recommendation
 policy. Modify/create only `domain/fleet.py`, `engines/fleet.py`,

@@ -1,0 +1,157 @@
+[WebServer] INFO:     Started server process [22100]
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+
+Running 87 tests using 1 worker
+
+(node:24404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/87] frontend\tests\accounting.spec.ts:3:1 › simulator calculations explain source assumptions, zero costs and resale without changing ranking
+[2/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 1280
+[3/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 1280
+[4/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 1440
+[5/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 1440
+[6/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 768
+[7/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 768
+[8/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure light 390
+[9/87] frontend\tests\accounting.spec.ts:42:3 › accounting calculation disclosure dark 390
+[10/87] frontend\tests\audit.spec.ts:4:1 › Task 12 selected audit, exact JSON and active-currency ZIP downloads
+[11/87] frontend\tests\audit.spec.ts:38:1 › Task 12 pending, failed, empty and failed downloads cannot export stale results
+[12/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 1280
+[13/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 1280
+[14/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 1440
+[15/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 1440
+[16/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 768
+[17/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 768
+[18/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference light 390
+[19/87] frontend\tests\audit.spec.ts:74:3 › Task 12 audit reference dark 390
+[20/87] frontend\tests\audit.spec.ts:93:1 › Task 12 ignores delayed audit selection and cancels obsolete downloads
+[21/87] frontend\tests\cutover.spec.ts:3:1 › Task 13 43.7 two independent browsers keep scenario, selection and currency isolated
+[22/87] frontend\tests\expert.spec.ts:10:1 › Task 10 full Expert inputs, preset initialization, paired ranks and Normal reset (30.1/3/4, 33.3-5)
+[23/87] frontend\tests\expert.spec.ts:34:1 › Task 10 invalid FX and weights retain valid results; currency never recomputes (12.4/8, 43.7)
+[24/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 1280
+[25/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 1280
+[26/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 1440
+[27/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 1440
+[28/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 768
+[29/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 768
+[30/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference light 390
+[31/87] frontend\tests\expert.spec.ts:55:3 › Task 10 Expert reference dark 390
+[32/87] frontend\tests\expert.spec.ts:68:1 › Task 10 Expert payload and server validation retain inputs (33.3, 43.7)
+[33/87] frontend\tests\expert.spec.ts:96:1 › Task 10 active FX display, USD ranking/break-even invariants and delayed mode transitions
+[34/87] frontend\tests\expert.spec.ts:134:1 › Task 10 retained TCO projection keeps its own FX after a failed recalculation
+[35/87] frontend\tests\expert.spec.ts:153:40 › Task 10 inline validation reference light
+[36/87] frontend\tests\expert.spec.ts:153:40 › Task 10 inline validation reference dark
+[37/87] frontend\tests\joint-memory.spec.ts:3:1 › Spark joint memory affects admission and shows the shared pool breakdown
+[38/87] frontend\tests\onboarding.spec.ts:3:1 › recommendations wait for the first applied scenario
+[39/87] frontend\tests\peak-capacity.spec.ts:3:1 › simultaneous peak capacity rejects a three-slot local option with a visible reason
+[40/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 1280
+[41/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 1280
+[42/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 1440
+[43/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 1440
+[44/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 768
+[45/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 768
+[46/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible light 390
+[47/87] frontend\tests\presentation.spec.ts:4:3 › Task 11 34.1/37.4/43.3/4/6/7 accessible dark 390
+[48/87] frontend\tests\presentation.spec.ts:48:1 › Task 11 34.5/6/7 missing, empty, loading and error KPI semantics
+[49/87] frontend\tests\presentation.spec.ts:81:1 › Task 11 43.7 TCO and memory preserve each other and rank-one KPIs
+[50/87] frontend\tests\ranking.spec.ts:3:1 › Task 9 Normal controls, Python ranking, rejection reasons and currency
+[51/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1280
+[52/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 1280
+[53/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 1440
+[54/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 1440
+[55/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 768
+[56/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 768
+[57/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference light 390
+[58/87] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 390
+  1) frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 390 ───────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      1135 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: ranking-dark-390.png
+
+    Call log:
+      - Expect "toHaveScreenshot(ranking-dark-390.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 1135 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 1135 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      45 |     await page.evaluate(() => document.fonts.ready);
+      46 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    > 47 |     await expect(page).toHaveScreenshot(`ranking-${theme}-${width}.png`, { fullPage: true });
+         |                        ^
+      48 |   });
+      49 | }
+      50 |
+        at C:\TUM\Thesis\AI_TCO_DSS\frontend\tests\ranking.spec.ts:47:24
+
+    attachment #1: ranking-dark-390 (image/png) ────────────────────────────────────────────────────
+    Expected: frontend\tests\ranking.spec.ts-snapshots\ranking-dark-390-win32.png
+    Received: ..\..\..\Users\supra\AppData\Local\Temp\phase5-browser-final-ia64u266\artifacts\ranking-Task-9-ranking-reference-dark-390\ranking-dark-390-actual.png
+    Diff:     ..\..\..\Users\supra\AppData\Local\Temp\phase5-browser-final-ia64u266\artifacts\ranking-Task-9-ranking-reference-dark-390\ranking-dark-390-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\..\Users\supra\AppData\Local\Temp\phase5-browser-final-ia64u266\artifacts\ranking-Task-9-ranking-reference-dark-390\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\Users\supra\AppData\Local\Temp\phase5-browser-final-ia64u266\artifacts\ranking-Task-9-ranking-reference-dark-390\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\..\Users\supra\AppData\Local\Temp\phase5-browser-final-ia64u266\artifacts\ranking-Task-9-ranking-reference-dark-390\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:13140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[59/87] frontend\tests\ranking.spec.ts:51:1 › Task 9 loading, server error, empty and stale results are distinct
+[60/87] frontend\tests\ranking.spec.ts:76:1 › Task 9 slow superseded recommendations and independent memory inputs
+[61/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure light 1280
+[62/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure dark 1280
+[63/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure light 1440
+[64/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure dark 1440
+[65/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure light 768
+[66/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure dark 768
+[67/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure light 390
+[68/87] frontend\tests\remodeling.spec.ts:4:3 › Saved Spark disclosure dark 390
+[69/87] frontend\tests\self-managed.spec.ts:3:1 › one user can compare purchase and electricity with a literal cheapest preset
+[70/87] frontend\tests\web.spec.ts:3:1 › 43.4/43.7 real size/TCO controls, display currency and validation
+[71/87] frontend\tests\web.spec.ts:26:1 › 43.7 catalog error, retry, loading and server error retain distinct states
+[72/87] frontend\tests\web.spec.ts:59:1 › 43.7 initial loading keeps the reference shell and no invented results
+[73/87] frontend\tests\web.spec.ts:73:1 › 43.7 infeasible memory is a result, keyboard tabs and expert disclosure work
+[74/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1280
+[75/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1280
+[76/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 1440
+[77/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 1440
+[78/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 768
+[79/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 768
+[80/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 light reference at 390
+[81/87] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 390
+[82/87] frontend\tests\workload-semantics.spec.ts:3:1 › P3-5 explicit pilot workload, unknown arrivals and independent topology
+[83/87] frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review light 1280
+[84/87] frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review dark 1280
+[85/87] frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review light 390
+[86/87] frontend\tests\workload-semantics.spec.ts:49:3 › P3-5 workload controls visual review dark 390
+[87/87] frontend\tests\workload-semantics.spec.ts:67:1 › P3-5 saved dedicated intent reports unavailable calculations
+  1 failed
+    frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 390 ────────────────────────
+  86 passed (6.2m)

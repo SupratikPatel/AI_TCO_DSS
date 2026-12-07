@@ -323,6 +323,12 @@ def test_hybrid_local_utilization_and_result_consistency(setup):
         assert local.utilization == pytest.approx(
             onprem[c.local_candidate_id].utilization * scenario.financials.local_offload_ratio
         )
+        if remote.monthly_cost is None:
+            assert c.monthly_cost is None and c.cost_60m is None
+            assert any(
+                f.name == "api_price_band" and f.status == "unknown" for f in remote.failures
+            )
+            continue
         assert c.monthly_cost == pytest.approx(
             local.monthly_cost + (1 - scenario.financials.local_offload_ratio) * remote.monthly_cost
         )

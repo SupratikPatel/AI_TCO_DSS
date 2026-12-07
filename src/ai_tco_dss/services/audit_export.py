@@ -15,7 +15,6 @@ from ai_tco_dss.domain.errors import EngineInputError, UnknownIdentifierError
 from ai_tco_dss.domain.requests import FxInfo
 from ai_tco_dss.engines.baselines import api_monthly_cost
 from ai_tco_dss.engines.workload import compute_workload
-from ai_tco_dss.settings import load_engine_parameters
 
 PERFORMANCE_NAMES = ("decode_tps", "prefill_tps", "ttft_s", "effective_tps", "prefill_1m_minutes")
 
@@ -112,6 +111,8 @@ def candidate_audit(request: AuditRequest, *, repo: CatalogRepository | None = N
 
     def deployment_costs(c: CandidateEvaluation, prefix: str) -> None:
         """Trace costs absent from the engine's local TcoResult; keep the displayed results."""
+        if c.monthly_cost is None or c.cost_60m is None:
+            raise EngineInputError("api_price_band", "published cost for the selected deployment")
         capex_symbolic, capex_inputs = "CapEx = 0 (no purchased hardware)", "0 USD"
         setup = 0.0
         if c.kind == "rental":
@@ -144,6 +145,7 @@ def candidate_audit(request: AuditRequest, *, repo: CatalogRepository | None = N
                 )
         elif c.kind == "hybrid":
             local, remote = c.components
+            assert local.monthly_cost is not None and remote.monthly_cost is not None
             ratio = result.scenario.financials.local_offload_ratio
             capex_symbolic, capex_inputs = "CapEx = local CapEx", f"{local.capex:.2f} USD"
             monthly_symbolic = "monthly cost = full local OpEx + (1-r) * EU API monthly cost"
@@ -153,7 +155,12 @@ def candidate_audit(request: AuditRequest, *, repo: CatalogRepository | None = N
         else:
             model = next(m for m in catalog.models if m.id == c.model_id)
             assert model.api_prices is not None
-            params = load_engine_parameters()
+            params = result.engine_parameters
+            if params is None:
+                raise EngineInputError(
+                    "engine_parameters",
+                    "Recalculate this legacy result to capture effective API cost settings.",
+                )
             profile = result.scenario.workload
             workload = compute_workload(
                 WorkloadInput(profile=profile, model=model, harnesses=catalog.harnesses), params
@@ -171,7 +178,8 @@ def candidate_audit(request: AuditRequest, *, repo: CatalogRepository | None = N
                 ),
                 params,
             )
-            prices = model.api_prices
+            prices = model.api_prices.for_prompt(workload.t_in_hat)
+            assert prices is not None
             formulas.append(
                 AuditFormula(
                     section=prefix + "cost",
@@ -182,6 +190,7 @@ def candidate_audit(request: AuditRequest, *, repo: CatalogRepository | None = N
                             "T_in*cache*P_cache + out_think*P_out]/1e6"
                         ),
                         substituted=(
+                            f"Rates selected at modeled mean input {workload.t_in_hat:g} tokens. "
                             f"[{workload.t_in_hat} tokens * "
                             f"(1 - {profile.prompt_cache_hit_rate}) * "
                             f"{prices.input_per_1m.value:.2f} USD/Mtok + "
@@ -206,13 +215,19 @@ def candidate_audit(request: AuditRequest, *, repo: CatalogRepository | None = N
                 f"(1 - 0.5 * {profile.batch_api_eligible_ratio}) * {1.10 if pinned else 1.0}"
                 f" + {gateway:.2f} USD/month"
             )
+        total_formula = "TCO(60) = CapEx + setup fee + 60 * monthly cost"
+        total_inputs = f"{c.capex} USD + {setup} USD + 60 months * {c.monthly_cost} USD/month"
+        if c.kind == "hybrid":
+            local, remote = c.components
+            total_formula = "TCO(60) = net local TCO + 60 * remote share * EU API monthly cost"
+            total_inputs = f"{local.cost_60m} + 60 * (1 - {ratio}) * {remote.monthly_cost}"
         for name, symbolic, substituted, value, unit in (
             ("capex", capex_symbolic, capex_inputs, c.capex, "USD"),
             ("monthly_cost", monthly_symbolic, monthly_inputs, c.monthly_cost, "USD/month"),
             (
                 "cost_60m",
-                "TCO(60) = CapEx + setup fee + 60 * monthly cost",
-                f"{c.capex:.2f} USD + {setup:.2f} USD + 60 months * {c.monthly_cost:.2f} USD/month",
+                total_formula,
+                total_inputs,
                 c.cost_60m,
                 "USD",
             ),

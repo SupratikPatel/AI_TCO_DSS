@@ -12,6 +12,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from ai_tco_dss.domain.recommendation import Recommendation, ScenarioResult
 from ai_tco_dss.domain.requests import (
     RecommendRequest,
     ScenarioRequest,
@@ -20,7 +21,6 @@ from ai_tco_dss.domain.requests import (
     TcoProjection,
     TcoRequest,
 )
-from ai_tco_dss.domain.results import Recommendation, ScenarioResult
 
 # Inputs and outputs of evaluate_scenario, recommend, size and project_tco.
 SERVICE_CONTRACTS: tuple[type[BaseModel], ...] = (

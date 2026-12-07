@@ -1,5 +1,8 @@
 # One-user sensitivity and API coverage
 
+The [Phase 6 API continuation](REMODELING_PHASE6_API_2026-11-26.md) records the
+current endpoint matching path and its remaining evidence gaps.
+
 Historical engine 0.1.3 report, preserved unchanged below. The author subsequently
 required simultaneous resident capacity; [engine 0.1.4 policy/results](PEAK_CAPACITY_POLICY.md)
 supersede the admission counts and unconstrained peak behavior in this report.

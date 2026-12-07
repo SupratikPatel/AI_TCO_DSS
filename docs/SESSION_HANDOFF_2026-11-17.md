@@ -1,13 +1,9 @@
 # U-07 continuation after the break
 
-**Superseded restart priority:** this file preserves the delivered U-07 subset.
-The latest code is engine/result 0.1.5 with verified Milestone A phases 1-2. Resume
-from [the current conversation checkpoint](SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md)
-and [the remodeling handoff](REMODELING_IMPLEMENTATION_HANDOFF_2026-11-17.md).
-Phase 3 is next by default; optional small-Qwen4 research is saved separately.
-U-07 costing is still outside recommendations, and joint placement/load evidence
-remains open. Earlier statements below that no remodeling behavior is implemented
-are historical, superseded by Milestone A; its original U-07 proof stays preserved.
+**Historical handoff:** this file preserves the November 17 U-07 cost increment.
+The 2026-11-26 fleet view and API use the same primitives on a separate planning
+path. Joint state placement and loaded service still need evidence.
+[Current progress](../progress.md) · [Fleet workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 
 Read `progress.md` first. The November 12 handoff and original evidence/reviews

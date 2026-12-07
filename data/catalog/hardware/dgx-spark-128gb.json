@@ -9,6 +9,7 @@
   "valid_node_counts": {"value": [1, 2, 4], "source_id": "ASSUMPTION-MVP", "tier": "assumption", "accessed": "2026-11-07", "note": "requirements 10.5"},
   "gpus_per_unit": {"value": 1, "source_id": "NVIDIA-DGX-SPARK", "tier": "official", "accessed": "2026-11-07"},
   "advertised_memory_gb": {"value": 128, "source_id": "NVIDIA-DGX-SPARK", "tier": "official", "accessed": "2026-11-07", "note": "coherent unified LPDDR5x; sized as discrete (ledger C-024)"},
+  "shared_host_device_memory": {"value": true, "source_id": "NVIDIA-DGX-SPARK", "tier": "official", "accessed": "2026-11-26", "note": "CPU and GPU use the same coherent LPDDR5x pool"},
   "memory_bandwidth_gbs": {"value": 273, "source_id": "NVIDIA-DGX-SPARK", "tier": "official", "accessed": "2026-11-07"},
   "base_prefill_tps_at_32k": {"value": 2000, "source_id": "SPEC-03", "tier": "assumption", "accessed": "2026-11-07"},
   "idle_watts": {"value": 45, "source_id": "YT-16", "tier": "community", "accessed": "2026-11-07", "note": "single-source"},

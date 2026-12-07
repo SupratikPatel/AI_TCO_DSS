@@ -7,6 +7,15 @@
 
 # Strict Data Contracts (`src/core/schemas.py` — Pydantic v2)
 
+**Phase 4 contract candidates.** Evaluate
+`TERNARY_1_76 = "INT1.76-Ternary"` for `PrecisionFormat` and
+`LOOPED_TRANSFORMER = "looped-transformer"` as an architecture descriptor.
+Tie ternary size to the pack revision because the same ternary weights have
+several storage layouts. Model looping independently of expert routing so a
+looped MoE can declare stored parameters, active parameters before repeated
+passes and effective activations per token. These proposed values require an
+engine and schema review before use in scenarios. [YT-23 and YT-24](06_RESEARCH_SOURCES.md)
+
 All calculation engines, FastAPI endpoints, Streamlit state stores, and LLM tool calls must strictly validate against these Pydantic v2 schemas:
 
 ```python

@@ -22,19 +22,28 @@ from pydantic.fields import FieldInfo
 
 from ai_tco_dss.domain import (
     ArrivalPattern,
+    AttentionMechanism,
+    BenchmarkMetric,
+    BenchmarkRecord,
     CandidateEvaluation,
     Contract,
     DeploymentIntent,
     LifecycleClocks,
     ModelSpec,
     MonthlyTcoPoint,
+    QualityScore,
     Scenario,
+    SizingOptions,
     SourceEntry,
+    SourceTier,
+    TaskEvaluation,
     TokenQuantiles,
     WorkloadProfile,
 )
+from ai_tco_dss.domain.benchmark_conditions import LOCAL_ARTIFACT_FIELDS, BenchmarkConditions
+from ai_tco_dss.domain.catalog import LoadedServiceRun
 
-MODULES = ("base", "catalog", "scenario", "results", "inputs", "requests")
+MODULES = ("base", "benchmark_conditions", "catalog", "scenario", "results", "inputs", "requests")
 MAX_TUPLE = 2
 FLOAT_RANGE = 1e9
 INT_RANGE = 10**9
@@ -140,6 +149,101 @@ def _fix_model_spec(kwargs: dict[str, Any]) -> dict[str, Any]:
     if kwargs["type"] == "open-weights":
         kwargs["api_prices"] = None
         kwargs["eu_pinned_endpoint"] = None
+        kwargs["local_artifacts"] = tuple(
+            {
+                (item.value.artifact_id, item.value.artifact_revision): item
+                for item in kwargs["local_artifacts"]
+            }.values()
+        )
+    else:
+        kwargs["local_artifacts"] = ()
+    geometry = kwargs["latent_cache_geometry"]
+    if geometry is not None:
+        kwargs["attention_mechanism"] = AttentionMechanism.MULTI_HEAD_LATENT
+        layers = kwargs["num_layers"]
+        if layers is not None and layers.value < geometry.value.layers:
+            kwargs["num_layers"] = layers.model_copy(update={"value": geometry.value.layers})
+    return kwargs
+
+
+def _fix_task_evaluation(kwargs: dict[str, Any]) -> dict[str, Any]:
+    attempts = min(kwargs["attempt_count"], kwargs["sample_count"] * kwargs["repetitions"])
+    successes = min(kwargs["success_count"], attempts)
+    kwargs.update(
+        attempt_count=attempts,
+        success_count=successes,
+        error_count=min(kwargs["error_count"], attempts - successes),
+    )
+    return kwargs
+
+
+def _fix_benchmark_record(kwargs: dict[str, Any]) -> dict[str, Any]:
+    run = kwargs["loaded_service"]
+    if run is not None:
+        conditions = kwargs["conditions"] or BenchmarkConditions()
+        endpoint = conditions.api_endpoint
+        prompt = kwargs["prompt_tokens"] or 1
+        occupied = max(prompt, conditions.occupied_context_tokens or 1)
+        arrival = conditions.arrival
+        kwargs.update(
+            metric=BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS,
+            value=run.successful_output_tokens / run.duration_seconds,
+            hardware_id=None if endpoint else kwargs["hardware_id"] or "synthetic-hardware",
+            precision=None if endpoint else kwargs["precision"],
+            prompt_tokens=prompt,
+            configured_context_tokens=max(occupied, kwargs["configured_context_tokens"] or 1),
+            conditions=conditions.model_copy(
+                update={
+                    **{
+                        name: getattr(conditions, name) or f"synthetic-{name}"
+                        for name in LOCAL_ARTIFACT_FIELDS
+                    },
+                    "occupied_context_tokens": occupied,
+                    "api_endpoint": endpoint.model_copy(update={"model_id": kwargs["model_id"]})
+                    if endpoint
+                    else None,
+                    "arrival": arrival
+                    if arrival and arrival.is_declared
+                    else ArrivalPattern(requests_per_second=1),
+                }
+            ),
+            task_evaluation=None,
+            tier=SourceTier.COMMUNITY,
+        )
+        return kwargs
+    if kwargs["metric"] == BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS:
+        kwargs["metric"] = BenchmarkMetric.AGGREGATE_TPS
+    if kwargs["task_evaluation"] is None:
+        return kwargs
+    if kwargs["metric"] not in (BenchmarkMetric.TERMINAL_BENCH, BenchmarkMetric.SWE_BENCH):
+        kwargs["metric"] = BenchmarkMetric.TERMINAL_BENCH
+    conditions = kwargs["conditions"] or BenchmarkConditions()
+    updates = {
+        "artifact_id": conditions.artifact_id or "synthetic-artifact",
+        "artifact_revision": conditions.artifact_revision or "synthetic-revision",
+    }
+    if conditions.quantization_pack and not conditions.pack_revision:
+        updates["pack_revision"] = "synthetic-pack-revision"
+    kwargs["conditions"] = conditions.model_copy(update=updates)
+    return kwargs
+
+
+def _fix_loaded_service_run(kwargs: dict[str, Any]) -> dict[str, Any]:
+    completions = min(kwargs["completion_count"], kwargs["attempt_count"])
+    kwargs.update(
+        duration_seconds=max(kwargs["duration_seconds"], 1e-9),
+        completion_count=completions,
+        error_count=kwargs["attempt_count"] - completions,
+    )
+    if completions == 0:
+        kwargs.update(successful_output_tokens=0, median_decode_tps=None, p95_ttft_s=None)
+    return kwargs
+
+
+def _fix_quality_score(kwargs: dict[str, Any]) -> dict[str, Any]:
+    if kwargs["evidence_scope"] == "exact_artifact_task":
+        for field in ("artifact_id", "artifact_revision", "evaluation_id"):
+            kwargs[field] = kwargs[field] or f"synthetic-{field}"
     return kwargs
 
 
@@ -185,15 +289,27 @@ def _fix_workload(kwargs: dict[str, Any]) -> dict[str, Any]:
     return kwargs
 
 
+def _fix_sizing_options(kwargs: dict[str, Any]) -> dict[str, Any]:
+    joint = kwargs["joint_memory"]
+    if joint is not None:
+        limit = kwargs["target_context_length"]
+        kwargs["joint_memory"] = joint.model_copy(
+            update={
+                "active_context_tokens": min(joint.active_context_tokens, limit),
+                "retained_context_tokens": min(joint.retained_context_tokens, limit),
+            }
+        )
+    return kwargs
+
+
 def _fix_scenario(kwargs: dict[str, Any]) -> dict[str, Any]:
     profile, options = kwargs["workload"], kwargs["sizing"]
     if profile.occupied_prompt_tokens is not None:
+        limit = options.target_context_length
+        if options.joint_memory is not None:
+            limit = options.joint_memory.active_context_tokens
         kwargs["workload"] = profile.model_copy(
-            update={
-                "occupied_prompt_tokens": min(
-                    profile.occupied_prompt_tokens, options.target_context_length
-                )
-            }
+            update={"occupied_prompt_tokens": min(profile.occupied_prompt_tokens, limit)}
         )
     return kwargs
 
@@ -201,11 +317,16 @@ def _fix_scenario(kwargs: dict[str, Any]) -> dict[str, Any]:
 FIXUPS: dict[type[BaseModel], Callable[[dict[str, Any]], dict[str, Any]]] = {
     SourceEntry: _fix_source_entry,
     ModelSpec: _fix_model_spec,
+    BenchmarkRecord: _fix_benchmark_record,
+    LoadedServiceRun: _fix_loaded_service_run,
+    TaskEvaluation: _fix_task_evaluation,
+    QualityScore: _fix_quality_score,
     LifecycleClocks: _fix_lifecycle,
     TokenQuantiles: _fix_quantiles,
     ArrivalPattern: _fix_arrival,
     DeploymentIntent: _fix_deployment,
     WorkloadProfile: _fix_workload,
+    SizingOptions: _fix_sizing_options,
     Scenario: _fix_scenario,
 }
 
@@ -247,6 +368,9 @@ def _candidate_tree() -> st.SearchStrategy[CandidateEvaluation]:
 FIELD_OVERRIDES: dict[tuple[str, str], Callable[[], st.SearchStrategy[Any]]] = {
     ("CandidateEvaluation", "components"): lambda: st.lists(_candidate_tree(), max_size=2).map(
         tuple
+    ),
+    ("HardwareMemoryAlternative", "product_url"): lambda: st.from_regex(
+        r"https://example\.org/[a-z]{1,8}", fullmatch=True
     ),
     ("Scenario", "fx_override"): lambda: FX_OVERRIDE,
     ("TimelineResult", "points"): _timeline_points,

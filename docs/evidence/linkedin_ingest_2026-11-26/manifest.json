@@ -1,0 +1,127 @@
+{
+  "accessed": "2026-11-26",
+  "supplied_posts": [
+    "https://www.linkedin.com/feed/update/urn:li:activity:7530402098837053440/",
+    "https://www.linkedin.com/feed/update/urn:li:activity:7531562183202205696/"
+  ],
+  "files": [
+    {
+      "path": "swisssafe-release-model-card.md.txt",
+      "url": "https://huggingface.co/swisssafe/DeepSeek-V4.1-Flash-1017-NVFP4-Coder-192E/raw/153bac9e76fbc55e96fd35570fe4fb8d1df4e5e7/README.md",
+      "bytes": 6505,
+      "sha256": "45d6c87bc5ad016c22a4b05e4f8145e3c42c72eb7e7bb6aed658a2d310269cc3"
+    },
+    {
+      "path": "swisssafe-updated-model-card.md.txt",
+      "url": "https://huggingface.co/swisssafe/DeepSeek-V4.1-Flash-1017-NVFP4-Coder-192E/raw/9c68d2fcf8ebc1ebd5295d69970419d31eaa28c0/README.md",
+      "bytes": 8559,
+      "sha256": "99a224d039a9a1ee5f503732a6d2778fdfe46ca69154fffbebfb52a3b2442e1b"
+    },
+    {
+      "path": "swisssafe-provenance.json",
+      "url": "https://huggingface.co/swisssafe/DeepSeek-V4.1-Flash-1017-NVFP4-Coder-192E/raw/9c68d2fcf8ebc1ebd5295d69970419d31eaa28c0/PROVENANCE.json",
+      "bytes": 1141,
+      "sha256": "3aa6258d5fcf47fa5aadf5d3c6f93e4f88944151f938e91eacd958155f02f82f"
+    },
+    {
+      "path": "swisssafe-config.json",
+      "url": "https://huggingface.co/swisssafe/DeepSeek-V4.1-Flash-1017-NVFP4-Coder-192E/raw/9c68d2fcf8ebc1ebd5295d69970419d31eaa28c0/config.json",
+      "bytes": 8126,
+      "sha256": "b7669756a70ab25a64bab3fc7e5be0d0b39eff22894d255678d89e15439d8519"
+    },
+    {
+      "path": "swisssafe-sha256sums.txt",
+      "url": "https://huggingface.co/swisssafe/DeepSeek-V4.1-Flash-1017-NVFP4-Coder-192E/raw/9c68d2fcf8ebc1ebd5295d69970419d31eaa28c0/SHA256SUMS",
+      "bytes": 5500,
+      "sha256": "956f8a92e46cfdd2003f635deab1cc8d407165626797bbd3a87ef55214661974"
+    },
+    {
+      "path": "ista-kept-experts.json",
+      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF/raw/54229d38d588a66d1c6cff08af7b281b9326c656/expert-selection/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-IQ2_XXS.kept-experts.json",
+      "bytes": 37256,
+      "sha256": "e2f58383921b42390836f5d335dfcd5a18f31e4eec9c2335253e99fb9116003a"
+    },
+    {
+      "path": "penkin-agent-hour-chart.jpg",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531562183202205696/",
+      "bytes": 93861,
+      "sha256": "7a39808a4a4ad507fc7a7f73e585fd7a0af4db8b2fade8f4135dd5a5e2138e6b"
+    }
+  ],
+  "swisssafe_checkpoint_check": {
+    "release_card_revision": "153bac9e76fbc55e96fd35570fe4fb8d1df4e5e7",
+    "updated_card_revision": "9c68d2fcf8ebc1ebd5295d69970419d31eaa28c0",
+    "publisher_checksums_verified": [
+      "release card",
+      "provenance",
+      "config",
+      "upstream selection"
+    ],
+    "shard_checksums_listed": 48,
+    "model_shards_downloaded": 0,
+    "note": "Publisher SHA256SUMS names the launch card bytes. The updated card has its own repository revision and archived SHA-256."
+  },
+  "rental_index_check": {
+    "date": "2026-11-25",
+    "segment": "neo-cloud",
+    "source": "Silicon Data",
+    "note": "Index multiplied by eight and rounded to whole dollars. Resident slot calculations were not published.",
+    "rows": [
+      {
+        "gpu": "H200",
+        "index_url": "https://www.silicondata.com/products/silicon-index/h200",
+        "index_usd_per_gpu_hour": "3.66",
+        "eight_gpu_usd_per_hour": "29.28",
+        "chart_usd_per_server_hour": 29,
+        "chart_cents_per_resident_agent_hour": [
+          9,
+          10
+        ]
+      },
+      {
+        "gpu": "B300",
+        "index_url": "https://www.silicondata.com/products/silicon-index/b300",
+        "index_usd_per_gpu_hour": "7.72",
+        "eight_gpu_usd_per_hour": "61.76",
+        "chart_usd_per_server_hour": 62,
+        "chart_cents_per_resident_agent_hour": [
+          9,
+          10
+        ]
+      },
+      {
+        "gpu": "B200",
+        "index_url": "https://www.silicondata.com/products/silicon-index/b200",
+        "index_usd_per_gpu_hour": "6.99",
+        "eight_gpu_usd_per_hour": "55.92",
+        "chart_usd_per_server_hour": 56,
+        "chart_cents_per_resident_agent_hour": [
+          13,
+          14
+        ]
+      },
+      {
+        "gpu": "H100",
+        "index_url": "https://www.silicondata.com/products/silicon-index/h100",
+        "index_usd_per_gpu_hour": "3.08",
+        "eight_gpu_usd_per_hour": "24.64",
+        "chart_usd_per_server_hour": 25,
+        "chart_cents_per_resident_agent_hour": [
+          15,
+          22
+        ]
+      },
+      {
+        "gpu": "A100",
+        "index_url": "https://www.silicondata.com/products/silicon-index/a100",
+        "index_usd_per_gpu_hour": "1.64",
+        "eight_gpu_usd_per_hour": "13.12",
+        "chart_usd_per_server_hour": 13,
+        "chart_cents_per_resident_agent_hour": [
+          16,
+          23
+        ]
+      }
+    ]
+  }
+}

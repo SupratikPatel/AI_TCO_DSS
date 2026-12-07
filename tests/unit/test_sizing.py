@@ -86,6 +86,51 @@ def _size(
 # --------------------------------------------------------------------------- reference cases
 
 
+def test_glm_latent_cache_scales_over_sparse_layers_and_occupied_tokens(repo):
+    hardware = _hw(repo, "mac-studio-m5-ultra-256gb")
+    model = _model(repo, "glm-5-3-flash")
+    result = _size(hardware, model, PrecisionFormat.INT2, target_context_length=128_000)
+    assert result.kv_per_token_bytes == 11 * 512 * 2
+    assert result.m_kv_single_gb == pytest.approx(1.441792)
+    assert result.kv_pool_gb == pytest.approx(95.38)
+    assert result.max_concurrent_users == 66
+    assert math.ceil(500 / result.max_concurrent_users) == 8
+    assert any("upper bound" in warning and "recurrent" in warning for warning in result.warnings)
+    shorter = _size(hardware, model, PrecisionFormat.INT2, target_context_length=64_000)
+    assert shorter.m_kv_single_gb == pytest.approx(result.m_kv_single_gb / 2)
+
+
+def test_glm_partial_cache_never_certifies_full_joint_fit(repo):
+    from ai_tco_dss.api.app import default_scenario
+
+    scenario = default_scenario().model_dump(mode="json")
+    scenario["workload"]["retained_active_overlap"] = 0
+    scenario["sizing"]["joint_memory"] = {
+        "active_context_tokens": 8_192,
+        "retained_context_tokens": 8_192,
+        "workspace_placement": "external",
+        "additional_headroom_gb": 0,
+    }
+    request = SizeRequest(
+        scenario=Scenario.model_validate(scenario),
+        hardware_id="dgx-spark-128gb",
+        model_id="glm-5-3-flash",
+        precision=PrecisionFormat.INT2,
+    )
+    assert size(request, repo=repo).sizing.joint_memory is None
+
+
+def test_fleet_cache_basis_requires_evidenced_representation(repo):
+    from ai_tco_dss.engines.sizing import fleet_kv_basis
+
+    model = _model(repo, "glm-5-3-flash")
+    allowed, basis = fleet_kv_basis(model, SizingOptions())
+    assert allowed and "upper bound" in basis
+    assert not fleet_kv_basis(model, SizingOptions(kv_precision=PrecisionFormat.INT4))[0]
+    assert not fleet_kv_basis(_model(repo, "kimi-k3-1-pro"), SizingOptions())[0]
+    assert fleet_kv_basis(_model(repo, FLASH_NEXT), SizingOptions())[0]
+
+
 def test_req_16_6_mac_128gb_trap(repo: JsonCatalogRepository) -> None:
     """Req 16.6, 41.3: Flash Next INT4 on Mac Studio M5 Max 128 GB (reference 103 / 115 GB)."""
     hardware, model = _hw(repo, MAC), _model(repo, FLASH_NEXT)
@@ -283,7 +328,7 @@ def test_req_18_3_aggregate_usable_memory(repo: JsonCatalogRepository) -> None:
 
 
 def test_req_18_2_snaps_three_to_four_with_warning(repo: JsonCatalogRepository) -> None:
-    result = _size(_hw(repo, "rtx-pro-6000-96gb"), _model(repo, "qwen-3-8-27b"), nodes=3)
+    result = _size(_hw(repo, "dgx-spark-128gb"), _model(repo, "qwen-3-8-27b"), nodes=3)
     assert (result.requested_nodes, result.nodes_required) == (3, 4)
     assert sum("3" in w and "4" in w and "node" in w for w in result.warnings) == 1
 
@@ -304,10 +349,18 @@ def test_req_18_7_invalid_node_count_rejected(repo: JsonCatalogRepository, nodes
 def test_req_18_8_node_count_outside_valid_counts_is_infeasible(
     repo: JsonCatalogRepository,
 ) -> None:
-    result = _size(_hw(repo, "rtx-pro-6000-96gb"), _model(repo, "qwen-3-8-27b"), nodes=2)
+    result = _size(_hw(repo, "rtx-5060-ti-16gb"), _model(repo, "qwen-3-8-27b"), nodes=2)
     assert result.is_feasible is False
     assert result.oom_reason is not None
-    assert "2" in result.oom_reason and "[1, 4, 8]" in result.oom_reason
+    assert "2" in result.oom_reason and "[1]" in result.oom_reason
+
+
+@pytest.mark.parametrize("count", range(1, 9))
+def test_rtx_modeled_gpu_counts_use_exact_vram(repo: JsonCatalogRepository, count: int) -> None:
+    result = _size(_hw(repo, "rtx-pro-6000-96gb"), _model(repo, "qwen-3-8-27b"), nodes=count)
+    assert result.is_feasible
+    assert result.requested_nodes == result.nodes_required == count
+    assert result.usable_memory_gb == pytest.approx(count * 86.4)
 
 
 def test_req_18_9_exactly_one_strata_warning(repo: JsonCatalogRepository) -> None:

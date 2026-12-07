@@ -22,7 +22,7 @@ export function TcoAccounting({ data, currency, warnings, insufficient, meetsThr
       <p>Modeled monthly token load: {data.utilization_text}; output-token demand / estimated output capacity. This is not RAM/GPU occupancy or loaded-service validation. This ratio alone does not establish which option is cheaper.</p>
       {warnings.length > 0 && <p>{warnings.join(' ')}</p>}
     </div></div>
-    <p className="accounting-comparison">Break-even vs Baseline C: <strong>{data.break_even_month === null ? 'No break-even within 60 months' : `${data.break_even_month} months`}</strong>. Positive 60-month savings favor local; negative savings favor the API, under these assumptions.</p>
+    {data.pricing_issue ? <p className="accounting-comparison">API comparison unavailable. {data.pricing_issue}</p> : <p className="accounting-comparison">Break-even vs Baseline C: <strong>{data.break_even_month === null ? 'No break-even within 60 months' : `${data.break_even_month} months`}</strong>. Positive 60-month savings favor local; negative savings favor the API, under these assumptions.</p>}
     <p className="muted">Cash and economic subtotals explain the components; they are not additional charges.</p>
   </section>;
 }

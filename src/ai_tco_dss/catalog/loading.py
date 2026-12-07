@@ -50,6 +50,7 @@ CONTEXT_METRICS = {
     BenchmarkMetric.DECODE_TPS,
     BenchmarkMetric.PREFILL_TPS,
     BenchmarkMetric.AGGREGATE_TPS,
+    BenchmarkMetric.SUCCESSFUL_OUTPUT_TPS,
     BenchmarkMetric.TTFT_S,
 }
 REQUIRED_RENTALS = ("hetzner-gex63", "hetzner-gex430")
@@ -544,7 +545,7 @@ class _Loader:
                 label = f"{record['metric']} of {record.get('model_id')}"
                 if not 0 <= value <= 100:
                     self.report.add(rel, path, f"{label} = {value} outside [0, 100]")
-                elif self.mvp and value == 0:
+                elif self.mvp and value == 0 and record.get("task_evaluation") is None:
                     self.report.add(
                         rel, path, f"{label} is 0; leave an unavailable score absent (Req 10.8)"
                     )
@@ -594,17 +595,23 @@ class _Loader:
     def _mvp_api_model(self, rel: str, model: ModelSpec) -> None:
         if model.api_prices is None:
             return  # the contract already reports missing api_prices
-        for name in ("input_per_1m", "output_per_1m", "cache_read_per_1m"):
-            price = getattr(model.api_prices, name)
-            path = f"api_prices.{name}"
-            if price.value <= 0:
-                self.report.add(rel, f"{path}.value", f"{model.id}: {name} must be > 0")
-            if price.tier != SourceTier.OFFICIAL:
-                self.report.add(
-                    rel,
-                    f"{path}.tier",
-                    f"{model.id}: {name} needs a Provenance_Record with tier official",
-                )
+        bands = [("api_prices", model.api_prices.for_prompt(0))]
+        if model.api_prices.long_prompt:
+            bands.append(("api_prices.long_prompt.rates", model.api_prices.long_prompt.rates))
+        for prefix, rates in bands:
+            if rates is None:
+                continue
+            for name in ("input_per_1m", "output_per_1m", "cache_read_per_1m"):
+                price = getattr(rates, name)
+                path = f"{prefix}.{name}"
+                if price.value <= 0:
+                    self.report.add(rel, f"{path}.value", f"{model.id}: {name} must be > 0")
+                if price.tier != SourceTier.OFFICIAL:
+                    self.report.add(
+                        rel,
+                        f"{path}.tier",
+                        f"{model.id}: {name} needs a Provenance_Record with tier official",
+                    )
 
     def check_reference_rules(
         self, refs: dict[str, BaseModel | None], hardware_ids: set[str], model_ids: set[str]

@@ -31,6 +31,7 @@ from ai_tco_dss.domain.catalog import (
     SourceEntry,
     StaffingHub,
     SubscriptionPlan,
+    TaskEvaluation,
     UseCaseSpec,
 )
 from ai_tco_dss.domain.enums import (
@@ -73,6 +74,7 @@ from ai_tco_dss.domain.inputs import (
     TimelineInput,
     WorkloadInput,
 )
+from ai_tco_dss.domain.recommendation import Recommendation, ScenarioResult
 from ai_tco_dss.domain.requests import (
     CatalogItem,
     CatalogOverview,
@@ -101,9 +103,7 @@ from ai_tco_dss.domain.results import (
     QualityScore,
     RankedCandidate,
     RankingResult,
-    Recommendation,
     RentalCost,
-    ScenarioResult,
     SizingResult,
     TcoResult,
     TimelineResult,
@@ -215,6 +215,7 @@ __all__ = [
     "SpeculativeMode",
     "StaffingHub",
     "SubscriptionPlan",
+    "TaskEvaluation",
     "TcoInput",
     "TcoProjection",
     "TcoRequest",

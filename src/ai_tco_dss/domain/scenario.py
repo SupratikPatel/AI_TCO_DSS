@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator, model_validator
 
 from ai_tco_dss.domain.base import Contract
+from ai_tco_dss.domain.benchmark_conditions import ArrivalPattern as ArrivalPattern
 from ai_tco_dss.domain.benchmark_conditions import BenchmarkConditions
 from ai_tco_dss.domain.enums import (
     BenchmarkMetric,
@@ -42,21 +43,6 @@ class TokenQuantiles(Contract):
         known = [v for v in (self.p50, self.p90, self.p99) if v is not None]
         if not known or known != sorted(known):
             raise ValueError("token quantiles require p50 <= p90 <= p99")
-        return self
-
-
-class ArrivalPattern(Contract):
-    """Declared load descriptors; monthly demand does not imply any arrival process."""
-
-    requests_per_second: float | None = Field(None, gt=0)
-    burst_requests: int | None = Field(None, ge=1)
-    burst_window_seconds: float | None = Field(None, gt=0)
-    trace_reference: str | None = Field(None, min_length=1)
-
-    @model_validator(mode="after")
-    def complete_burst(self) -> "ArrivalPattern":
-        if (self.burst_requests is None) != (self.burst_window_seconds is None):
-            raise ValueError("burst_requests and burst_window_seconds must be supplied together")
         return self
 
 
@@ -178,6 +164,15 @@ class EnterpriseFinancials(Contract):
         )
 
 
+class JointMemoryPolicy(Contract):
+    """Declared peak occupancy and state placement for a single shared memory pool."""
+
+    active_context_tokens: int = Field(ge=1, description="Occupied tokens per active request")
+    retained_context_tokens: int = Field(ge=0, description="Resident KV tokens per parked session")
+    workspace_placement: Literal["shared-pool", "external"]
+    additional_headroom_gb: float = Field(ge=0)
+
+
 class SizingOptions(Contract):
     benchmark_conditions: BenchmarkConditions | None = None
     performance_prompt_tokens: int | None = Field(None, ge=1)
@@ -193,6 +188,16 @@ class SizingOptions(Contract):
     runtime_overhead_gb: float = Field(2.0, ge=0.0)
     repo_workspace_gb: float = Field(4.0, ge=2.5, le=6.0)
     runtime_format: RuntimeFormat = RuntimeFormat.AUTO
+    joint_memory: JointMemoryPolicy | None = None
+
+    @model_validator(mode="after")
+    def joint_memory_context_fits_target(self) -> "SizingOptions":
+        policy = self.joint_memory
+        if policy and max(policy.active_context_tokens, policy.retained_context_tokens) > (
+            self.target_context_length
+        ):
+            raise ValueError("joint_memory context tokens exceed sizing.target_context_length")
+        return self
 
 
 class CriterionWeights(Contract):
@@ -207,12 +212,19 @@ class CriterionWeights(Contract):
 
 
 class DecisionOptions(Contract):
+    max_rtx_pro_6000_gpus: int | None = Field(
+        None,
+        ge=1,
+        le=8,
+        description="Opt-in search limit for modeled sharded RTX PRO 6000 purchases",
+    )
     reward_excess_performance: bool = False
     use_case: UseCaseId = UseCaseId.AGENTIC_CODING
     preset: PresetId = PresetId.BEST_FIT
     weights: CriterionWeights | None = None
     method: RankingMethod = RankingMethod.SAW
     reference_api_model_id: str | None = None
+    api_benchmark_conditions: BenchmarkConditions | None = None
 
 
 class Scenario(Contract):
@@ -251,6 +263,9 @@ class Scenario(Contract):
         prompt = self.workload.occupied_prompt_tokens
         if prompt is not None and prompt > self.sizing.target_context_length:
             raise ValueError("workload.occupied_prompt_tokens exceeds sizing.target_context_length")
+        policy = self.sizing.joint_memory
+        if policy and prompt is not None and prompt > policy.active_context_tokens:
+            raise ValueError("workload.occupied_prompt_tokens exceeds joint_memory active context")
         return self
 
     @field_validator("fx_override")

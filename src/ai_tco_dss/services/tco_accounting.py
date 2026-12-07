@@ -25,6 +25,7 @@ class TcoAccounting(Contract):
     fx: FxInfo
     includes_resale: bool
     break_even_month: int | None
+    pricing_issue: str | None = None
     utilization_text: str
 
 
@@ -245,48 +246,49 @@ def explain_tco(request: TcoRequest, projection: TcoProjection) -> TcoResponse:
     baseline = projection.baselines
     gateway = catalog.baseline_defaults.gateway_fee_per_month
     model = next(m for m in catalog.models if m.id == baseline.reference_model_id)
-    row(
-        "baseline_c",
-        "Baseline C monthly",
-        baseline.c_monthly.value,
-        f"EU-pinned API: {model.name}; 10% residency surcharge plus gateway fee. "
-        "Baseline B is the token-usage cost with cache/batch and workload adjustments.",
-        derived(
+    if baseline.b_monthly and baseline.c_monthly:
+        row(
             "baseline_c",
-            "Baseline C = Baseline B * 1.10 + gateway fee",
-            f"{baseline.b_monthly.value!r} * 1.10 + {gateway.value!r}",
+            "Baseline C monthly",
             baseline.c_monthly.value,
-        ),
-        sources({"api_prices": model.api_prices, "gateway_fee": gateway}),
-    )
-    c_total = 60 * baseline.c_monthly.value
-    row(
-        "baseline_c_60m",
-        "Baseline C over 60 months",
-        c_total,
-        "Same workload and horizon as the local comparison.",
-        derived(
+            f"EU-pinned API: {model.name}; 10% residency surcharge plus gateway fee. "
+            "Baseline B is the token-usage cost with cache/batch and workload adjustments.",
+            derived(
+                "baseline_c",
+                "Baseline C = Baseline B * 1.10 + gateway fee",
+                f"{baseline.b_monthly.value!r} * 1.10 + {gateway.value!r}",
+                baseline.c_monthly.value,
+            ),
+            sources({"api_prices": model.api_prices, "gateway_fee": gateway}),
+        )
+        c_total = 60 * baseline.c_monthly.value
+        row(
             "baseline_c_60m",
-            "60 * Baseline C monthly",
-            f"60 * {baseline.c_monthly.value!r}",
+            "Baseline C over 60 months",
             c_total,
-            "USD",
-        ),
-    )
-    savings = c_total - cost.cost_60m
-    row(
-        "savings_60m",
-        "60-month savings vs Baseline C",
-        savings,
-        "Positive favors local; negative favors the API. Modeled economic costs included.",
-        derived(
+            "Same workload and horizon as the local comparison.",
+            derived(
+                "baseline_c_60m",
+                "60 * Baseline C monthly",
+                f"60 * {baseline.c_monthly.value!r}",
+                c_total,
+                "USD",
+            ),
+        )
+        savings = c_total - cost.cost_60m
+        row(
             "savings_60m",
-            "Baseline C 60-month cost - local 60-month TCO",
-            f"{c_total!r} - {cost.cost_60m!r}",
+            "60-month savings vs Baseline C",
             savings,
-            "USD",
-        ),
-    )
+            "Positive favors local; negative favors the API. Modeled economic costs included.",
+            derived(
+                "savings_60m",
+                "Baseline C 60-month cost - local 60-month TCO",
+                f"{c_total!r} - {cost.cost_60m!r}",
+                savings,
+                "USD",
+            ),
+        )
     utilization = "Not available" if cost.utilization is None else f"{cost.utilization:.1%}"
     return TcoResponse(
         **projection.model_dump(),
@@ -305,6 +307,7 @@ def explain_tco(request: TcoRequest, projection: TcoProjection) -> TcoResponse:
             )
             if projection.timeline
             else None,
+            pricing_issue=baseline.pricing_issue,
             utilization_text=utilization,
         ),
     )

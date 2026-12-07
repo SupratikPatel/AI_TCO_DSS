@@ -1,0 +1,106 @@
+{
+    "engine":  "0.1.7",
+    "scenario_schema":  2,
+    "staged_index_listing_git_hash":  "fea62068d359f1b0a00e57953d891ff0b6a98ef0",
+    "archived_surogate_sha256":  "5fb034b5c6780516c66d96e0f445064788a0ba8aa5d1daa1a64e1a250af941cd",
+    "python":  {
+                   "collected":  934,
+                   "passes":  917,
+                   "evidence_skips":  13,
+                   "historical_xfails":  3,
+                   "preexisting_bibliography_failure":  1,
+                   "nonunit_passes":  159,
+                   "final_unit_passes":  758
+               },
+    "browser_cases":  5,
+    "files":  [
+                  {
+                      "file":  ".gitattributes",
+                      "sha256":  "46452b46bc2f9a53fc0f0f1eff6eab905395b33b1817969024afe59c8ee479af"
+                  },
+                  {
+                      "file":  "affected.log",
+                      "sha256":  "a336d56edba0cb4d544bde4ca5c15182211121baf37f8231ab7f0b55ea5de271"
+                  },
+                  {
+                      "file":  "before-regressions.log",
+                      "sha256":  "45297936bc2e837137f4fca7f661890878fe8e224338986465675ae95d7c16fb"
+                  },
+                  {
+                      "file":  "before.log",
+                      "sha256":  "3a61c129d20a1080fd7f54dbf9f2ab6daf84092c221dd4bcfa929ae3371724f1"
+                  },
+                  {
+                      "file":  "browser-exit.txt",
+                      "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+                  },
+                  {
+                      "file":  "browser.log",
+                      "sha256":  "a99ead393a1725d00d3936552ce83cb5203711b95a57b0e579d6ea57697ae3cf"
+                  },
+                  {
+                      "file":  "catalog.log",
+                      "sha256":  "4d11796c3a5d97a67829ed3ab5d6211746c0477ac01a5405b77968a2dc639476"
+                  },
+                  {
+                      "file":  "continuity-before.zip",
+                      "sha256":  "85f54e3fb81cad5a7cfa316c78afc420874ff19eceee0773623797c4c8e36181"
+                  },
+                  {
+                      "file":  "continuity.log",
+                      "sha256":  "e3d6fcdca2dba6d90e0ae66cb5d0833e749803f08cec5d5db24c15158c7c9be9"
+                  },
+                  {
+                      "file":  "format.log",
+                      "sha256":  "1606c1ffb5548af0a3a0eaf212456a8b98844fb9139bf6cc9773161b5f95631b"
+                  },
+                  {
+                      "file":  "frontend-build.log",
+                      "sha256":  "f8381f9e7ffd0725f1321ba42fb53e9fb122bea1639403f900adca6c3b8ced9b"
+                  },
+                  {
+                      "file":  "mypy.log",
+                      "sha256":  "1aaa8d433d27b415e8924e67a6014a087621c61e2b8f70b5b7ee6fa45d99066e"
+                  },
+                  {
+                      "file":  "python-exit.txt",
+                      "sha256":  "186a919b8c7cb84aebf4e53c70cd1cc028a93a1d183ee29dd6e10cd18a714577"
+                  },
+                  {
+                      "file":  "python-final-exit.txt",
+                      "sha256":  "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+                  },
+                  {
+                      "file":  "python-final.log",
+                      "sha256":  "3da60b40429eca7c2b1cef8e10b687c32b945b7a8138f9f9adcc6938582bcdd9"
+                  },
+                  {
+                      "file":  "python-unit-final-exit.txt",
+                      "sha256":  "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+                  },
+                  {
+                      "file":  "python-unit-final.log",
+                      "sha256":  "95ba2807516e6b6009a656c56d494b11ad99b5ac927599137c55d3b5d1484cd8"
+                  },
+                  {
+                      "file":  "python-unit-verified-exit.txt",
+                      "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+                  },
+                  {
+                      "file":  "python-unit-verified.log",
+                      "sha256":  "ddb9540e2b071b9c808ae7533f33eae59c16647e6d04be63596167d4834fa018"
+                  },
+                  {
+                      "file":  "python.log",
+                      "sha256":  "d5b6521156037648beb50b58a8d0660d836b4128ac1c9aeb7922cd9c0f9da202"
+                  },
+                  {
+                      "file":  "ruff.log",
+                      "sha256":  "af352a86840ad0af3d37ea0d9197f868363a6dac6b1c2ef5d2722f6b41d2d9af"
+                  },
+                  {
+                      "file":  "typecheck.log",
+                      "sha256":  "91dd78f3976753e0ba7a7a9a777a5b67be208838f5f805185847693ad0561109"
+                  }
+              ]
+}

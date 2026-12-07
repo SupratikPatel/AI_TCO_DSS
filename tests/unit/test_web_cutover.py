@@ -80,6 +80,13 @@ def test_req_40_1_extension_seams():
     source = (ROOT / "specs/00_INDEX_AND_AGENT_ROUTER.md").read_text()
     section = source.split("## Extension Seams (post-MVP)")[1]
     rows = [line for line in section.splitlines() if line.startswith("| ")][1:]
+    fleet_seams = [row for row in rows if row.startswith("| Enterprise fleet planning")]
+    assert len(fleet_seams) == 1
+    fleet = fleet_seams[0]
+    assert all(name in fleet for name in ("plan_enterprise_fleet", "plan_fleet", "cost_fleet"))
+    assert "src/ai_tco_dss/services/scenario_service.py" in fleet
+    assert "src/ai_tco_dss/engines/fleet.py" in fleet
+    rows.remove(fleet)
     assert len(rows) == 8
     for row in rows:
         assert "src/ai_tco_dss/" in row

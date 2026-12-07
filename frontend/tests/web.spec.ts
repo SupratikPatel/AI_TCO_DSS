@@ -108,7 +108,7 @@ for (const width of [1280, 1440, 768, 390]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect(page).toHaveScreenshot(`tco-${theme}-${width}.png`, { fullPage: true, animations: 'disabled' });
       await page.getByRole('tab', { name: /Memory fit/ }).click();
-      await expect(page.locator('.memory-chart .js-plotly-plot')).toBeVisible();
+      await expect(page.getByRole('group', { name: 'Configured memory pools' })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect(page).toHaveScreenshot(`memory-${theme}-${width}.png`, { fullPage: true, animations: 'disabled' });
     });

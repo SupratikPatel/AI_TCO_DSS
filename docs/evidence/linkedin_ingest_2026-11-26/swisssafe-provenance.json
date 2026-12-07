@@ -1,0 +1,28 @@
+{
+  "base_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "weight_source": {
+    "repo": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "revision": "480550d349ede47a048eb65a276c5c01a06256e2"
+  },
+  "expert_selection": {
+    "repo": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "revision": "54229d38d588a66d1c6cff08af7b281b9326c656",
+    "path": "expert-selection/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-IQ2_XXS.kept-experts.json",
+    "sha256": "e2f58383921b42390836f5d335dfcd5a18f31e4eec9c2335253e99fb9116003a"
+  },
+  "target_layer_count": 40,
+  "routed_experts_per_layer": 192,
+  "source_routed_experts_per_layer": 384,
+  "target_top_k": 6,
+  "transformation": "Retained original IDs are remapped in the published selection order; router rows and both biases follow that order.",
+  "preserved": "Attention, shared experts, Engram, vision, MTP and top-k=6 are preserved.",
+  "draft_layers": 3,
+  "draft_routed_experts_per_layer": 128,
+  "draft_top_k": 3,
+  "format": "safetensors",
+  "shard_count": 48,
+  "shard_bytes": 276015323704,
+  "indexed_tensors": 96085,
+  "tensor_payload_bytes": 276005128280,
+  "license": "MIT"
+}

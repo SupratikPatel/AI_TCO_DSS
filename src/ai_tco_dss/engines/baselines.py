@@ -10,7 +10,6 @@ import math
 from ai_tco_dss.domain import (
     ApiCost,
     ApiCostInput,
-    ApiPrices,
     BaselineD,
     BaselineDInput,
     BaselineInput,
@@ -28,6 +27,7 @@ from ai_tco_dss.domain import (
     WorkloadProfile,
     WorkloadResult,
 )
+from ai_tco_dss.domain.catalog import TokenRates
 from ai_tco_dss.domain.errors import EngineInputError
 from ai_tco_dss.engines.tco import resale_value
 
@@ -59,7 +59,7 @@ def _hours_invalid(profile: WorkloadProfile) -> list[str]:
 
 
 def _api_invalid(
-    workload: WorkloadResult, profile: WorkloadProfile, prices: ApiPrices, gateway_fee: float
+    workload: WorkloadResult, profile: WorkloadProfile, prices: TokenRates, gateway_fee: float
 ) -> list[str]:
     invalid = [
         name
@@ -87,7 +87,7 @@ API_ALLOWED = (
 )
 
 
-def _per_request(workload: WorkloadResult, profile: WorkloadProfile, prices: ApiPrices) -> float:
+def _per_request(workload: WorkloadResult, profile: WorkloadProfile, prices: TokenRates) -> float:
     """[T̂_in (1 - r_cache) P_in + T̂_in r_cache P_cache + out_think P_out] / 1e6 (Req 24.4)."""
     r_cache, t_in = profile.prompt_cache_hit_rate, workload.t_in_hat
     return (
@@ -110,7 +110,7 @@ def _global_monthly(
     )
 
 
-def _price_sources(prices: ApiPrices) -> tuple[str, ...]:
+def _price_sources(prices: TokenRates) -> tuple[str, ...]:
     return (
         prices.input_per_1m.source_id,
         prices.cache_read_per_1m.source_id,
@@ -120,12 +120,19 @@ def _price_sources(prices: ApiPrices) -> tuple[str, ...]:
 
 def api_monthly_cost(inp: ApiCostInput, params: EngineParameters) -> ApiCost:
     """Monthly cost of one API model: global (Baseline B) or EU-pinned (Baseline C)."""
+    prices = inp.prices.for_prompt(inp.workload.t_in_hat)
+    if prices is None:
+        raise EngineInputError(
+            "api_price_band",
+            f"published price at {inp.workload.t_in_hat:g} input tokens",
+            inp.model_id,
+        )
     _raise_if(
-        _api_invalid(inp.workload, inp.profile, inp.prices, inp.gateway_fee_usd),
+        _api_invalid(inp.workload, inp.profile, prices, inp.gateway_fee_usd),
         API_ALLOWED,
         inp.model_id,
     )
-    per_request = _per_request(inp.workload, inp.profile, inp.prices)
+    per_request = _per_request(inp.workload, inp.profile, prices)
     monthly = _global_monthly(inp.workload, inp.profile, per_request)
     if inp.eu_pinned:
         monthly = monthly * EU_RESIDENCY_SURCHARGE + inp.gateway_fee_usd
@@ -133,7 +140,7 @@ def api_monthly_cost(inp: ApiCostInput, params: EngineParameters) -> ApiCost:
         model_id=inp.model_id,
         eu_pinned=inp.eu_pinned,
         per_request_usd=per_request,
-        monthly=_usd(monthly, *_price_sources(inp.prices)),
+        monthly=_usd(monthly, *_price_sources(prices)),
     )
 
 
@@ -143,7 +150,8 @@ def compute_baselines(inp: BaselineInput, params: EngineParameters) -> BaselineR
     prices = model.api_prices
     if prices is None:
         raise EngineInputError("api_prices", "a commercial API model with prices", model.id)
-    invalid = _api_invalid(inp.workload_ref, profile, prices, inp.gateway_fee_usd)
+    selected = prices.for_prompt(inp.workload_ref.t_in_hat)
+    invalid = _api_invalid(inp.workload_ref, profile, selected or prices, inp.gateway_fee_usd)
     seat = plan.price_per_seat_month
     if seat.value < 0 or seat.currency != USD:
         invalid.append("price_per_seat_month")
@@ -158,18 +166,36 @@ def compute_baselines(inp: BaselineInput, params: EngineParameters) -> BaselineR
         reasons.append(REASON_HARNESS)
 
     # Baselines B and C (24.4, 24.5)
-    per_request = _per_request(inp.workload_ref, profile, prices)
+    if selected is None:
+        return BaselineResult(
+            reference_model_id=model.id,
+            a_monthly=_usd(a, seat.source_id),
+            b_monthly=None,
+            c_monthly=None,
+            compliance_tax_delta_monthly=None,
+            baseline_a_eligible=not reasons,
+            baseline_a_ineligibility_reasons=tuple(reasons),
+            pricing_issue=(
+                f"No published API price for {model.id} at "
+                f"{inp.workload_ref.t_in_hat:g} modeled input tokens."
+            ),
+        )
+    per_request = _per_request(inp.workload_ref, profile, selected)
     b = _global_monthly(inp.workload_ref, profile, per_request)
-    c = b * EU_RESIDENCY_SURCHARGE + inp.gateway_fee_usd
-    sources = _price_sources(prices)
+    eu_available = bool(model.eu_pinned_endpoint and model.eu_pinned_endpoint.value)
+    c = b * EU_RESIDENCY_SURCHARGE + inp.gateway_fee_usd if eu_available else None
+    sources = _price_sources(selected)
     return BaselineResult(
         reference_model_id=model.id,
         a_monthly=_usd(a, seat.source_id),
         b_monthly=_usd(b, *sources),
-        c_monthly=_usd(c, *sources),
+        c_monthly=_usd(c, *sources) if c is not None else None,
+        pricing_issue=None if eu_available else f"No supported EU endpoint for {model.id}.",
         baseline_a_eligible=not reasons,
         baseline_a_ineligibility_reasons=tuple(reasons),
-        compliance_tax_delta_monthly=c - a,  # 24.7: independent of eligibility, may be < 0
+        compliance_tax_delta_monthly=c - a
+        if c is not None
+        else None,  # 24.7: independent of eligibility, may be < 0
     )
 
 
@@ -228,6 +254,10 @@ def compute_rental_cost(inp: RentalCostInput, params: EngineParameters) -> Renta
     )
 
 
+def _hybrid_total(capex: float, monthly: float, month: int, resale: float) -> float:
+    return capex + month * monthly - resale
+
+
 def compute_hybrid_cost(inp: HybridCostInput, params: EngineParameters) -> HybridCost:
     """Req 25.2-6: keep full local OpEx and CapEx, add the unoffloaded API share."""
     ratio = inp.local_offload_ratio
@@ -241,7 +271,12 @@ def compute_hybrid_cost(inp: HybridCostInput, params: EngineParameters) -> Hybri
         local_offload_ratio=ratio,
         capex_usd=capex,
         monthly_usd=monthly,
-        cost_60m=capex + 60 * monthly,
+        cost_60m=_hybrid_total(
+            capex,
+            monthly,
+            60,
+            resale_value(capex, inp.local.resale_retention_3yr, 60) if inp.include_resale else 0.0,
+        ),
         origin=inp.local.capex.origin,
     )
 
@@ -274,14 +309,20 @@ def compute_timeline(inp: TimelineInput, params: EngineParameters) -> TimelineRe
                 eu_dedicated_rental_cumulative=inp.rental.setup_fee_usd
                 + month * (inp.rental.monthly_usd + inp.rental.personnel_monthly_usd),
                 baseline_a_subscription_cumulative=month * inp.baselines.a_monthly.value,
-                baseline_b_global_api_cumulative=month * inp.baselines.b_monthly.value,
-                baseline_c_eu_sovereign_api_cumulative=month * inp.baselines.c_monthly.value,
+                baseline_b_global_api_cumulative=month * inp.baselines.b_monthly.value
+                if inp.baselines.b_monthly
+                else None,
+                baseline_c_eu_sovereign_api_cumulative=month * inp.baselines.c_monthly.value
+                if inp.baselines.c_monthly
+                else None,
                 baseline_d_openrouter_value_cumulative=month * inp.baseline_d.monthly.value
                 if inp.baseline_d.monthly
                 else None,
-                hybrid_split_cumulative=inp.hybrid.capex_usd
-                + month * inp.hybrid.monthly_usd
-                - resale,
+                hybrid_split_cumulative=_hybrid_total(
+                    inp.hybrid.capex_usd, inp.hybrid.monthly_usd, month, resale
+                )
+                if inp.hybrid
+                else None,
             )
         )
     crossings = tuple(

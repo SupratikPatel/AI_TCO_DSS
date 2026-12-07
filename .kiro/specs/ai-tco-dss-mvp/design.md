@@ -40,7 +40,7 @@ Content was rephrased for compliance with licensing restrictions.
 | D-04 | EUR→USD conversion happens in the repository: `repo.catalog(fx_override)` returns a converted, cached Catalog. The default-rate Catalog is one process-wide instance. | Engines never see EUR (12.3, 22.14); an Expert-mode FX override needs a re-converted catalog without touching `fx.json` (12.4). | 12.3, 12.4, 39.2 |
 | D-05 | Engine tunables (η, γ, δ_ctx, tolerance, batching, risk weights …) live in `settings.py`, loaded with pydantic-settings into an `EngineParameters` Domain_Contract that engines receive as an argument. | Engines may depend only on Domain_Contract arguments (38.2); settings stay overridable via env vars `AI_TCO_*`. | 7.1, 9.5, 9.10, 20.6 |
 | D-06 | Quality scores are Benchmark_Records (`aa_index_v5`, `terminal_bench`, `swe_bench`) in `data/benchmarks/quality.json`, not model fields. | One measured-first path for performance and quality (9.9). | 9.9, 10.8 |
-| D-07 | Utilization capacity fallback uses the physical stream limit `U_max` (bounded by a per-node batch cap), not the workload's `peak_concurrent_requests`. | Utilization must express idle capacity; tying capacity to demand concurrency would make large servers look saturated. | 23.4 |
+| D-07 | Utilization capacity fallback takes the minimum of declared peak concurrent requests, resident stream slots `U_max`, and the batch cap across nodes. | The estimate describes monthly token load at the declared concurrency. See C-091 for the amended rule and saved comparison. | 23.4 |
 | D-08 | Requirement 20.1 is applied literally for multi-node: single-stream decode uses per-node bandwidth × α_scaling (no × N). Aggregate capacity scales with N (23.1). | Follows the approved requirement; conservative for tensor parallelism. The calibration report quantifies the error on multi-node records; a large error triggers a ledger entry and a requirement change proposal. | 20.1, 23.1, 42 |
 | D-09 | The 60-month timeline (View 2, KPI break-even) is always anchored on an on-premise deployment: the rank-1 candidate if it is on-premise, otherwise the hybrid local deployment of Req 27.4. | Requirement 26 defines break-even of on-premise against baselines; API or rental rank-1 candidates appear as one of the compared series. | 26, 34.2, 35.4 |
 | D-10 | Romania employer social tax = **2.25 %** (statutory CAM). The ~4 % figure includes private clinic and meal benefits, which are not a social tax. | The field is "employer social tax rate"; the statutory value is sourced to an official authority, benefits would be an assumption. | 13.6 |
@@ -51,7 +51,14 @@ Content was rephrased for compliance with licensing restrictions.
 
 React/TypeScript in frontend/ renders the Stitch design. FastAPI in src/ai_tco_dss/api/ validates requests and invokes services/. Engines, catalog, Pydantic contracts and MCDA remain Python. OpenAPI is the shared transport contract. Charts are rendered by Plotly.js from service results, not from serialized Python figures. See specs/09_WEB_FRONTEND_MIGRATION.md for endpoint design, state/error handling, reuse, cutover and acceptance.
 
-Development target: root npm run dev starts Vite and the Python API together. A root package.json orchestration command and child-process cleanup are to be implemented in Task 8. No Node server-side computation or Python-to-TypeScript rewrite is planned. The existing diagrams, fragment/session-state details and Streamlit file layout below are historical design context where superseded by Requirement 43.
+The root `npm run dev` command starts Vite and the Python API together and cleans up its child processes. The existing diagrams, fragment/session-state details and Streamlit file layout below describe the historical prototype.
+
+**Enterprise fleet planning.** The recommendation service evaluates eligible local replicas when a shared deployment cannot cover demand or Expert declares a fleet. Both modes render the applied schema 2 scenario's results in Ranking. Peak memory and workload-matched successful output rates establish independent bounds. Known cost subtotals can already exceed the budget when complete prices are missing. The manual planner uses `POST /api/v1/fleet` for the selected configuration, spares and price assumptions. [Fleet acceptance cases](../../../docs/UNFINISHED_TASKS.md#enterprise-recommendations-in-normal-and-expert)
+
+**RTX PRO 6000 GPU counts.** The catalog lists optional exact modeled counts for
+one sharded deployment. A scenario can search through a chosen ceiling, using
+the existing PCIe scaling assumption and per-candidate filters and pricing. Fixed
+rental packages and complete replica counts keep their own topology. [December 7 replay](../../../docs/UNFINISHED_TASKS.md#december-7-contributions-and-memory-fit-follow-up)
 
 ## Architecture
 
@@ -362,6 +369,14 @@ Reference values for the Default_Workload_File (25 users, 40 req/day, 22 days, 1
 
 ### Sizing_Engine (`engines/sizing.py`)
 
+**Post-MVP single-pool planning.** Engine/result 0.1.9 adds optional
+`sizing.joint_memory` and `SizingResult.joint_memory`. A sourced shared memory
+pool, one device and explicit overlap are required to evaluate the placement.
+The result adds runtime, active and parked KV, resident workspaces and declared
+headroom to weights, and compares that total to the existing usable budget.
+A shortfall excludes the candidate under the configured planning assumptions.
+See [Phase 5](../../../docs/REMODELING_PHASE5_2026-11-26.md) for the scope.
+
 ```python
 class SizingInput(Contract):
     hardware: HardwareSpec; model: ModelSpec; precision: PrecisionFormat
@@ -466,15 +481,16 @@ def compute_tco(inp: TcoInput, params: EngineParameters) -> TcoResult
   - `demand = workload.monthly_output_demand × demand_share` (`demand_share = 1` for on-prem and rental, `local_offload_ratio` for the hybrid local part).
   - Aggregate throughput: a measured `aggregate_tps` record within tolerance → `measured`; else the **formula fallback**:
     ```
-    n          = min(U_max, batch_streams_cap_per_node × nodes)          # concurrent streams the memory holds
+    n          = min(assigned_requests, U_max, batch_streams_cap_per_node × nodes)
     E(n)       = 1 / (1 + c × (n − 1))                                    # saturating batching efficiency, c = 0.03
     raw        = decode_single × n × E(n)
     cap        = nodes × base_prefill_tps_at_32k                          # compute bound: batched decode ≤ prefill rate
     per_unit   = min(raw, cap)
-    aggregate  = units_factor × per_unit                                  # units_factor = units for per-seat, else 1
+    aggregate  = sum of per_unit rates across serving units
     capacity   = aggregate × 3600 × active_hours_per_month
     ```
     The curve saturates at `1/c ≈ 33×` single-stream speed. Origin is `formula` with the decode, prefill and memory source_ids.
+    For one serving deployment, assigned requests equal the declared peak. For multiple legacy per-seat workstations, distribute `min(team_peak, units × per_unit_stream_limit)` evenly across machines. A machine with no assigned streams contributes zero. Match aggregate benchmarks at each assigned load and retain their source ids in the combined formula estimate. See C-107.
   - `utilization = demand / capacity`, unrounded and uncapped. If infeasible or capacity = 0 → `None`, threshold false, capacity-insufficient, warning.
   - `meets_70_percent_utilization_threshold = utilization ≥ 0.70`; idle warning if < 0.55; capacity-insufficient plus shortfall warning if > 1.0.
 - Any monetary input with `currency != "USD"` → `EngineInputError` (22.14). Out-of-range inputs → `EngineInputError(field)` (22.12).
@@ -522,7 +538,7 @@ def rank(inp: RankingInput, params: EngineParameters) -> RankingResult          
 | `onprem` | hardware × node count (∈ {1,2,4,8} ∩ valid) × open model × precision (calibrated ∪ native, deduplicated) | `onprem:{hw}:{n}x:{model}:{precision}` | TCO_Engine; 60-month TCO = `onprem(60)` |
 | `api` | each commercial model (strict: EU-pinned priced by C; non-pinned priced global and later rejected) | `api:{model}` | `60 × monthly` |
 | `rental` | each EU_Rental × open model (16 for MVP) | `rental:{rental}:{model}` | `setup + 60 × (monthly + personnel)` |
-| `hybrid` | each commercial model, combined with the selected local deployment | `hybrid:{onprem_id}+{api_model}` | `capex + 60 × hybrid_monthly` |
+| `hybrid` | each commercial model, combined with the selected local deployment | `hybrid:{onprem_id}+{api_model}` | `capex + 60 × hybrid_monthly - applicable resale credit` |
 
 - **Rental sizing** uses the rental's GPU hardware item (`rtx-pro-6000-96gb`) with `nodes = gpu_count` and `system_ram_total_installed_gb` taken from the rental. The precision is the highest-bit precision of the model (calibrated ∪ native) that is feasible; if none is feasible, the smallest-footprint precision is used so that the memory-fit filter records the rejection.
 - **Hybrid local selection** (27.4): the feasible on-prem candidate with the lowest 60-month TCO; ties broken by `(hardware_id, nodes, model_id, precision)`. If none is feasible → zero hybrids plus a warning (27.8).
@@ -1253,9 +1269,9 @@ Each property below becomes exactly one `hypothesis` test in `tests/property/` (
 
 ### Property 27: Utilization formula
 
-*For any* feasible deployment without a matching aggregate-throughput record, Utilization equals `demand / (min(decode × n × E(n), nodes × prefill_32k) × units_factor × 3600 × H_active)` with `n = min(U_max, 64 × nodes)` and `E(n) = 1/(1 + 0.03 (n − 1))`, unrounded and not capped at 1.0, and the aggregate throughput never exceeds the compute cap.
+*For any* feasible deployment without matching aggregate-throughput records, Utilization equals `demand / (sum_of_serving_unit_rates × 3600 × H_active)`. Each rate is `min(decode × n × E(n), nodes × prefill_32k)` with `n = min(assigned_requests, U_max, 64 × nodes)` and `E(n) = 1/(1 + 0.03 (n − 1))` at default parameters. A unit with zero assigned streams contributes zero. The result is unrounded and uncapped. See Requirement 23.9 for workstation allocation.
 
-**Validates: Requirements 23.1, 23.2, 23.4**
+**Validates: Requirements 23.1, 23.2, 23.4, 23.9**
 
 ### Property 28: Utilization classification and viability badge
 
@@ -1285,7 +1301,7 @@ Each property below becomes exactly one `hypothesis` test in `tests/property/` (
 
 ### Property 32: Rental and hybrid cumulative formulas
 
-*For any* rental, personnel cost, local TCO result, Baseline C cost and `r ∈ [0, 1]`, the rental cumulative cost at month m equals `setup + m × (monthly + personnel)`, the hybrid monthly cost equals `local OpEx + (1 − r) × C`, and the hybrid cumulative cost equals `CapEx + m × hybrid monthly`, for every m ∈ [1, 60].
+*For any* rental, personnel cost, local TCO result, Baseline C cost and `r ∈ [0, 1]`, the rental cumulative cost at month m equals `setup + m × (monthly + personnel)`, the hybrid monthly cost equals `local OpEx + (1 − r) × C`, and the hybrid cumulative cost equals `CapEx + m × hybrid monthly - applicable resale credit`, for every m ∈ [1, 60].
 
 **Validates: Requirements 25.1, 25.2, 25.5**
 
@@ -1654,7 +1670,7 @@ inclusion: always
 | Working_Days_Per_Month | 22 | typical working month | 14.1, 14.4 |
 | Requests_Per_User_Per_Day | 40 | dummy until PowerBI data | 14.1 |
 | Utilization definition | demanded output tokens ÷ capacity tokens | design D-07 | 23.1 |
-| Capacity fallback | n = min(U_max, 64 × nodes), E(n) = 1/(1 + 0.03(n−1)), cap = nodes × prefill_32k | saturating batching | 23.4 |
+| Capacity fallback | n = min(peak_concurrent_requests, U_max, 64 × nodes), E(n) = 1/(1 + 0.03(n−1)), cap = nodes × prefill_32k | saturating batching at default parameters, C-091 | 23.4 |
 | Resale curve | linear to r_resale_3yr at 36 months, floor 0 | simple straight-line | 22.9 |
 | include_resale_value | false | conservative TCO | 26.4 |
 | Context-match tolerance | 0.25 | ±25 % context still comparable | 9.5 |

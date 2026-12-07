@@ -10,13 +10,16 @@ function Field({ name, children }: { name: string; children: ReactNode }) {
   return <div className="field"><span>{name}</span>{children}</div>;
 }
 
-export function ExpertControls({ draft, update, catalog, fxText, setFxText }: {
+export function ExpertControls({ draft, update, catalog, fxText, setFxText, presetWeights }: {
   draft: Scenario; update: (scenario: Scenario) => void; catalog: Schema['CatalogOverview'];
   fxText: string; setFxText: (value: string) => void;
+  presetWeights?: Schema['CriterionWeights'];
 }) {
+  const weights = draft.decision.weights ?? presetWeights;
   const workload = (values: Partial<Scenario['workload']>) => update({ ...draft, workload: { ...draft.workload, ...values } });
   const financials = (values: Partial<Scenario['financials']>) => update({ ...draft, financials: { ...draft.financials, ...values } });
   const sizing = (values: Partial<Scenario['sizing']>) => update({ ...draft, sizing: { ...draft.sizing, ...values } });
+  const jointMemory = draft.sizing.joint_memory;
   const numeric = (name: string, value: number | null | undefined, onChange: (value: number | null) => void, optional = false) => <Field name={name}><Input aria-label={name} type="number" step="any" value={value == null || Number.isNaN(value) ? '' : value} onChange={e => onChange(optional && e.target.value === '' ? null : e.target.value === '' ? NaN : Number(e.target.value))} /></Field>;
   const flag = (name: string, key: keyof Scenario['financials']) => <label className="checkbox"><input type="checkbox" checked={!!draft.financials[key]} onChange={e => financials({ [key]: e.target.checked })} />{name}</label>;
   const quantiles = (key: 'input_token_quantiles' | 'output_token_quantiles', title: string) => <fieldset><legend>{title}</legend>{(['p50', 'p90', 'p99'] as const).map(q => <div key={q}>{numeric(`${title} ${q}`, draft.workload[key]?.[q], value => {
@@ -51,15 +54,29 @@ export function ExpertControls({ draft, update, catalog, fxText, setFxText }: {
     </div></details>
     <details className="expert-group"><summary>Deployment & workload semantics</summary><div className="expert-group-fields">
       <Field name="Deployment topology"><select aria-label="Deployment topology" value={draft.deployment?.topology ?? 'legacy-catalog'} onChange={e => update({ ...draft, deployment: { topology: e.target.value as Schema['DeploymentIntent']['topology'], active_replicas: e.target.value === 'replica-fleet' ? 1 : null, spare_replicas: 0 } })}>
-        <option value="legacy-catalog">Legacy catalog topology</option><option value="shared-server">Shared server</option><option value="dedicated-per-employee">Dedicated per employee (intent only)</option><option value="replica-fleet">Complete-replica fleet (intent only)</option>
+        <option value="legacy-catalog">Legacy catalog topology</option><option value="shared-server">Shared server</option><option value="dedicated-per-employee">Dedicated per employee (intent only)</option><option value="replica-fleet">Complete-replica fleet</option>
       </select></Field>
-      <small className="muted">Topology is independent of cost assumptions. Legacy mode preserves catalog-derived per-seat purchases. Shared mode costs the selected deployment once. Dedicated and fleet calculations require workload allocation, joint state placement and cost integration.</small>
+      <small className="muted">Topology is independent of cost assumptions. Legacy mode preserves catalog-derived per-seat purchases. Shared mode costs the selected deployment once. Fleet mode opens modeled bounds and cost. Dedicated calculations require workload allocation and cost integration.</small>
       {draft.deployment?.topology === 'replica-fleet' && <>
         {numeric('Active complete replicas', draft.deployment.active_replicas, v => update({ ...draft, deployment: { ...draft.deployment!, active_replicas: v } }))}
         {numeric('Spare complete replicas', draft.deployment.spare_replicas, v => update({ ...draft, deployment: { ...draft.deployment!, spare_replicas: v! } }))}
       </>}
-      <small className="muted">Active users are employee seats. Concurrent agents count retained sessions fleet-wide. Peak requests are independent of seats. Unknown overlap remains unknown; joint memory accounting is pending.</small>
+      <small className="muted">Active users are employee seats. Concurrent agents count retained sessions fleet-wide. Peak requests are independent of seats.</small>
       {numeric('Retained overlap with active requests', draft.workload.retained_active_overlap, v => workload({ retained_active_overlap: v }), true)}
+      <label className="checkbox"><input type="checkbox" checked={!!jointMemory} onChange={e => sizing({ joint_memory: e.target.checked ? {
+        active_context_tokens: draft.sizing.target_context_length,
+        retained_context_tokens: draft.sizing.target_context_length,
+        workspace_placement: 'shared-pool',
+        additional_headroom_gb: 0,
+      } : null })} />Check joint memory on a single DGX Spark</label>
+      {jointMemory && <>
+        <small className="muted">Declare overlap and peak resident tokens for this planning check. Context settings in each simulator must accommodate these token counts.</small>
+        {numeric('Occupied tokens per active request', jointMemory.active_context_tokens, v => sizing({ joint_memory: { ...jointMemory, active_context_tokens: v! } }))}
+        {numeric('Resident KV tokens per parked session', jointMemory.retained_context_tokens, v => sizing({ joint_memory: { ...jointMemory, retained_context_tokens: v! } }))}
+        <small className="muted">Enter zero parked KV tokens when parked state is stored outside the pool and needs to be rebuilt.</small>
+        <Field name="Workspace placement"><select aria-label="Workspace placement" value={jointMemory.workspace_placement} onChange={e => sizing({ joint_memory: { ...jointMemory, workspace_placement: e.target.value === 'external' ? 'external' : 'shared-pool' } })}><option value="shared-pool">In the Spark memory pool</option><option value="external">Outside the Spark memory pool</option></select></Field>
+        {numeric('Additional memory headroom (GB)', jointMemory.additional_headroom_gb, v => sizing({ joint_memory: { ...jointMemory, additional_headroom_gb: v! } }))}
+      </>}
       {numeric('Occupied effective prompt (tokens)', draft.workload.occupied_prompt_tokens, v => workload({ occupied_prompt_tokens: v }), true)}
       <small className="muted">Includes scaffolding and tokenizer effects. Blank uses the modeled input mean. Context capacity is a separate limit. Monthly demand still uses the input/output means above.</small>
       {numeric('Prompt-cache hit rate', draft.workload.prompt_cache_hit_rate, v => workload({ prompt_cache_hit_rate: v! }))}
@@ -78,8 +95,8 @@ export function ExpertControls({ draft, update, catalog, fxText, setFxText }: {
       <label className="checkbox"><input type="checkbox" checked={draft.decision.reward_excess_performance} onChange={e => update({...draft, decision:{...draft.decision, reward_excess_performance:e.target.checked}})} />Reward performance beyond targets</label>
       <p className="muted">By default, extra speed earns no additional score once targets are met.</p>
       <p className="muted">Weights are normalized in Python. Preset selection initializes all six weights; hard filters always apply first.</p>
-      <div className="two-fields">{draft.decision.weights && Object.entries(draft.decision.weights).map(([key, value]) => <Field name={label(key)} key={key}><Input aria-label={`Weight: ${label(key)}`} aria-invalid={!Number.isFinite(value) || value < 0} type="number" step="any" value={Number.isNaN(value) ? '' : value} onChange={e => update({ ...draft, decision: { ...draft.decision, weights: { ...draft.decision.weights!, [key]: e.target.value === '' ? NaN : Number(e.target.value) } } })} /></Field>)}</div>
-      {!validWeights(draft.decision.weights) && <small role="alert">Weights must be finite, non-negative and have a positive sum.</small>}
+      <div className="two-fields">{weights && Object.entries(weights).map(([key, value]) => <Field name={label(key)} key={key}><Input aria-label={`Weight: ${label(key)}`} aria-invalid={!Number.isFinite(value) || value < 0} type="number" step="any" value={Number.isNaN(value) ? '' : value} onChange={e => update({ ...draft, decision: { ...draft.decision, weights: { ...weights, [key]: e.target.value === '' ? NaN : Number(e.target.value) } } })} /></Field>)}</div>
+      {!validWeights(weights) && <small role="alert">Weights must be finite, non-negative and have a positive sum.</small>}
     </div></details>
     <p className="muted">Apply scenario to validate these inputs and refresh results.</p>
   </section>;

@@ -61,5 +61,5 @@ def test_req_39_7_warm_recommend_median_below_500ms():
         start = perf_counter()
         result = recommend(request)
         times.append(perf_counter() - start)
-        assert len(result.ranked) == 35 and len(result.rejected) == 638
+        assert len(result.ranked) == 26 and len(result.rejected) == 647
     assert median(times) < 0.5, times

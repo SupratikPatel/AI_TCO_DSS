@@ -213,6 +213,9 @@ def _weights(model: ModelSpec, precision: PrecisionFormat) -> tuple[float, str]:
 
 def _kv_per_token(hardware: HardwareSpec, model: ModelSpec, options: SizingOptions) -> float:
     if model.attention_mechanism == AttentionMechanism.MULTI_HEAD_LATENT:
+        if model.latent_cache_geometry is not None:
+            geometry = model.latent_cache_geometry.value
+            return geometry.layers * geometry.rank * BITS[options.kv_precision] / 8
         return 890.0
     fmt = options.runtime_format
     if fmt == RuntimeFormat.AUTO:

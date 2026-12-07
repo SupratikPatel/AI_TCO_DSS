@@ -11,3 +11,11 @@ node_modules/
 frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
+
+# Local verification runs
+/.*.log
+/.*-exit*.json
+/.calibration-qa/
+/.u02-u05-qa/
+/Users*AppDataLocalTemptco-verification-*/
+/docs/verification/*/*-artifacts/

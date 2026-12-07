@@ -1,26 +1,31 @@
 # AI TCO DSS
 
+Engine 0.1.12 completes the thesis software corrections for workstation output, hybrid resale, saved engine settings and prompt-tier API pricing. All 21 sensitivity cases reproduced on replay. The remaining thesis work is to acquire matched serving traces, calibrate against eligible observations and reconcile company usage with same-period provider invoices. [Next Session Prompt](progress.md#next-session-prompt) · [Validation results](docs/THESIS_VALIDATION_PLAN_2026-12-06.md#december-6-software-results) · [Unfinished tasks](docs/UNFINISHED_TASKS.md)
+
+**Enterprise recommendations, 2026-11-27.** Normal and Expert show complete-replica fleet options in the ranking view. Scenario schema 2 remains supported. The Phase 6 Spark/API trace pair remains open.
+[Progress](progress.md) · [Trace intake](docs/REMODELING_PHASE6_TRACES_2026-11-26.md#next-evidence-intake)
+
 **Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
 skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
 (74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
 mypy, catalog/API drift and frontend types/lint/build pass. Proof:
-`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next; empirical U tasks
-remain open. Old checkpoints below remain historical proof.
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 followed this checkpoint.
 
-**Phase 3 continuation (2026-11-17):** engine/result 0.1.6 and scenario schema 2 expose workload/deployment intent independently of operating costs, with explicit legacy import migration. Expert controls distinguish retained overlap, occupied prompt, context, token distributions, arrival descriptors and TTFT targets. Dedicated/fleet calculations remain unavailable pending later integration; current percentile SLA evidence is unknown. See [the phase 3 record](docs/REMODELING_PHASE3_2026-11-17.md) and read progress.md first. Small-Qwen4 research ran first without establishing an exact small release or adding catalog data. Phase 4 is next; the older 0.1.5 checkpoint below remains historical proof.
+**Historical phase 3 checkpoint (2026-11-17):** engine/result 0.1.6 and scenario schema 2 exposed workload/deployment intent independently of operating costs, with explicit legacy import migration. Expert controls distinguished retained overlap, occupied prompt, context, token distributions, arrival descriptors and TTFT targets. Dedicated and fleet intent could be saved at that checkpoint. Small-Qwen4 research ran first without establishing an exact small release or adding catalog data. [Phase 3 record](docs/REMODELING_PHASE3_2026-11-17.md)
 
-**Latest implementation / restart (2026-11-17):** Milestone A phases 1-2 are
+**Historical Milestone A checkpoint (2026-11-17):** Milestone A phases 1-2 are
 verified, engine/result 0.1.5. Rankings are provisional; monthly token load is not
 physical utilization or a service SLA. Read [the conversation checkpoint](docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md)
-and progress.md before resuming. Phase 3 is next, with an optional
-[small-Qwen4 identity/research branch](docs/QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md).
+for the original handoff to Phase 3 and the
+[small-Qwen4 identity research](docs/QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md).
 Full Python: 886 passed / 13 skips / 3 historical xfails; frontend components 34;
 no-update browser 80 plus 8 final chart checks. No empirical task is closed.
 
 
 React/TypeScript, Vite, Tailwind and shadcn UI over FastAPI and Python services.
-Ranking, Normal/Expert controls, independent memory/TCO simulators, audit and JSON/CSV
-ZIP downloads are implemented. All sizing, financial and ranking math stays in Python.
+Ranking, Normal/Expert controls, independent memory/TCO simulators, enterprise fleet
+planning, audit and JSON/CSV ZIP downloads are implemented. All sizing, financial
+and ranking math stays in Python.
 
 ## Clean checkout
 
@@ -40,6 +45,37 @@ Windows: double-click `run.bat`. macOS/Linux/Git Bash: `bash run.sh`.
 Both sync the locked Python environment, install web dependencies on first use,
 start the web app and open the browser. After a lockfile change, run `npm ci` again.
 PowerShell installations blocking npm.ps1 can use `npm.cmd` and `npx.cmd`.
+
+## Compare a larger GPU purchase
+
+When the upfront cap is the only filter excluding a larger matching GPU
+configuration, Ranking shows its upfront price, five-year cost, usable memory,
+request slots and estimated output alongside the smaller purchase.
+**Preview higher cap** reruns the applied scenario with the cap set to the
+larger purchase price. **Plan separate replicas** opens the smaller configuration
+in the fleet planner.
+
+To reproduce the example, use Agentic Coding, Enterprise and Best Fit with
+200 employee seats and 35 peak concurrent requests. The eight-card RTX PRO 6000
+with GLM 5.3 Flash INT2 costs $142,912 upfront and $402,640.41 over five years
+under catalog assumptions. It ranks second in the preview. [Reproduction and limitations](docs/UNFINISHED_TASKS.md#ui-bug-triage)
+
+## Plan an enterprise fleet
+
+Enter the employee pool in **Employee seats** in Normal or **Active users**
+in Expert. Set **Peak concurrent requests** from a separate estimate.
+Normal uses the Python default workload. Use Expert to enter company-specific
+workload assumptions. On localhost, **Load local scenario** validates the
+saved schema-2 JSON and applies it in Expert mode. [Private scenario workflow](docs/UNFINISHED_TASKS.md#company-frontend-handoff)
+
+1. In Normal or Expert, set **Active users** to `2000` and apply the Agentic Coding scenario. The default of five **Peak concurrent requests** represents simultaneous inferences. The eight retained sessions apply across the fleet. This workload generates 6.6 billion output tokens per month for the reference model.
+2. In Ranking, choose a **Fleet configuration** to see its capacity bounds, budget checks and outstanding evidence. For the four-node RTX PRO 6000 with Qwen 3.8 Flash Next INT2, five peak requests fit the memory of one replica. Monthly output capacity for that fleet remains unverified.
+3. Change the peak to `500`. With the same reference configuration at 128,000 context tokens and zero spares, 83 slots per replica give a memory lower bound of seven active replicas and 28 GPUs. Their estimated hardware cost of $500,192 exceeds the default $100,000 one-time budget.
+4. Open the selected configuration in the planner to change replica counts and enter sourced USD prices. The planner itemizes active, spare, shared and employee costs. Missing applicable prices leave totals unknown. In Expert, **Complete-replica fleet** evaluates the declared active and spare counts directly in Ranking.
+
+The Python service uses matched successful output throughput when available. Otherwise it estimates output by distributing peak requests evenly across the active replicas, evaluating the batch rates at those loads and adding them. If the estimate misses monthly demand even with one request per replica at the declared peak, the app shows a modeled shortfall.
+
+For **GLM 5.3 Flash INT2 on the 256 GB Mac Studio**, the FP16 latent cache component at 128,000 tokens is 1.441792 GB per request. At 2,000 seats and 500 simultaneous requests, eight Macs are the first fleet to meet the modeled memory and output requirements. At the dated German retail price, their hardware subtotal is $111,015.83 against the default $100,000 purchase cap. The planner also shows a best-case memory comparison for the 512 GB Mac Studio. Loaded latency, joint memory use, exact-model task quality and failover still require evidence. [Fleet acceptance cases](docs/UNFINISHED_TASKS.md#enterprise-recommendations-in-normal-and-expert)
 
 ## Production on one origin
 
@@ -71,7 +107,8 @@ Chromium flows/screenshots, then launcher and production-process tests. Every st
 runs even after failures; any failing stage makes the command fail. Browser servers
 stop before launcher tests, which share ports 5173/8000. Do not run them concurrently.
 
-Individual commands: `uv run pytest`, `npm run typecheck`, `npm run lint`, `npm test`,
+Run the Python suite with `uv run pytest` or `uv run python -m pytest`.
+Individual web checks include `npm run typecheck`, `npm run lint`, `npm test`,
 `npm run types:check`, `npm run build`, `npm run test:browser`, `npm run test:launcher`.
 Generate transport types with `npm run types:generate` after API schema changes.
 Browser checks run the built same-origin production app (run `npm run build` first

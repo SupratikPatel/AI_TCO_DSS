@@ -9,7 +9,7 @@ test('simulator calculations explain source assumptions, zero costs and resale w
   const panel = page.getByRole('region', { name: 'Simulator cost accounting' });
   await expect(panel).toContainText('$308,347.20');
   await expect(panel).toContainText('$17,322.31');
-  await expect(panel).toContainText('Modeled monthly token load: 4.7%');
+  await expect(panel).toContainText('Modeled monthly token load: 22.6%');
   await expect(panel).not.toContainText('likely to exceed');
   await panel.getByRole('button', { name: 'Show calculation for Hardware CapEx' }).focus();
   await page.keyboard.press('Enter');
@@ -42,12 +42,15 @@ for (const width of [1280, 1440, 768, 390]) for (const theme of ['light', 'dark'
   test(`accounting calculation disclosure ${theme} ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1100 });
     await page.goto('/');
-  await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
+    await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
+    await expect(page.getByTestId('ranking-result')).toBeVisible();
     if (theme === 'dark') await page.getByRole('button', { name: 'Dark theme' }).click();
     await page.getByRole('tab', { name: /60-month TCO/ }).click();
     const panel = page.getByRole('region', { name: 'Simulator cost accounting' });
     await panel.getByRole('button', { name: 'Show calculation for Hardware CapEx' }).click();
     await expect(panel.locator('#cost-detail-capex')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await panel.evaluate(element => element.scrollIntoView({ block: 'start' }));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(panel).toHaveScreenshot(`accounting-${theme}-${width}.png`, { animations: 'disabled' });
   });

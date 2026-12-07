@@ -1,5 +1,9 @@
 # Implementation restart: recommendation remodeling
 
+**Historical handoff:** the milestones and verification below describe the
+November 17 restart. The current continuation is recorded in [progress.md](../progress.md).
+The modeled fleet view and API have since been delivered. [Fleet workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
+
 **Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
 skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
 (74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
@@ -9,7 +13,7 @@ remain open. Old checkpoints below remain historical proof.
 
 **Latest continuation:** phase 3 workload/deployment semantics is implemented in engine/result 0.1.6 and scenario schema 2. Read [the phase 3 record](REMODELING_PHASE3_2026-11-17.md) for acceptance, verification and the remaining phase 5-7 calculation gates. Phase 4 artifact/task identity is next. Small-Qwen4 research ran first; exact identity/release remains unresolved. Earlier Milestone A proof and historical restart text below are preserved.
 
-**Current conversation-switch entry point:** read
+**Original conversation-switch entry point:** read
 [SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md](SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md)
 after progress.md. Phase 3 is next; Milestone A is delivered and verified. The
 checkpoint also preserves the author's optional small-Qwen4 research request,
@@ -37,7 +41,7 @@ hashes; live baselines reflect the new disclosures. Strict calibration is unchan
 
 The original pre-implementation restart context below is preserved as history.
 
-This is the current implementation handoff. Read `progress.md` first, then this
+The original implementation handoff asked the author to read `progress.md` first, then this
 file, [the backlog](UNFINISHED_TASKS.md) and
 [the remodeling plan](REMODELING_PLAN_2026-11-17.md). The author requested a new
 conversation to **implement** the plan. Start Milestone A, phases 1-2; do not

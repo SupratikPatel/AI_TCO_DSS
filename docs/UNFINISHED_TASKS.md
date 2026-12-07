@@ -1,15 +1,412 @@
 # Unfinished calibration and recommendation work
 
-**Phase 3 verification complete:** full Python native exit 0, 906 passed / 13
+**December 7 evidence continuation.** Step 6 and U-02 through U-08 remain open. Neither arm supplied an eligible primary trace, and strict calibration admitted 0 of 12 decode observations and 0 of 1 prefill observations. The manuscript now includes the scoped Strata task comparison and M5 Ultra serving measurements. The evidence matrix records who can supply the missing inputs for each follow-up. [Latest findings and next actions](BENCHMARK_EVIDENCE_MATRIX.md#step-6-continuation-2026-12-07) · [Startup prompt](../progress.md#next-session-prompt)
+
+**Evidence intake.** The company scenario loader and GPU purchase comparison are
+available for replay. Continue the matched company comparison when the invoice
+and company-wide LiteLLM export arrive. For calibration, acquire the
+source-linked run bundles below.
+[Company data intake](#company-data-intake) · [Company frontend handoff](#company-frontend-handoff) · [UI bug triage](#ui-bug-triage) ·
+[Enterprise acceptance cases](#enterprise-recommendations-in-normal-and-expert)
+· [Thesis paper TODOs](#thesis-paper-todos)
+· [Phase 6 trace intake](START_NEXT_SESSION_2026-11-26_PHASE6_TRACES.txt)
+
+Phase 6 added local and commercial API operating-point matching in 0.1.11.
+The [offline reconciler](REMODELING_PHASE6_TRACES_2026-11-26.md) is
+verified with synthetic client events. The paired primary traces and manifests
+remain open. The [local record](REMODELING_PHASE6_2026-11-26.md) specifies the Spark
+run bundle needed for U-02/U-05. The
+[API continuation](REMODELING_PHASE6_API_2026-11-26.md) records the endpoint
+selection path and the client traces still needed for U-06.
+The [Pi run audit](REMODELING_PHASE4_2026-11-17.md#pi-adapter-run-evidence-2026-11-26)
+records the pending publisher linkage. U-02 through U-08 remain open under the
+completion criteria below.
+
+## Company data intake
+
+The follow-up confirmed the ignore rule covers `reports/private/`. The
+LiteLLM administrator can export company-wide metered attempts for the
+confirmed reporting month. Finance or the billing administrator can supply
+the exact same-period provider lines and identify commitments. The company
+data owner can authorize publication of specific aggregates. Reconcile
+observed usage and charges before running the hosted cache counterfactual.
+[Inputs and reconciliation sequence](BENCHMARK_EVIDENCE_MATRIX.md#company-usage-invoice-and-hosted-cache-intake)
+
+Daily and November Power BI aggregates were received on 2026-12-05. The
+Git-ignored local file `reports/company_powerbi_intake_2026-12-05.txt` contains
+the reported figures, calculated subtotals and reconciliation questions.
+The private reconciliation and provisional November baseline are in
+`reports/company_dss_baseline_2026-12-05.txt`. The schema-2 sensitivity file
+and usage instructions are recorded there. The November reporting year and
+billing setup were confirmed privately. Provider invoices, model-cost
+coverage and the LiteLLM workload export are pending.
+
+The December 7 check found the existing Power BI intake, baseline and sensitivity
+scenario. The company-wide request and usage export and provider invoice line
+items for the same reporting month were absent. The invoice-to-usage difference
+and avoidable share remain unresolved. When both exports arrive, align the
+included accounts and cohort, dates and time zone, currency and tax basis. Reconcile request or
+usage IDs where available, model and token-class charges, gateway fees, credits
+and invoice subtotals. Record unmatched charges and separate recurring
+commitments from costs the proposed deployment could eliminate. Publication
+permission remains pending.
+
+Start with one representative period and one team or use case. A redacted
+usage export and the matching invoice are ideal. Monthly totals, estimates or
+ranges are enough to start. Record the dates, time zone, units and scope. Use a
+company alias if preferred. Confirm what may be quoted or published in the
+thesis before using company figures there.
+
+| Input | What to provide |
+|---|---|
+| Decision and use case | The decision the company needs to make, the work being served and the current tool, harness or deployment. Include the comparison options if known. |
+| Seats and workload | Number of employees in scope and how many used the tool in the period. Provide total model requests and working days or typical service hours. If request counts are unavailable, estimate requests per user per workday. Count model calls within an agent workflow where possible. |
+| Peak and retained state | Peak simultaneous in-flight model requests and how that peak was measured. List parked or retained sessions separately if known. Timestamped request starts and finishes can reconstruct concurrency. A busiest-hour request count and typical duration can provide an approximate estimate. |
+| Tokens and context | Total input and output tokens for the same dates, ideally by model. Include separately reported reasoning output, cache reads and cache writes and indicate whether they are already included in the totals. Useful extras are per-request medians and p90/p99, typical and required maximum context, and any batch traffic. |
+| Current cost and budget | Actual spend for the same period, currency, dates and tax treatment if known. Split API, subscriptions, gateways, hosting and operations where figures exist. Provide the one-time purchase cap and any monthly or total limit, with its time horizon and whether the limit is firm or a target. |
+| Serving requirements | Required hosting region, data residency and model or tool constraints. Include TTFT, minimum output speed, quality or uptime targets if defined, plus the percentile or measurement method where applicable. |
+
+If self-hosting or renting is in scope, useful follow-up inputs include hardware
+or rental quotes with quantities, power costs, operations staffing and
+licensing. For a loaded-service comparison, use timestamped request events with
+model and route, first token, completion or error, and token counts. A usage
+export without prompts or employee names is sufficient.
+
+First reconcile the usage and spend for the same cohort and period. Then map
+usable inputs to the scenario and label estimates and unknowns. Keep company
+inputs in a separate scenario. A documented business workload can improve the
+scenario, while performance calibration still requires matched serving runs.
+
+### Company frontend handoff
+
+Start with the private baseline and schema-2 scenario in `reports/`. The
+scenario uses the full developer population as modeled employee seats.
+Monthly active developers, measured peak in-flight calls, retained
+sessions, occupied context and the comparison horizon are still unknown.
+The saved workload values for sizing and evaluating are labeled assumptions.
+The reported spend, team budget and per-key caps have different meanings
+and belong in the private company reference.
+
+1. For a seat-only check, enter the population in Normal's **Employee seats**
+   or Expert's **Active users**. Normal starts with the public workload defaults.
+2. To replay the sensitivity, open the DSS on localhost and choose the
+   private JSON under **Load local scenario** in the sidebar. The app sends it
+   to its own `POST /api/v1/scenario/validate` endpoint, opens the validated
+   inputs in Expert and evaluates them. Ranking displays the applied workload.
+   **Enterprise fleet** uses the same scenario, including its demand assumptions.
+3. Use **Apply scenario** after an Expert edit. Switching to Normal asks for
+   confirmation before restoring defaults. Cancelling keeps the loaded scenario.
+   Reloading the page starts a new session with the public defaults.
+
+The private smoke check reproduced the saved output demand and the baseline's
+three modeled monthly cost equivalents. Public browser tests use synthetic inputs.
+Company figures remain in Git-ignored files until approved.
+
+The private baseline documents the cost sensitivity. Observed concurrency
+and occupied context require the matching company-wide LiteLLM workload.
+Keep the evidence and thesis publication tasks open.
+
+## Thesis paper TODOs
+
+The [manuscript draft](../thesis/manuscript.md) incorporates the [December evidence review](BENCHMARK_EVIDENCE_MATRIX.md#quantized-checkpoints-cold-start-and-prompt-cache-expiry-2026-12-05) and cites its sources through [references.bib](../thesis/references.bib).
+
+- [x] **Background and evaluation design.** Added the NVIDIA Qwen3.8-27B BF16/NVFP4 QAD comparison and specified a paired coding workload with matched context and concurrency.
+- [x] **Evaluation methodology and limitations.** Added the dual-Blackwell GLM Flare case and distinguished package preparation, launch to readiness, cold first token and warm client p95 TTFT.
+- [x] **TCO methodology.** Explained how idle gaps, reusable prefixes, retention and write charges affect hosted costs. Used the Requesty aggregates to motivate a cache sensitivity protocol.
+- [x] **Modeled scenario sensitivity.** Replayed 21 Agentic Coding scenarios in 0.1.12. Admitted candidates, raw ranked values and both rankings matched the December 5 results. [Thesis results](../thesis/manuscript.md#53-scenario-sensitivity) · [December 6 archive](evidence/thesis_sensitivity_2026-12-06.json.gz) · [December 5 archive](evidence/thesis_sensitivity_2026-12-05.json.gz)
+- [x] **Evaluation case studies.** Added the attributed Swiss Safe two-GPU serving case and Penkin's dated rental sensitivity to the manuscript. [Matched serving and task evidence](../thesis/manuscript.md#42-matched-serving-and-task-evidence)
+- [ ] **Hosted cache sensitivity.** When a trace is available, reconcile its usage counters with dated rates and same-period charges.
+- [ ] **Company evaluation case.** The protocol is drafted and the reporting year is confirmed privately. Verify the cohort and spend scope, reconcile the observed workload, and obtain permission for figures and identifying details before completing the comparison. [Company data intake](#company-data-intake)
+
+Generate future modeled sensitivity results from the repository root with `uv run --offline --no-sync python scripts/thesis_sensitivity.py` and a new output path ending in `.json.gz`. The December 6 cases record the scenario, catalog fingerprint, engine version and effective settings. Use a new dated archive for a later replay.
+
+## UI bug triage
+
+For a selected on-premise candidate, Ranking compares the next larger matching
+GPU purchase when its only failed filter is the upfront cap. Selecting a rental
+keeps the highest-ranked purchase available for this comparison. **Preview higher
+cap** runs a separate recommendation at the larger purchase price. **Plan separate
+replicas** opens the smaller configuration in the planner with the applied workload.
+To reproduce the comparison, set **Agentic Coding**, **Enterprise** and
+**Best Fit**, then apply 200 employee seats and 35 peak requests. With the
+$100,000 purchase cap, the eight-card RTX PRO 6000 running GLM 5.3 Flash INT2
+is excluded. It requires $142,912 upfront and has a $402,640.41 modeled
+five-year cost. The preview ranks it second, behind the four-card purchase
+and ahead of both H100 rentals. The applied scenario and pending Expert
+edits are preserved during preview. [Browser regression](../frontend/tests/purchase-comparison.spec.ts)
+
+The four- and eight-card configurations model 162 and 402 resident request
+slots respectively. Both estimate 1,267.2 output tokens/s at this workload
+because the fallback model uses the same batch size and decode estimate.
+The catalog uses an assumed per-card price. A complete server quote and
+matched load measurements are still needed to substantiate the cost and performance comparison.
+
+For follow-up UI reports, capture each bug's visible symptom, expected behavior, steps to reproduce, and any relevant mode, viewport or scenario. Reproduce it in Chromium and work through the reported issues one at a time. Add a focused regression before fixing each issue and report its result before moving to the next.
+
+Use the December 5 implementation as the fleet baseline. For changes that touch Ranking or the planner, check Normal and Expert with equivalent inputs and verify that scenario edits never display obsolete fleet results. The 2,000-seat, 500-request GLM case still evaluates one, seven, and eight active Macs and shows the 512 GB memory comparison. Verify the 188/189-seat single-deployment boundary when the change affects the recommendation flow. [Fleet browser regressions](../frontend/tests/enterprise-fleet.spec.ts) · [Fleet calculation](#mac-studio-fleet-calculation)
+
+The main candidate ranking aligns column headings with their values in SAW and
+TOPSIS. The selected candidate contributions table still needs the alignment
+fix documented below. Open **Selected candidate evidence** for the applied context, peak, GPU count,
+modeled resident slots, KV cache, monthly output and loaded-service evidence.
+
+At 500 seats and 84 simultaneous requests with Agentic Coding, Enterprise and
+Best Fit, the four-GPU Blackwell has 83 modeled slots at 128,000 tokens. The
+eight-GPU purchase and two four-GPU replicas each have a $142,912 catalog
+hardware estimate, above the default $100,000 purchase cap. Ranking shows fleet
+options alongside the qualifying H100 rentals. Two four-GPU Hetzner GEX430
+packages have a $490,230.59 catalog rent and setup subtotal over 60 months at the
+default FX rate. Full fleet prices and loaded serving remain unresolved.
+
+## Enterprise fleet planning
+
+The manual **Enterprise fleet** planner opens from the recommendation area for a selected configuration. It carries over the applied scenario
+and calls `plan_fleet` and `cost_fleet` through `POST /api/v1/fleet`. The
+single-deployment Agentic Coding result still admits one candidate at 188 seats
+and none at 189 seats with five peak requests.
+[Current enterprise reproduction](ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md#current-188-seat-cutoff-and-2000-seat-fleet-case)
+
+- The 2,000-seat, 500-request case retains eight fleet-wide sessions and
+  computes 6.6 billion output tokens/month. Four RTX PRO 6000 GPUs per
+  Qwen3.8 Flash Next INT2 replica provide 83 modeled request slots at the
+  configured context. The memory bound is seven active replicas and 28 GPUs
+  with zero spares. Ideal balancing rounds peak load up to 72 requests per
+  active replica.
+- The cost form uses an explicit active count and budgets in USD. Purchase
+  includes active and spare replicas. Active and spare monthly costs have
+  distinct rates. Shared costs apply once, and only the seat fee scales with
+  employee seats. A priced line retains its source, tier and date. If a
+  complete replica price is missing, the catalog hardware-only estimate can
+  still show that the scenario exceeds its budget under that assumption.
+  With zero spares, that estimate is $500,192 against the default $100,000
+  one-time budget. Totals with applicable missing prices remain unknown.
+- Retained-state placement, matched loaded throughput and latency, task
+  quality and failover remain open. The memory result assumes ideal balance
+  and reserves the configured context per request. Production routing,
+  autoscaling and evidence-backed fleet admission remain follow-ups.
+
+Integration tests cover the 188/189 cutoff, per-replica sizing, spare accounting,
+missing prices and budgets. Chromium covers both fleet entry points, changes
+to spares and prices, and cost-table layout at four viewport widths.
+[README workflow](../README.md#plan-an-enterprise-fleet) · [Cost and state scope](FLEET_COST_STATE_SCOPE_2026-11-17.md)
+
+## Enterprise recommendations in Normal and Expert
+
+### December 7 contributions and Memory fit follow-up
+
+Completed in engine 0.1.13. The original screenshot is
+`C:\Users\supra\OneDrive\Pictures\Screenshots 1\Screenshot 2026-12-07 103125.png`.
+It shows Memory fit in Normal mode with Agentic Coding, 25 employee seats and
+five peak requests. Select the RTX PRO 6000 Blackwell 96 GB, eight units,
+Qwen3.8-27B INT4 and 1,000,000 context tokens, then run the memory simulation.
+An offline replay of `POST /api/v1/size` reproduced the memory values below
+using the default workload of eight retained agents fleet-wide.
+
+| Selection | Usable VRAM | KV per request | Active KV shown | Modeled memory slots |
+|---|---:|---:|---:|---:|
+| 8 GPUs, 1,000,000 tokens | 691.2 GB | 65.536 GB | 327.68 GB for 5 requests | 10 |
+| 1 GPU, 1,000,000 tokens | 86.4 GB | 65.536 GB | 65.536 GB for 1 of 5 requested | 1 |
+| 1 GPU, 128,000 tokens | 86.4 GB | 8.389 GB | 41.943 GB for 5 requests | 7 |
+
+Weights are 17.6 GB and runtime overhead is 2 GB in all three replays. The
+one-GPU 128,000-token case uses about 61.54 GB of VRAM at the declared peak
+under the model. That is a reasonable Memory fit example for this pairing.
+Task quality, loaded performance and retained-state placement remain separate
+evidence questions. Both 1,000,000-token rows exceed the model's 262,144-token catalog
+limit. The legacy `is_feasible` flag is true in both replays. With one GPU it
+finds room for one analytical KV slot even though the workload requests five.
+The view needs distinct results for the context limit, single-request memory,
+declared peak memory and retained state. [Sizing engine](../src/ai_tco_dss/engines/sizing.py) · [Qwen catalog record](../data/catalog/models/qwen-3-8-27b.json)
+
+The eight-GPU chart draws a 980.368 GB stack against a 691.2 GB usable-VRAM
+marker. The GPU allocation shown is 347.28 GB for weights, runtime and five
+active KVs. The stack also adds 556.288 GB of modeled parked agent state and
+76.8 GB of VRAM set aside by the 90% utilization setting. The parked figure is
+eight times the full-context KV plus an assumed 4 GB workspace. The RTX row
+has no installed host-RAM figure, so the legacy false eviction flag cannot
+establish that the parked state fits. The graph uses the lesser of the declared
+peak and available memory slots. It can therefore hide unmet demand. The 25
+seats determine workload volume. They do not mean 25 allocated KV caches.
+The legacy calculation charges KV per simultaneous request in a common memory
+budget. The sizing calculation assumes independent per-request KV allocations.
+
+#### Acceptance and implementation
+
+- **Contribution columns.** Right-align the headers and body values of Raw
+  value, Normalized, Weight and Contribution in the selected candidate table.
+  Keep Criterion left-aligned. Test the actual selected-candidate table in SAW
+  and TOPSIS at desktop and mobile widths, including a missing raw value. The
+  existing main ranking alignment is covered separately. [Ranking component](../frontend/src/components/Ranking.tsx) · [Browser tests](../frontend/tests/ranking.spec.ts)
+- **Memory budget and fit.** Give GPU VRAM, reserved capacity, host RAM or
+  parked state separate visual treatments with the matching budget for each.
+  Preserve the distinct joint-memory view when the scenario declares a single
+  shared pool. Show configured context per request, the model's maximum context,
+  KV per request, declared peak, plotted active requests, unmet demand, retained
+  sessions and memory-only slots. Label missing host capacity as unknown.
+  Reproduce all three cases above, including above-model-context and peak-over-slot
+  handling. Check a discrete offload appliance and a supported unified shared
+  pool before changing chart or engine semantics. Keep the 25-seat, five-peak
+  example distinct from the number of people the system can actually support.
+  [Memory view](../frontend/src/App.tsx) · [Memory chart](../frontend/src/components/MemoryFit.tsx)
+- **Units and Mac override.** For this RTX hardware, eight “Cluster nodes”
+  means eight GPU units in one modeled sharded deployment. Server placement
+  and independent replicas need their own topology. Use hardware-appropriate
+  unit labels and explain that multi-unit fit assumes a compatible topology
+  and runtime. Only show or enable the wired-memory option when the selected Mac has
+  a catalog tuning value. The checkbox changes a simulation assumption and
+  leaves the host OS untouched. On the existing 256 GB M5 Ultra the offline
+  API replay reports 206.08 GB by default and 240 GB with the assumption enabled.
+  Changing hardware or pending inputs should never show the prior result as
+  current or apply the Mac assumption to a non-Mac pairing.
+- **Selectable M5 Ultra 512 GB.** Apple lists the configuration. The app
+  currently stores it as `memory_alternative` inside the 256 GB catalog entry,
+  so it can appear in the fleet comparison but has no hardware ID in the
+  simulator dropdown. Make it selectable for modeled memory sizing with sourced
+  specs and a labeled usable-memory basis. Verify market and date for any
+  purchase offer and only include comparable pricing where it is supported.
+  Mark missing tuned limits and matched loaded-service evidence as unknown.
+  Check existing fleet comparisons and ranking admission if the catalog changes.
+  Use the M5 Ultra and scope any published performance to its actual load,
+  checkpoint and runtime. [Apple technical specifications](https://www.apple.com/mac-studio/specs/) · [512 GB catalog evidence](M5_ULTRA_512GB_EVIDENCE_REVIEW_2026-11-12.md)
+
+#### Replay results and GPU count search
+
+Chromium on `npm run dev` reproduced the mixed 980.368 GB bar before the fix.
+The three replays now report independent checks and expose the seven memory-only
+slots at 128,000 tokens. The declared peak is five and the retained workload is
+eight fleet-wide sessions in each case.
+
+| RTX PRO 6000 GPUs | Configured context | Model limit | Single request memory | Peak request memory | Active KV plotted | Active VRAM | Reserved VRAM |
+|---:|---:|---|---|---|---|---:|---:|
+| 8 | 1,000,000 | Exceeds | Fits | Fits | 5 of 5 | 347.28 GB | 76.8 GB |
+| 1 | 1,000,000 | Exceeds | Fits | Four requests short | 1 of 5 | 85.136 GB | 9.6 GB |
+| 1 | 128,000 | Within | Fits | Fits | 5 of 5 | 61.543 GB | 9.6 GB |
+
+The model limit is 262,144 tokens. Both hypothetical million-token runs suppress
+performance estimates. The RTX host RAM budget is unknown. The Strata control
+assigns 63 GB of GPT-OSS-120B INT4 weights to host RAM and leaves 1 GB of that
+installed RAM before host overhead. The Spark control uses one shared pool when
+occupancy and overlap are declared. Its reported requirement changes from
+138.77 GB to 106.77 GB when workspaces move outside the pool.
+
+The M5 Ultra 256 GB control models 206.08 GB usable by default and 240 GB with the
+wired-memory simulation enabled. The M5 Ultra 512 GB option models 412.16 GB usable
+with the 19.5% reserve assumption carried over from the 256 GB entry. The 512 GB
+configuration has a 36-core CPU, 80-core GPU and 1.2 TB/s rated bandwidth. Its
+Memory fit option carries no purchase price, tuned limit or loaded-service value.
+The fleet comparison retains the separately dated US offer for 1 TB storage from
+November 12. [Apple technical specifications](https://www.apple.com/mac-studio/specs/) · [Archived US offer and evidence scope](M5_ULTRA_512GB_EVIDENCE_REVIEW_2026-11-12.md)
+
+**RTX GPU count search** in the sidebar lets Normal and Expert evaluate each count
+from one through the selected ceiling, up to eight. Memory fit, TCO and the fleet
+planner accept any exact count in that range for the RTX PRO 6000. The catalog
+search still defaults to one, four and eight. The expanded search evaluates costs
+and filters at each count. Its shared-deployment calculations assume compatible
+sharding, placement and runtime. **Plan independent replicas** under selected
+candidate evidence opens the fleet planner for a separately sized replica count.
+A direct projection for six GPUs shows 518.4 GB of usable VRAM and $107,184
+upfront. Three six-GPU replicas produce an 18-GPU fleet estimate.
+
+At 200 seats and 35 peak requests with the default Enterprise budget, four-GPU
+GLM 5.3 Flash INT2 ranks first in the catalog search at $308,347 over five years.
+Searching one through six ranks two GPUs first at $261,201 and admits three, four
+and five GPUs for the same model and precision. Five GPUs cost $89,320 upfront.
+Six GPUs cost $107,184 upfront and exceed the $100,000 cap. In this replay the
+Nebius and Fireworks alternatives are $1.79M and $4.42M over five years. These are
+scenario estimates. Complete server quotes and loaded service remain open.
+[Browser regressions](../frontend/tests/memory-fit.spec.ts) · [API regressions](../tests/integration/test_web_api.py)
+
+#### Verification
+
+The Memory fit presentation follow-up restores a single large stacked bar
+for active VRAM or the declared shared pool. The GB scale and dashed usable
+limit remain visible at desktop and mobile widths. Retained state, offloaded
+weights and reserved memory appear in their own rows when applicable.
+The browser regression checks bar height and horizontal fit at 1,440 and
+390 CSS pixels. All 29 targeted Chromium tests passed against `npm run dev`
+with snapshot updates disabled after refreshing nine Memory fit references.
+All 33 component tests, frontend types, lint and the production build passed.
+
+Chromium on the React dev server reproduced the three RTX cases and the Mac,
+Strata and Spark controls. The selected contributions table passed SAW and
+TOPSIS alignment checks at 1,280 and 390 CSS pixels with missing raw values.
+Fleet regressions covered Normal and Expert at 2,000 seats and the 188/189-seat
+single-deployment boundary. The final Chromium run passed all 111 cases with
+snapshot updates disabled after refreshing 48 affected references.
+
+The full Python suite passed with 1,078 passes, 13 evidence skips and three
+historical expected failures. All 33 frontend component tests, three launcher
+tests, frontend type and lint checks, production build, OpenAPI type drift,
+catalog validation, strict mypy and Ruff on `src`, `tests` and `scripts` passed.
+Repository-wide Ruff also scans pre-existing archived evidence and scratch
+scripts with lint violations. The staged index and both dated thesis sensitivity
+archives matched their pre-session hashes. Thesis Step 6 remains open for new
+matched evidence and company usage and invoices.
+
+### Mac Studio fleet calculation
+
+For GLM 5.3 Flash INT2 at 128,000 tokens, the FP16 latent component uses 1.441792 GB per request (11 sparse layers × 512 elements × 2 bytes × 128,000 tokens). The 256 GB Mac's 95.38 GB cache budget holds at most 66 such contexts before indexer, recurrent and allocator state, giving a memory lower bound of eight Macs for 500 independent contexts. The output formula also crosses demand at eight. An ideal 62/63 split models 11,476 output tokens/s against 10,417 required over the active hours. The formula assumes sustained batching at the declared peak. Matching successful-output measurements take priority at the measured replica count.
+
+The 512 GB Mac comparison gives an advertised-memory upper bound of 279 latent caches or at least two machines for 500 requests under the same cache assumptions. Serving capacity requires a separate measurement. [512 GB evidence review](M5_ULTRA_512GB_EVIDENCE_REVIEW_2026-11-12.md) · [Cache correction C-100](../specs/07_DATA_CORRECTIONS.md)
+
+The December 5 German retail offer is EUR 12,429 per 256 GB Mac. At the catalog exchange rate, the modeled hardware purchase for eight active machines and zero spares is USD 111,015.83, above the default USD 100,000 cap. [Price correction C-105](../specs/07_DATA_CORRECTIONS.md)
+
+Both modes use the applied scenario and the same Python recommendation response. Normal exposes the peak beside employee seats and defaults to five requests. Expert can specify active and spare replicas. When a single shared purchase cannot meet the configured requirements, Ranking shows modeled fleet options alongside any eligible single deployments. Rental fleet estimates use whole catalog packages and show the known rent and setup subtotal. A selected purchased configuration opens in the planner for price and count changes.
+
+Sizing compares peak-memory requirements with monthly output demand. A successful output measurement must match the complete replica at its assigned operating point. Spares contribute to purchase and operating costs. Joint retained-state placement, loaded latency, exact-artifact task quality and failover still need evidence. Fleet options with incomplete evidence stay outside the ranking.
+
+### Browser acceptance
+
+| Case | Expected result |
+|---|---|
+| Normal, 2,000 seats with default Agentic Coding | The recommendation area shows fleet options or their explicit blockers. It shows five peak requests and the monthly output demand. The workflow is usable without Expert. |
+| Normal and Expert, 2,000 seats and 500 peak requests, equivalent inputs | Both show the same result. The four-GPU RTX PRO 6000 / Qwen3.8 Flash Next INT2 example derives 83 slots and a memory lower bound of seven active replicas or 28 GPUs with zero spares. It shows the default budget exceedance and unresolved throughput and service evidence. |
+| Expert, explicit fleet topology and a changed budget or spare count | The result uses the applied values. Added spares change purchase, GPU count and applicable monthly costs without increasing active capacity. Missing applicable prices leave totals unknown. |
+| Default Agentic Coding, 188 then 189 seats at five peak requests | The single-deployment ranking still admits one candidate at 188 seats and none at 189. Fleet results use their own counts, budget and evidence checks. |
+
+[API coverage](../tests/integration/test_enterprise_fleet.py) · [Matched per-replica output tests](../tests/unit/test_fleet_output_evidence.py) · [Browser coverage](../frontend/tests/enterprise-fleet.spec.ts)
+
+## Next evidence work
+
+The follow-up archive and public-source screen found zero eligible runs on
+either arm. A Spark operator and a Google Cloud EU endpoint operator can
+collect the two same-run manifests, original attempt totals and drained client
+events with the common task mix. Obtain these bundles before reconciliation.
+[Trace intake and operator handoff](BENCHMARK_EVIDENCE_MATRIX.md#matched-spark-and-google-cloud-eu-trace-intake)
+
+1. **Obtain the Spark and API trace pair.** Screen available exports from a
+   Spark operator and a Google Cloud EU Sonnet 5.5 endpoint operator for the
+   same declared workload. The saved case has 25 seats, eight
+   retained sessions and a five-request cold burst within 10 ms, with a
+   127,500-token prompt, a 500-token output budget and 128,000 occupied tokens.
+   The comparison needs raw client events, original attempt totals and exact
+   same-run manifests for both arms. [Trace intake checklist](REMODELING_PHASE6_TRACES_2026-11-26.md#next-evidence-intake)
+2. **Reconcile and verify the pair.** Run the offline command on each export,
+   cross-check counts and workload conditions and record the two run summaries.
+   Catalog admission requires eligible data for that operating point. Extend
+   calibration or ranking only when the measurements support the change.
+3. **Obtain exact-artifact evaluation evidence.** The thesis now includes the
+   Swiss Safe and Penkin examples. For Swiss Safe, obtain the exact runtime and
+   RAM/SSD benchmark events plus task IDs, repetitions and harness settings.
+   For Pi, obtain the manifest linking the evaluated BF16 merge and harness to
+   the archived runs. The December evidence review also records narrower public
+   Spark and Mac measurements. [Evidence matrix](BENCHMARK_EVIDENCE_MATRIX.md#public-evidence-follow-up-2026-12-05)
+4. **Reconcile the company case when inputs arrive.** Match the LiteLLM export
+   and provider invoices by cohort, period and currency before calculating
+   observed or avoidable spend. [Company data intake](#company-data-intake)
+
+**Historical Phase 3 verification:** full Python native exit 0, 906 passed / 13
 skipped / 3 historical xfails; 34 component tests; all 86 browser cases covered
 (74 other cases + 12 final no-update visual checks). Scoped lint/format, strict
 mypy, catalog/API drift and frontend types/lint/build pass. Proof:
-`docs/verification/workload_phase3_2026-11-17/`. Phase 4 is next; empirical U tasks
-remain open. Old checkpoints below remain historical proof.
+`docs/verification/workload_phase3_2026-11-17/`. Phase 4 followed this checkpoint.
 
-**Latest continuation:** phase 3 explicit workload/deployment contracts and controls are implemented (engine/result 0.1.6; scenario schema 2). See [the phase 3 record](REMODELING_PHASE3_2026-11-17.md). Phase 4 exact artifact/task evidence is next; joint placement, loaded SLA and dedicated/fleet integration remain unfinished. The small-Qwen4 identity check ran first and remained unresolved. No U task is closed, precision policy added or catalog observation imported.
+**Phase 4 checkpoint:** engine/result 0.1.7 and scenario schema 2 added task
+observation matching for selected local artifacts and declared evaluation
+protocols. Matching production pack and task evidence remains open. The
+small-Qwen4 identity remains unresolved. [Phase 4 record](REMODELING_PHASE4_2026-11-17.md)
 
-**Conversation switch, 2026-11-17:** start with
+**Historical conversation switch, 2026-11-17:** start with
 [the latest checkpoint](SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md). Default:
 phase 3 implementation, then phase 4. Optional author-selected research:
 [identify and review the intended small Qwen4](QWEN4_RESEARCH_NEXT_SESSION_2026-11-17.md).
@@ -195,6 +592,13 @@ The author resumed implementation on 2026-11-11. U-01 policy, regression fixes a
 
 ## Core unfinished work, in execution order
 
+The follow-up review recovered independent Spark microbenchmark samples and
+paired low-bit Qwen task outcomes on the RTX 3090. The strict replay still
+admits 0/12 decode and 0/1 prefill rows. The new task evidence applies to
+the two reported Strata packs. Exact Mac deployment quality and tool
+reliability, tier-aware DeepSeek offload validation and matched hosted service
+remain open. [U-02/U-03 intake](BENCHMARK_EVIDENCE_MATRIX.md#u-02-and-u-03-benchmark-recovery-and-strict-calibration) · [U-04–U-06 findings](BENCHMARK_EVIDENCE_MATRIX.md#u-04-offload-u-05-task-quality-and-tools-and-u-06-hosted-coverage)
+
 2026-11-11 continuation: C-058 adds output-volume matching and local-formula
 applicability guards (seven failing regressions corrected; engine 0.1.3).
 The [one-user sensitivity/API coverage report](ONE_USER_SENSITIVITY_AND_API_COVERAGE.md)
@@ -215,16 +619,29 @@ checks. Evidence: `.calibration-followup-final.log` / `.calibration-followup-fin
 
 - [ ] **U-04: Address offload performance modeling.** The unsafe VRAM-only fallback was removed, but no validated replacement was implemented. Obtain a matched measured path or develop a tier-aware model using supported residency, execution placement and transfer inputs. Completion: compare its predictions against independent offload observations and report deployment limits. If evidence is unavailable, retain unavailable performance and mark this task unresolved; do not declare the offload model fixed merely because unsupported predictions are suppressed.
 
-- [ ] **U-05: Validate the one-user recommendation beyond accounting.** The author chose **Require simultaneous capacity**; C-060 / engine 0.1.4 implements the peak-memory rule, and [the updated policy/sensitivity report](PEAK_CAPACITY_POLICY.md) is delivered. Do not re-ask that policy question. The $6,143.30 INT2 winner still uses formula performance and a model-level quality fallback. Defaults remain eight retained agents and five peak requests. Exact INT2/INT3 artifact quality/tool reliability and loaded TTFT/throughput still need measurements. Memory capacity is necessary but does not validate loaded latency. Preserve the historical engine 0.1.3 report; use the separate engine 0.1.4 evidence for current admission decisions. Do not force a Mac to win, infer full-precision quality for INT2, or silently reduce requirements.
+- [ ] **U-05: Validate the one-user recommendation beyond accounting.** C-060 introduced the peak-memory rule in 0.1.4 under the chosen **Require simultaneous capacity** policy. The historical $6,143.30 INT2 result used formula performance and a model-level quality fallback. Use the 0.1.12 replay for current modeled admission. Exact INT2/INT3 artifact quality, tool reliability and loaded TTFT and throughput still need measurements at the declared workload. [Peak capacity policy and historical sensitivities](PEAK_CAPACITY_POLICY.md) · [December 6 archive](evidence/thesis_sensitivity_2026-12-06.json.gz)
 
-- [ ] **U-06: Improve comparison coverage for APIs.** API alternatives currently fail performance filters because matching latency/throughput evidence is missing. Acquire comparable measurements or make the unresolved comparison boundary explicit. Completion: report API measurement coverage and distinguish missing evidence from measured failure; do not interpret a local winner as proof it beats excluded APIs.
+- [ ] **U-06: Improve comparison coverage for APIs.** Versioned matching
+  resolves loaded data for explicitly selected endpoint revisions, routes,
+  service tiers and client protocols. The shipping catalog still lacks the
+  matched client traces and same-run outcomes needed to compare with local
+  deployment. Completion requires source-backed coverage and a clear
+  distinction between missing evidence and measured threshold failure.
+  [API continuation](REMODELING_PHASE6_API_2026-11-26.md)
 
 ## Explicit follow-ups, separate from the core calibration correction
 
-- [ ] **U-07: Shared Mac serving and catalog coverage.** Existing M5 Macs are per-seat workstations. The author restricted Mac options to M5; the 512 GB target is Mac Studio M5 Ultra 512 GB, with its own verified configuration, price and performance evidence. M3 is historical evidence only and must not be added as a purchase option or used to validate M5 performance. A shared M5 inference server needs its own deployment option and validated concurrency/capacity; a 512 GB M5 entry and shared serving were not implemented. Do not invent prices or assume one Mac serves all users. Shared-serving scope remains separate from this hardware-generation choice.
-  Enterprise follow-up analysed in docs/ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md: distinguish replicas from model-parallel nodes, model shared fleet capacity/arrival bursts and evaluate adaptive routing separately from static local/API ratios. The 1050-user empty result is reproduced under saved defaults and is not an input cap. This is a documented modeling/catalog scope gap; no fleet, router or scheduling feature was implemented and no existing peak-capacity policy was changed.
+The M5 Ultra follow-up reproduced completion counts and client p95s from
+TensorFold's public 512 GB receipts. The oMLX evidence documents same-machine
+prefix reuse in a different workload. A fleet operator can supply joint
+retained-state, target INT2 load and replica-loss traces. Procurement can
+request like-for-like system and fabric quotes using the itemized scope.
+[Shared-serving findings](BENCHMARK_EVIDENCE_MATRIX.md#u-07-m5-ultra-shared-serving-and-retained-state) · [RTX quote scope](BENCHMARK_EVIDENCE_MATRIX.md#u-08-complete-rtx-server-and-network-quote)
 
-- [ ] **U-08: Other known catalog/model limitations.** Verified hardware/networking quotes and accurate custom-license representation remain follow-ups from the project review. Preserve their ledger entries; assess them separately from the completed cost-accounting changes.
+- [ ] **U-07: Shared Mac serving and catalog coverage.** The fleet planner handles complete M5 replicas and prices active and spare counts. The 256 GB entry has a sourced 512 GB memory comparison and dated retail offer. A standalone shared 512 GB option still needs operating-point evidence for joint state placement, loaded service, failure recovery and routing. The Sogni run establishes a narrower four-client GLM 5.3 Flash case with different checkpoint and timing conditions. The author restricted purchase options to M5. [Modeled fleet planning](#enterprise-fleet-planning) · [Public evidence follow-up](BENCHMARK_EVIDENCE_MATRIX.md#public-evidence-follow-up-2026-12-05)
+
+- [ ] **U-08: Other known catalog/model limitations.** The catalog now names the Kimi and Qwen publisher licenses and uses the dated German retail price for the exact 256 GB Mac Studio. Quantity and networking quotes and applicability of publisher terms to specific external service offerings remain open. [Corrections C-104 and C-105](../specs/07_DATA_CORRECTIONS.md)
+  Nelpx publishes a card-only Server Edition price and requests a quote for a fully configured system. The model's existing RTX PRO 6000 watts refer to the Workstation Edition. A complete quote must identify the card edition, host, networking, quantities, tax and support. [German server configuration and quote](https://www.nelpx.de/rtx-pro-6000-server-konfigurieren-kaufen)
 - [x] **U-09: Final verification of the C-058 / engine 0.1.3 snapshot.** Focused regressions passed; affected schema/API types regenerated. A single final combined `scripts/verify.py` run returned captured native exit 0: 826 Python passed, 13 skipped, 3 historical xfails; 31 frontend tests; 71 no-update browser checks; 3 launcher checks; lint/format, strict mypy, catalog validation, types/lint/build/API drift pass. No screenshots changed. Re-run appropriate checks after future substantive changes. This completes software verification for this snapshot, not U-02 through U-06 empirical/modeling work. The later C-060 / engine 0.1.4 change also has a final combined native-exit-0 result: 836 Python passed, 13 skipped, 3 historical xfails; 31 frontend tests, 72 browser checks without updates, 3 launcher checks. Logs: `.u02-u05-final.log` and `.u02-u05-final-exit.json`.
 
 ### U-07 delivered subset and next boundary (2026-11-12)

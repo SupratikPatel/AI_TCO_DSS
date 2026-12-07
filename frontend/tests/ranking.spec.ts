@@ -1,5 +1,54 @@
 import { expect, test } from '@playwright/test';
 
+for (const width of [1280, 390]) {
+  test(`ranking headings align with their values at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1100 });
+    await page.goto('/');
+    await page.route('**/api/v1/evaluate', async route => {
+      const response = await route.fetch();
+      const result = await response.json();
+      const criterion = result.recommendation.ranked[0].criteria.find((item: { criterion: string }) => item.criterion === 'popularity');
+      Object.assign(criterion, { raw: null, missing: true });
+      await route.fulfill({ json: result });
+    });
+    await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
+    const table = page.getByRole('region', { name: 'Scrollable candidate ranking' }).getByRole('table');
+
+    for (const method of ['SAW', 'TOPSIS']) {
+      if (method === 'TOPSIS') {
+        await page.getByRole('button', { name: 'Expert', exact: true }).click();
+        await page.getByRole('button', { name: method, exact: true }).click();
+        await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
+        await expect(table.getByRole('columnheader', { name: 'Closeness' })).toBeVisible();
+      }
+
+      const row = table.locator('tbody tr').first();
+      const columns = [
+        ['Candidate architecture & quantization', 'left'], ['Type', 'left'],
+        ['60M TCO (USD)', 'right'], ['Model-level quality proxy', 'right'],
+        ['Speed tok/s', 'right'], ['TTFT s', 'right'], ['Risk', 'right'],
+        ['OpenRouter usage', 'right'], ['SAW', 'right'],
+      ];
+      for (const [name, alignment] of columns) {
+        const heading = table.getByRole('columnheader', { name, exact: true });
+        const index = await heading.evaluate((cell: HTMLTableCellElement) => cell.cellIndex);
+        await expect.soft(heading).toHaveCSS('text-align', alignment);
+        await expect.soft(row.getByRole('cell').nth(index)).toHaveCSS('text-align', alignment);
+      }
+      const contributions = page.getByRole('table', { name: 'Selected candidate contributions' });
+      for (const heading of await contributions.getByRole('columnheader').all()) {
+        const index = await heading.evaluate((cell: HTMLTableCellElement) => cell.cellIndex);
+        const alignment = index === 0 ? 'left' : 'right';
+        await expect.soft(heading).toHaveCSS('text-align', alignment, { timeout: 500 });
+        for (const cell of await contributions.locator(`tbody tr > :nth-child(${index + 1})`).all()) {
+          await expect.soft(cell).toHaveCSS('text-align', alignment, { timeout: 500 });
+        }
+      }
+      await expect(contributions.getByText('Not available', { exact: true }).first()).toBeVisible();
+    }
+  });
+}
+
 test('Task 9 Normal controls, Python ranking, rejection reasons and currency', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Apply scenario', exact: true }).click();
@@ -13,8 +62,8 @@ test('Task 9 Normal controls, Python ranking, rejection reasons and currency', a
   await expect(page.locator('.ranking-meta')).toContainText('cheapest');
   await page.getByLabel('Use case').selectOption('writing-email');
   await expect(page.locator('.ranking-meta')).toContainText('writing email');
-  await page.getByLabel('Active users').fill('80');
-  await expect(page.locator('.ranking-meta')).toContainText('80 users');
+  await page.getByLabel('Active users').fill('50');
+  await expect(page.locator('.ranking-meta')).toContainText('50 users');
   const before = await page.locator('.recommendation-card h2').textContent();
   const calls: string[] = [];
   page.on('request', r => { if (r.url().includes('/api/v1/evaluate')) calls.push(r.url()); });

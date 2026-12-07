@@ -3,13 +3,38 @@
 import math
 from fractions import Fraction
 
+from ai_tco_dss.domain.catalog import HardwareSpec
 from ai_tco_dss.domain.fleet import (
     FleetCostComponent,
     FleetCostInput,
     FleetCostResult,
+    FleetMemoryComparison,
     FleetSizingInput,
     FleetSizingResult,
 )
+
+
+def compare_physical_memory(
+    hardware: HardwareSpec, weights_gb: float, kv_gb_per_request: float | None, peak_requests: int
+) -> FleetMemoryComparison | None:
+    """Upper bound with identical artifact/cache layout and only weights and KV resident."""
+    alternative = hardware.memory_alternative
+    if alternative is None:
+        return None
+    remaining = Fraction(str(alternative.advertised_memory_gb.value)) - Fraction(str(weights_gb))
+    slots = None
+    if remaining <= 0:
+        slots = 0
+    elif kv_gb_per_request is not None and kv_gb_per_request > 0:
+        slots = remaining // Fraction(str(kv_gb_per_request))
+    minimum = None
+    if peak_requests == 0:
+        minimum = 0
+    elif slots:
+        minimum = math.ceil(Fraction(peak_requests, slots))
+    return FleetMemoryComparison(
+        hardware=alternative, maximum_request_slots=slots, minimum_replicas_for_peak=minimum
+    )
 
 
 def plan_fleet(inp: FleetSizingInput) -> FleetSizingResult:

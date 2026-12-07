@@ -1,0 +1,37 @@
+Resume work in C:\TUM\Thesis\AI_TCO_DSS.
+Read progress.md first, then docs/REMODELING_PHASE5_2026-11-26.md, the Phase 6
+section of docs/REMODELING_PLAN_2026-11-17.md, and docs/UNFINISHED_TASKS.md.
+Follow CLAUDE.md and relevant requirements.md, design.md and tasks.md in
+.kiro/specs/ai-tco-dss-mvp. This prompt supersedes the older restart prompts.
+
+Do one bounded Phase 6 increment for matching performance under load. Start
+from engine/result 0.1.9 and scenario schema 2. Reuse BenchmarkConditions,
+measured-first resolution, and separate planning and evidence statuses.
+Define and verify one operating point that binds the exact artifact/pack
+(or versioned API endpoint) and runtime to offered concurrency, prompt/output
+lengths, occupied context, cache state and arrival protocol. Keep successful
+aggregate output, per-request speed, p95 TTFT and attempts/completions/errors
+distinct. An achieved rate only supports its observed protocol, and a scalar
+or p50 cannot satisfy a p95 requirement.
+
+Reuse the saved Surogate report for method and traces and the saved Spark
+case for the acceptance shape. Seek one eligible Spark measurement for a
+pinned Qwen 27B 4-bit or Flash-Next 4-bit pack at the declared context and
+four/five simultaneous requests. If no exact record is supported, verify
+matching and missing/mismatched evidence with a synthetic regression and
+record the precise primary run bundle still needed. Keep catalog entries
+source-backed. Retain missing API endpoint evidence as unknown and carry
+the matched API comparison into the next evidence pass if necessary.
+
+Keep the optional single-Spark memory policy, existing five-stream batch cap,
+costing and recommendation weights. Preserve the Phase 4 Pi run audit and
+await publisher linkage for the evaluated BF16 merge. Do not infer task quality
+from GGUF pack names, or operational capacity from fit alone. Multi-node memory,
+shared Mac deployment and fleets remain separate work.
+
+Run focused regressions and full Python verification for substantive changes.
+Refresh schemas and types only if the contracts change. Update progress.md,
+the roadmap, backlog, correction ledger and next restart prompt. Preserve
+the staged index, archives, failed logs and unrelated files. No commits,
+pushes, paid inference, rentals or weight downloads. Inspect listeners before
+starting servers. Isolated browser verification uses 8011.

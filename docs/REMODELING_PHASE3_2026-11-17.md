@@ -1,6 +1,8 @@
 # Phase 3: workload and deployment semantics
 
-Research the intended small Qwen4 model first, then continue implementation.
+This record describes the phase 3 implementation boundary. The subsequent
+enterprise fleet workflow uses the same schema 2 scenario for modeled replica
+bounds and declared costs. [Fleet workflow](UNFINISHED_TASKS.md#enterprise-fleet-planning)
 
 ## Task scope and acceptance
 

@@ -32,6 +32,36 @@ agents remain a separate eviction assumption. No queueing allowance or latency
 coefficient was added. Loaded latency and quantization-specific quality still need
 measurements; U-05 remains open for those empirical requirements.
 
+The 2026-11-26 enterprise fleet panel uses a separate memory bound for
+identical complete replicas. Its 500-request acceptance case derives seven
+active replicas from 83 resident request slots per replica. The ranking
+filter still checks the full scenario peak against each single deployment.
+[Enterprise reproduction](ENTERPRISE_SCALE_AND_ADAPTIVE_ROUTING_2026-11-12.md#current-188-seat-cutoff-and-2000-seat-fleet-case)
+
+## Legacy workstation monthly output correction
+
+The monthly output calculation uses the declared peak for the entire group of
+per-seat workstations. It spreads at most that many active streams as evenly as
+possible across the purchased machines. Each machine is limited by its modeled
+resident slots and batching cap. For example, three active requests across two
+workstations give one machine one stream and the other two. A machine assigned
+zero streams contributes zero output. The aggregate trace gives the allocation
+and rate for each occupied group. The formula stream count reports the highest
+per-machine stream count among groups using formula rates.
+
+Each group's rate uses a benchmark matched to its per-machine operating point
+when available, with the batching formula as fallback. The combined rate is a
+planning estimate for even placement. The separate memory admission check still
+requires the full peak to fit on each evaluated local service. Purchase quantity
+and equipment costs still use employee seats. See C-107.
+
+With 25 seats, one peak request and a $250,000 purchase cap, the Mac Studio M5 Max
+128 GB with Qwen3.8 Flash Next INT2 now estimates **100.23 tok/s** and
+**63.51 million output tokens per month**, down from **2,505.79 tok/s** and
+**1,587.67 million tokens**. At 40 calls per seat per day, modeled demand is
+82.50 million tokens, so the candidate fails `users_served`. At 20 calls,
+41.25 million tokens fit and the candidate is admitted.
+
 ## Changed modeled outcomes
 
 The original 11-case engine 0.1.3 evidence is preserved. Because policy changed, the

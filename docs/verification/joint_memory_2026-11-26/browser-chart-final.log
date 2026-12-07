@@ -1,0 +1,19 @@
+[WebServer] INFO:     Started server process [4776]
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+
+
+Running 5 tests using 1 worker
+
+(node:10212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/5] frontend\tests\joint-memory.spec.ts:3:1 › Spark joint memory affects admission and shows the shared pool breakdown
+[2/5] frontend\tests\ranking.spec.ts:37:3 › Task 9 ranking reference dark 390
+[3/5] frontend\tests\web.spec.ts:3:1 › 43.4/43.7 real size/TCO controls, display currency and validation
+[4/5] frontend\tests\web.spec.ts:73:1 › 43.7 infeasible memory is a result, keyboard tabs and expert disclosure work
+[5/5] frontend\tests\web.spec.ts:98:5 › 43.3/43.4 dark reference at 390
+  5 passed (22.1s)

@@ -1,12 +1,12 @@
 # Web frontend migration — approved direction
 
-**Current delivery amendment (2026-11-17, C-084):** React/FastAPI remains the active
+**Delivery amendment (2026-11-17, C-084):** React/FastAPI remains the active
 architecture. Milestone A phases 1-2 are verified in engine/result 0.1.5: provisional
 rankings, separate evidence/planning status and honest token-load/workload labels.
 Existing measured origins alone do not validate a loaded service or quantized task
-quality. See [the current checkpoint](../docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md).
-No new minimum precision, frontier-equivalence claim or fleet integration is implied.
+quality. [Milestone A checkpoint](../docs/SESSION_CHECKPOINT_2026-11-17_MILESTONE_A.md)
 
+**Enterprise fleet workflow (2026-11-27).** Normal and Expert use the same recommendation response for applied workload and topology. Ranking shows eligible complete-replica configurations, capacity bounds, budget status and missing evidence. The manual planner accepts the selected configuration. [Fleet scope](../docs/UNFINISHED_TASKS.md#enterprise-recommendations-in-normal-and-expert)
 
 Decision date: 2026-11-07. The author rejected the Streamlit approximation of the
 Stitch design and explicitly requested a dedicated web UI, accepting the additional
@@ -46,6 +46,16 @@ Versioned endpoints (size/TCO foundation implemented in Task 8):
 | POST /api/v1/tco | Selected on-premise anchor and comparisons | project_tco / TcoRequest → TcoProjection |
 | POST /api/v1/recommend | Ranked and rejected candidates | recommend / RecommendRequest → Recommendation (Task 9) |
 | POST /api/v1/evaluate | Complete scenario result | evaluate_scenario / ScenarioRequest → ScenarioResult (Task 9) |
+| POST /api/v1/fleet | Identical local replica bounds and optional cost for declared counts | plan_enterprise_fleet / FleetPlanRequest → FleetPlanResult |
+
+`FleetPlanRequest` carries the existing schema 2 scenario, hardware ID, model
+ID, precision, nodes per complete replica and spare count. Supply
+`active_replicas` to price a declared fleet. Each supplied price is nonnegative
+USD `Money` with a source ID, tier and access date. An omitted price stays
+unknown when its quantity is positive. `FleetPlanResult` returns independent
+sizing inputs and bounds, modeled per-replica memory facts, optional costs,
+known subtotals and budget checks. Fleet contracts live in `domain/fleet.py`
+and are published through OpenAPI.
 
 Task 8 also supplies `GET /api/v1/scenario/default`, `POST /api/v1/scenario/validate`
 and `GET /api/v1/options` to keep domain defaults, validation and selectable

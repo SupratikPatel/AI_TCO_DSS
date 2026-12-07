@@ -76,7 +76,7 @@ def test_accounting_sources_zero_reasons_and_neutral_utilization():
         p["accessed"] for r in details["rows"] for s in r["sources"] for p in s["provenance"]
     )
     assert "gateway" in rows["baseline_c"]["note"].lower()
-    assert "4.7%" in details["utilization_text"]
+    assert "22.6%" in details["utilization_text"]
     assert "likely to exceed" not in " ".join(actual["candidate"]["tco"]["warnings"])
     assert rows["savings_60m"]["value"] > 0
 

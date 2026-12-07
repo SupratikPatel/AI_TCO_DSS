@@ -1,5 +1,64 @@
 {
   "$defs": {
+    "ApiEndpointIdentity": {
+      "additionalProperties": false,
+      "description": "Identity of a served model on a specific provider route and service tier.",
+      "properties": {
+        "endpoint_id": {
+          "minLength": 1,
+          "title": "Endpoint Id",
+          "type": "string"
+        },
+        "gateway_type": {
+          "$ref": "#/$defs/GatewayType"
+        },
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "region": {
+          "minLength": 1,
+          "title": "Region",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "route": {
+          "enum": [
+            "global",
+            "eu-pinned"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "service_tier": {
+          "minLength": 1,
+          "title": "Service Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "provider",
+        "endpoint_id",
+        "revision",
+        "region",
+        "route",
+        "service_tier",
+        "gateway_type"
+      ],
+      "title": "ApiEndpointIdentity",
+      "type": "object"
+    },
     "ArrivalPattern": {
       "additionalProperties": false,
       "description": "Declared load descriptors; monthly demand does not imply any arrival process.",
@@ -76,6 +135,54 @@
           "default": null,
           "title": "Accelerator Memory Gb"
         },
+        "api_endpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApiEndpointIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "arrival": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArrivalPattern"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifact_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "artifact_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Revision"
+        },
         "cache_state": {
           "anyOf": [
             {
@@ -139,6 +246,19 @@
           "default": null,
           "title": "Nodes"
         },
+        "occupied_context_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Occupied Context Tokens"
+        },
         "optimized_backend": {
           "anyOf": [
             {
@@ -163,6 +283,19 @@
           ],
           "default": null,
           "title": "Output Tokens"
+        },
+        "pack_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pack Revision"
         },
         "prompt_cache_hit_rate": {
           "anyOf": [
@@ -203,6 +336,19 @@
           ],
           "default": null,
           "title": "Quantization"
+        },
+        "quantization_pack": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantization Pack"
         },
         "residency": {
           "anyOf": [
@@ -330,6 +476,32 @@
     "DecisionOptions": {
       "additionalProperties": false,
       "properties": {
+        "api_benchmark_conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BenchmarkConditions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "max_rtx_pro_6000_gpus": {
+          "anyOf": [
+            {
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Opt-in search limit for modeled sharded RTX PRO 6000 purchases",
+          "title": "Max Rtx Pro 6000 Gpus"
+        },
         "method": {
           "$ref": "#/$defs/RankingMethod",
           "default": "saw"
@@ -592,6 +764,45 @@
       "title": "HarnessType",
       "type": "string"
     },
+    "JointMemoryPolicy": {
+      "additionalProperties": false,
+      "description": "Declared peak occupancy and state placement for a single shared memory pool.",
+      "properties": {
+        "active_context_tokens": {
+          "description": "Occupied tokens per active request",
+          "minimum": 1,
+          "title": "Active Context Tokens",
+          "type": "integer"
+        },
+        "additional_headroom_gb": {
+          "minimum": 0,
+          "title": "Additional Headroom Gb",
+          "type": "number"
+        },
+        "retained_context_tokens": {
+          "description": "Resident KV tokens per parked session",
+          "minimum": 0,
+          "title": "Retained Context Tokens",
+          "type": "integer"
+        },
+        "workspace_placement": {
+          "enum": [
+            "shared-pool",
+            "external"
+          ],
+          "title": "Workspace Placement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "active_context_tokens",
+        "retained_context_tokens",
+        "workspace_placement",
+        "additional_headroom_gb"
+      ],
+      "title": "JointMemoryPolicy",
+      "type": "object"
+    },
     "PrecisionFormat": {
       "enum": [
         "FP16",
@@ -719,6 +930,17 @@
           "maximum": 1.0,
           "title": "Gpu Memory Utilization",
           "type": "number"
+        },
+        "joint_memory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JointMemoryPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "kv_precision": {
           "$ref": "#/$defs/PrecisionFormat",
